@@ -1,0 +1,1 @@
+Slides 1-3 and the two recipe cards use generated images (the app's own sample frames), not photographs; slide 4 is a real photograph.
