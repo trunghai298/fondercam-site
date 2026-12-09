@@ -1,0 +1,5 @@
+Cái viền đỏ ấm quanh đèn trong ảnh film gọi là halation (quầng sáng). Thường mọi người phải vào Lightroom mới thêm được.
+
+Trong Fonder thì chỉ là một thanh kéo: Công thức › Darkroom › Quầng sáng. Kéo lên là ảnh chụp ra có luôn. Ảnh này là Flamingo 200, kéo lên 100.
+
+https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=threads-vn-fcdt-halation&mt=8
