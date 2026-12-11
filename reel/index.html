@@ -107,6 +107,22 @@ section>.hint{color:var(--mute);margin:0 0 14px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .soundpick{display:flex;flex-wrap:wrap;gap:6px}
 .seg button[aria-pressed=true],.soundpick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* The featured sound: one artist's track at the top of the sound picker, picked by default. */
+.field.wide{grid-column:1/-1}
+.featured{position:relative;display:flex;align-items:center;gap:16px;margin:10px 0 12px;padding:16px;border:1px solid var(--line);cursor:pointer}
+.featured[aria-pressed=true]{border:2px solid var(--ink);padding:15px}
+.featured .tag{position:absolute;left:14px;top:-11px;padding:2px 8px;background:#e1306c;color:#fff;font:500 12px/1.4 system-ui,-apple-system,sans-serif}
+.featured .cover{flex:none;width:72px;height:72px;object-fit:cover;background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--bg) 6px 12px);display:grid;place-items:center}
+.featured .meta{flex:1;display:grid;gap:2px}
+.featured .meta b{font:400 26px/1.05 "Instrument Serif",Georgia,serif;text-transform:none}
+.featured .meta a{color:var(--mute);text-decoration:none;justify-self:start;text-transform:none}
+.featured .meta a:hover{color:var(--ink)}
+.featured .state{color:var(--mute)}
+.featured[aria-pressed=true] .state{color:var(--ink)}
+.featured .preview{flex:none;border-color:var(--ink)}
+.featured .draft{position:absolute;right:14px;top:-9px;padding:0 6px;background:var(--bg)}
+.featured .meta span{color:var(--mute)}
+.soundpick .or{align-self:center;color:var(--mute);margin-right:2px}
 input[type=text]{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink)}
 input[type=file]{display:none}
 .export{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -223,7 +239,15 @@ a.ig:hover{border-bottom-color:#e1306c}
         <div class="grid2">
           <label class="field"><span>caption</span><input type="text" data-key="caption" placeholder="e.g. 2026, nothing happened"></label>
           <div class="field"><span>caption sits</span><div class="seg" data-key="capPos"><button data-v="above">above</button><button data-v="below">below</button><button data-v="corner">corner</button></div></div>
-          <div class="field"><span>sound <b id="musicName"></b></span><div class="soundpick"><button id="genMusic" type="button">made for it</button><label class="btn" id="ownMusic">your own mp3 or m4a<input id="music" type="file" accept="audio/*"></label><button id="noMusic" type="button">none</button></div></div>
+          <div class="field wide"><span>sound <b id="musicName"></b></span>
+            <div class="featured" id="featured" role="button" tabindex="0" aria-pressed="false">
+              <i class="tag">featured</i>
+              <span class="cover mono" id="featCover" aria-hidden="true">cover</span>
+              <span class="meta"><b id="featTitle"></b><span><a id="featArtist" class="artist" target="_blank" rel="noopener"></a> · <a id="featSpotify" target="_blank" rel="noopener">spotify</a></span><small class="state" id="featState"></small></span>
+              <button class="preview" id="featPreview" type="button">▶ preview</button>
+              <span class="draft mono" id="featDraft" hidden>draft · stand-in audio</span>
+            </div>
+            <div class="soundpick"><span class="or">or</span><button id="genMusic" type="button">made for it</button><label class="btn" id="ownMusic">your own mp3 or m4a<input id="music" type="file" accept="audio/*"></label><button id="noMusic" type="button">none</button></div></div>
         </div>
       </section>
 
@@ -733,9 +757,34 @@ function drawEmpty() {
 // ---------- playback ----------
 let playing = false, cursor = 0, startedAt = 0, rafId = 0;
 let actx = null, musicNode = null;
-let soundMode = 'gen';               // 'gen' (the made-for-it score), 'own' or 'none'
+let soundMode = 'feat';              // 'feat' (the featured track), 'gen' (the made-for-it score), 'own' or 'none'
 let ownBuf = null, ownName = '', genBuf = null;
-function currentMusic() { return soundMode === 'gen' ? genBuf : soundMode === 'own' ? ownBuf : null; }
+
+// ---------- the featured sound ----------
+// One artist's track, shown first in the sound picker and in every video by default.
+// DRAFT, not for the live site: earfzilla has not agreed yet, so there is no audio file or cover
+// here. Until the file is in, the made-for-it score stands in for it, and the card says so.
+const FEATURED = {
+  title: 'vintage vuitton', artist: 'earfzilla', link: 'https://www.instagram.com/earfzilla/',
+  spotify: '6fuVQuXh7Bq4eMKUT994dd',  // the Spotify track id, for the link on the card
+  src: '/audio/vintage-vuitton.m4a',
+  cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022bd10048454552ce14f671fe',  // the Spotify cover art, linked from Spotify's image server for the draft
+  start: 0,                          // seconds into the track where the video's sound begins
+};
+let featBuf = null;
+// Decoded without the page's AudioContext, which the browser only lets start inside a click.
+const featPromise = fetch(FEATURED.src)
+  .then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+  .then(b => new OfflineAudioContext(2, 1, 44100).decodeAudioData(b))
+  .then(buf => { featBuf = buf; })
+  .catch(() => { /* no file yet: the score stands in */ })
+  .finally(syncOutputs);
+const featStandIn = () => soundMode === 'feat' && !featBuf;
+const usesScore = () => soundMode === 'gen' || featStandIn();
+function currentMusic() {
+  if (soundMode === 'feat') return featBuf || genBuf;
+  return soundMode === 'gen' ? genBuf : soundMode === 'own' ? ownBuf : null;
+}
 
 function draw(t) { drawFrame(Math.min(t, Math.max(0, timeline.total - 1e-4))); updateClock(t); }
 function updateClock(t = cursor) {
@@ -747,8 +796,10 @@ function startMusic(fromT, dest) {
   stopMusic();
   const buf = currentMusic();
   if (!buf) return;
-  // The score is cut to the timeline, so it starts where the picture is; your own song starts at "your music starts at".
-  const offset = soundMode === 'own' ? (S.musicStart + fromT) % buf.duration : fromT;
+  // The score is cut to the timeline, so it starts where the picture is; your own song starts at "your music starts at",
+  // the featured track at its own start point.
+  const offset = soundMode === 'own' ? (S.musicStart + fromT) % buf.duration
+    : soundMode === 'feat' && featBuf ? (FEATURED.start + fromT) % buf.duration : fromT;
   if (offset >= buf.duration) return;
   const a = ensureAudio();
   musicNode = a.createBufferSource(); musicNode.buffer = buf;
@@ -764,6 +815,7 @@ function stopMusic() { if (musicNode) { try { musicNode.stop(); } catch (e) {} m
 function play(fromT = cursor, onEnd) {
   if (!photos.length) return;
   if (fromT >= timeline.total - 0.05) fromT = 0;
+  stopPreview();
   playing = true; $('play').textContent = 'pause';
   startedAt = performance.now() - fromT * 1000;
   startMusic(fromT, recDest);
@@ -779,7 +831,7 @@ function pause() { playing = false; cancelAnimationFrame(rafId); stopMusic(); $(
 $('play').onclick = async () => {
   if (playing) return pause();
   ensureAudio().resume();            // inside the click, so the browser lets it play
-  if (soundMode === 'gen') await scorePromise;
+  if (usesScore()) await scorePromise;
   play();
   track('preview_play', { effect: S.effect });
 };
@@ -957,7 +1009,7 @@ $('make').onclick = async () => {
   const audioReady = soundMode === 'none' ? Promise.resolve() : ensureAudio().resume();
   pause(); $('save').hidden = true; $('make').disabled = true;
   await Promise.all([document.fonts.ready, audioReady]);
-  if (soundMode === 'gen') await scorePromise;
+  if (usesScore()) await scorePromise;
   const stream = cv.captureStream(FPS);
   const music = currentMusic();
   if (music) { const a = ensureAudio(); recDest =a.createMediaStreamDestination(); recDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
@@ -1028,6 +1080,30 @@ $('music').onchange = async e => {
   e.target.value = ''; switchSound();
 };
 $('genMusic').onclick = () => { soundMode = 'gen'; switchSound(); };
+const pickFeatured = () => { if (soundMode !== 'feat') { soundMode = 'feat'; switchSound(); } };
+$('featured').onclick = e => { if (!e.target.closest('a, button')) pickFeatured(); };
+$('featured').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); pickFeatured(); } };
+$('featArtist').onclick = () => track('featured_artist_click');
+$('featSpotify').onclick = () => track('featured_spotify_click');
+// Preview plays the track on its own for 15 s, apart from the video.
+let previewNode = null;
+function stopPreview() { if (previewNode) { try { previewNode.stop(); } catch (e) {} previewNode = null; } $('featPreview').textContent = '▶ preview'; }
+$('featPreview').onclick = async () => {
+  if (previewNode) return stopPreview();
+  if (playing) pause();
+  const a = ensureAudio(); a.resume();
+  if (!featBuf) await scorePromise;
+  const buf = featBuf || genBuf; if (!buf) return;
+  const start = featBuf ? FEATURED.start : 0;
+  const len = Math.min(15, buf.duration - start), now = a.currentTime;
+  const node = a.createBufferSource(), gain = a.createGain();
+  node.buffer = buf; node.connect(gain); gain.connect(a.destination);
+  gain.gain.setValueAtTime(1, now + len - 1); gain.gain.linearRampToValueAtTime(0, now + len);
+  node.onended = () => { if (previewNode === node) stopPreview(); };
+  node.start(now, start, len);
+  previewNode = node; $('featPreview').textContent = '■ stop';
+  track('featured_preview');
+};
 $('noMusic').onclick = () => { soundMode = 'none'; switchSound(); };
 function switchSound() { syncOutputs(); track('sound_select', { mode: soundMode }); if (playing) { pause(); play(); } }
 $('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await scorePromise; play(cursor); } };
@@ -1095,13 +1171,20 @@ function syncOutputs() {
   $('jitterOut').textContent = Math.round(S.jitter * 100) + '%';
   $('endOut').textContent = S.endHold.toFixed(1) + ' s';
   $('musicOut').textContent = S.musicStart.toFixed(1) + ' s';
-  $('musicName').textContent = soundMode === 'gen' ? 'made for it' : soundMode === 'own' ? ownName : 'none';
+  $('musicName').textContent = soundMode === 'feat' ? FEATURED.title : soundMode === 'gen' ? 'made for it' : soundMode === 'own' ? ownName : 'none';
+  $('featured').setAttribute('aria-pressed', String(soundMode === 'feat'));
+  $('featState').textContent = soundMode === 'feat' ? '✓ in your video' : 'tap to use in your video';
+  $('featDraft').hidden = !!featBuf;
   $('genMusic').setAttribute('aria-pressed', String(soundMode === 'gen'));
   $('ownMusic').setAttribute('aria-pressed', String(soundMode === 'own'));
   $('noMusic').setAttribute('aria-pressed', String(soundMode === 'none'));
   $('seedOut').textContent = 'pattern #' + S.seed;
 }
 
+$('featTitle').textContent = FEATURED.title;
+$('featArtist').textContent = FEATURED.artist; $('featArtist').href = FEATURED.link;
+$('featSpotify').href = `https://open.spotify.com/track/${FEATURED.spotify}`;
+if (FEATURED.cover) $('featCover').outerHTML = `<img class="cover" id="featCover" src="${FEATURED.cover}" alt="" width="72" height="72">`;
 syncOutputs();
 useSamples();
 document.fonts.ready.then(() => { if (!playing) draw(cursor); });
