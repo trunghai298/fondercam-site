@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#161412">
 <meta property="og:title" content="Petal Pop 400 · a Fonder recipe">
 <meta property="og:description" content="Every photo comes back with flowers. Open it in Fonder.">
-<meta property="og:image" content="https://fondercam.online/img/r/petalpop.jpg">
+<meta property="og:image" content="https://fondercam.online/img/r/petalpop-1.jpg">
 <meta property="og:url" content="https://fondercam.online/r/petalpop/">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,7 +24,12 @@ body{margin:0;min-height:100svh;background:var(--ground);color:var(--ink);font:4
 main{width:100%;max-width:440px}
 .top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
 .top img{width:28px;height:28px;border-radius:7px}
-.photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:20px 0 22px}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;margin:20px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.carousel img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;scroll-snap-align:center}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 20px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,239,232,.3)}
+.dots i.on{background:var(--amber)}
 .kicker{margin:0;color:var(--amber);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
 .line{margin:0 0 26px;color:var(--muted)}
@@ -39,7 +44,14 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" alt="">Fonder</div>
-  <img class="photo" src="/img/r/petalpop.jpg" width="1200" height="800" alt="A table set for lunch in a sunny garden, with drawn flowers along the top and bottom edges of the photo.">
+  <div class="carousel" aria-label="Five sample photos on Petal Pop 400; swipe for more">
+    <img src="/img/r/petalpop-1.jpg" width="1200" height="800" alt="A striped picnic blanket on the grass in sun, with drawn flowers round the edges of the photo.">
+    <img src="/img/r/petalpop-2.jpg" width="1200" height="800" alt="Glasses raised over a table at night in flash, with drawn tulips hanging along the top of the photo." loading="lazy">
+    <img src="/img/r/petalpop-3.jpg" width="1200" height="800" alt="A bicycle against a pale pink wall in sun, with drawn flowers along the top and a little drawn garden along the bottom." loading="lazy">
+    <img src="/img/r/petalpop-4.jpg" width="1200" height="800" alt="A sunny lane under bougainvillea, with drawn stars and flowers in the corners of the photo." loading="lazy">
+    <img src="/img/r/petalpop-5.jpg" width="1200" height="800" alt="A beach seen from under a striped awning, with drawn flowers round the edges of the photo." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <p class="kicker">Recipe</p>
   <h1>Petal Pop 400</h1>
   <p class="line">Every photo comes back with flowers.</p>
@@ -50,5 +62,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=qr-petalpop&mt=8">Get Fonder on the App Store</a>
   <p class="note">From Fonder 1.9, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Petal Pop Neg film, new in Fonder 1.9: keeping it and shooting with it needs Fonder's one-time unlock.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>
