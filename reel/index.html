@@ -313,9 +313,13 @@ window.SAMPLES = [
 'use strict';
 
 // ---------- "reels made" counter + analytics ----------
-// The count lives on a tiny service on the VPS (server/counter.mjs). ?counter=<url> points the
-// page at another one, for local testing. If it cannot be reached, the count simply stays hidden.
-const COUNTER_URL = new URLSearchParams(location.search).get('counter') || 'https://api.fondercam.online/reel/made';
+// The count lives on a tiny service on the VPS (server/main.mjs). If it cannot be reached, the
+// count simply stays hidden. ?counter=<url> points the page at another one for local testing, and
+// only when the page itself is served from this machine: on the live site a crafted link must not
+// send visitors' requests to someone else's server.
+const COUNTER_DEFAULT = 'https://api.fondercam.online/reel/made';
+const COUNTER_URL = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  && new URLSearchParams(location.search).get('counter')) || COUNTER_DEFAULT;
 
 function showMade(n) {
   const el = document.getElementById('madeNav');
