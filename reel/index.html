@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tile by tile · a year reel, made in your browser · Fonder</title>
+<meta name="description" content="Turn your photos into a 9:16 reel, tile by tile, right in your browser. Your photos stay on your device.">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<style>
+/* Self-hosted (OFL, /fonts): no request leaves this site before the analytics question is answered.
+   Instrument Serif and JetBrains Mono for the page; Be Vietnam Pro and Bricolage Grotesque for the
+   site's App Store bar and analytics banner. */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-400-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-400-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+/* Editorial, quiet page: paper ground, ink type, hairlines. Colour comes only from the photos. */
+:root{--bg:#f6f4ef;--ink:#151515;--mute:#8c877d;--line:rgba(21,21,21,.13);--soft:#ece8df}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.55 system-ui,-apple-system,sans-serif;text-transform:lowercase}
+input[type=text]{text-transform:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(16px,2.5vw) 48px}
+nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+nav b{color:var(--ink);font-weight:500}
+header{padding:clamp(28px,6vw,88px) 0 clamp(24px,4vw,48px)}
+h1{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
+h1 i{color:var(--mute)}
+header p{margin:20px 0 0;color:var(--mute);max-width:52ch}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,56px);align-items:start}
+.stage{position:sticky;top:16px}
+.screen{aspect-ratio:9/16;width:min(100%,calc((100svh - 150px)*9/16));margin:0 auto;background:#000;outline:1px solid var(--line)}
+canvas#cv{width:100%;height:100%;display:block}
+.transport{display:flex;align-items:center;gap:12px;margin:12px auto 0;width:min(100%,calc((100svh - 150px)*9/16))}
+.transport input{flex:1;accent-color:var(--ink)}
+.mono{font:400 11px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-transform:none}
+button,.btn{font:inherit;text-transform:lowercase;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--ink)}
+button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+section{border-top:1px solid var(--line);padding:18px 0 22px}
+section>h2{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
+section>.hint{color:var(--mute);margin:0 0 14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.thumb{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .n{position:absolute;left:5px;top:4px;color:#fff;mix-blend-mode:difference}
+.thumb .acts{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;opacity:0;transition:opacity .15s}
+.thumb:hover .acts{opacity:1}
+.thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.field>span{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
+.field>span b{color:var(--ink);font-weight:400}
+.field input[type=range]{width:100%;accent-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.soundpick{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true],.soundpick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=text]{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink)}
+input[type=file]{display:none}
+.export{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#msg{color:var(--mute)}
+a{color:inherit}
+/* the maker's handle stands out wherever it appears */
+a.ig{color:#e1306c;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(225,48,108,.35)}
+a.ig:hover{border-bottom-color:#e1306c}
+#madeNav{color:var(--ink)}
+.tagme{margin:16px 0 0;padding:12px 14px;background:var(--soft);border-left:2px solid #e1306c}
+@media (max-width:820px){.app{grid-template-columns:1fr}.stage{position:static}.grid2{grid-template-columns:1fr}}
+/* The site's bars keep their own case; the page around them is lowercase. */
+.app-banner,.consent-bar,.consent-bar button{text-transform:none}
+/* Fonder, under the save button: the app the sample photos were shot with. */
+.fonder{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;text-transform:none}
+.fonder:hover{background:var(--soft)}
+.fonder img{flex:none;width:40px;height:40px;border-radius:22.5%}
+.fonder span{flex:1;display:grid;gap:2px}
+.fonder b{font:400 20px/1.1 "Instrument Serif",Georgia,serif}
+.fonder small{color:var(--mute);font-size:12px}
+.fonder i{flex:none;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
+</style>
+<script defer src="/home/consent.js"></script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<div class="wrap">
+  <nav class="top"><span><b>tile by tile</b> · prototype<span id="madeNav" hidden></span></span><span>photos stay on this device · made by <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a></span></nav>
+  <header>
+    <h1>the year, <i>tile by tile.</i></h1>
+    <p>one photo at a time on a sheet of graph paper. each new photo breaks in square by square, with a little glitch, like a stop-motion. preview it here, then save a 9:16 video.</p>
+  </header>
+
+  <div class="app">
+    <div class="stage">
+      <div class="screen"><canvas id="cv" width="1080" height="1920"></canvas></div>
+      <div class="transport">
+        <button id="play" type="button">play</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="position">
+        <span class="mono" id="clock">0.0 / 0.0 s</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <section>
+        <h2>effect</h2>
+        <p class="hint">how one photo becomes the next.</p>
+        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button></div>
+      </section>
+
+      <section>
+        <h2>photos</h2>
+        <p class="hint">in the order they play. landscape photos look best. hover a photo to move or remove it.</p>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="row">
+          <label class="btn">+ add photos<input id="addPhotos" type="file" accept="image/*" multiple></label>
+          <button id="useSamples" type="button">use samples</button>
+          <button id="clearPhotos" type="button">clear</button>
+        </div>
+      </section>
+
+      <section id="zoomBox" hidden>
+        <h2>the pull back</h2>
+        <p class="hint">each photo hangs as a small print on a quiet spot of the next one, then the view pulls back to show it. to choose a spot yourself, pause on a photo and click the reel where the photo before it should hang.</p>
+        <div class="grid2">
+          <label class="field"><span>each photo lasts <b id="zSegOut"></b></span><input type="range" data-key="zSeg" min="0.8" max="3" step="0.1"></label>
+          <label class="field"><span>stop-motion steps <b id="zFpsOut"></b></span><input type="range" data-key="zFps" min="4" max="30" step="1"></label>
+          <label class="field"><span>print size at the start <b id="zStartOut"></b></span><input type="range" data-key="zStart" min="0.3" max="0.9" step="0.02"></label>
+          <label class="field"><span>print size at the end <b id="zInsetOut"></b></span><input type="range" data-key="zInset" min="0.04" max="0.25" step="0.01"></label>
+          <label class="field"><span>still before the cut <b id="zSettleOut"></b></span><input type="range" data-key="zSettle" min="0" max="0.6" step="0.05"></label>
+          <label class="field"><span>print fades into the wall <b id="zFadeOut"></b></span><input type="range" data-key="zFade" min="0" max="0.8" step="0.05"></label>
+          <label class="field"><span>film grain <b id="grainOut"></b></span><input type="range" data-key="grain" min="0" max="1" step="0.05"></label>
+        </div>
+        <div class="row" style="margin-top:14px"><button id="resetSpots" type="button">find spots again</button></div>
+      </section>
+
+      <section id="tilesBox">
+        <h2>the break</h2>
+        <p class="hint">each new photo grows in as clumps of tiles, a few steps at a time, with streaks flashing between steps.</p>
+        <div class="field" style="margin-bottom:14px"><span>pattern</span><div class="seg" data-key="pattern"><button data-v="mixed">mixed</button><button data-v="blobs">blobs</button><button data-v="bloom">bloom</button><button data-v="rise">rise</button><button data-v="fall">fall</button><button data-v="band">band</button><button data-v="columns">columns</button></div></div>
+        <div class="grid2">
+          <div class="field"><span>tile size</span><div class="seg" data-key="cols"><button data-v="16">small</button><button data-v="12">big</button><button data-v="9">bigger</button></div></div>
+          <div class="field"><span>streaks</span><div class="seg" data-key="glitch"><button data-v="0">off</button><button data-v="1">a little</button><button data-v="2">a lot</button></div></div>
+          <label class="field"><span>steps per break <b id="stepsOut"></b></span><input type="range" data-key="steps" min="2" max="14" step="1"></label>
+          <label class="field"><span>each step holds <b id="stepHoldOut"></b></span><input type="range" data-key="stepHold" min="0.08" max="0.8" step="0.01"></label>
+          <label class="field"><span>clumping <b id="clumpOut"></b></span><input type="range" data-key="clump" min="0" max="1" step="0.05"></label>
+          <label class="field"><span>stray tiles <b id="straysOut"></b></span><input type="range" data-key="strays" min="0" max="0.2" step="0.01"></label>
+        </div>
+        <div class="row" style="margin-top:14px"><button id="reseed" type="button">shuffle the pattern</button><span class="mono" id="seedOut"></span></div>
+      </section>
+
+      <section>
+        <h2>look</h2>
+        <div class="grid2">
+          <div class="field"><span>background</span><div class="seg" data-key="bg"><button data-v="#000000">black</button><button data-v="#e8e2d4">bone</button><button data-v="#ffffff">white</button></div></div>
+          <div class="field"><span>photo shape</span><div class="seg" data-key="aspect"><button data-v="1.3333">4:3</button><button data-v="1.5">3:2</button><button data-v="1">1:1</button><button data-v="0.8">4:5</button></div></div>
+          <div class="field tilesOnly"><span>graph paper</span><div class="seg" data-key="gridLines"><button data-v="1">on</button><button data-v="0">off</button></div></div>
+          <label class="field"><span>photo width <b id="scaleOut"></b></span><input type="range" data-key="scale" min="0.6" max="1" step="0.02"></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>timing</h2>
+        <div class="grid2">
+          <label class="field tilesOnly"><span>each photo stays <b id="holdOut"></b></span><input type="range" data-key="hold" min="0.1" max="4" step="0.1"></label>
+          <label class="field tilesOnly"><span>uneven rhythm <b id="jitterOut"></b></span><input type="range" data-key="jitter" min="0" max="0.6" step="0.05"></label>
+          <label class="field"><span>hold at end <b id="endOut"></b></span><input type="range" data-key="endHold" min="0" max="4" step="0.1"></label>
+          <label class="field"><span>your music starts at <b id="musicOut"></b></span><input type="range" data-key="musicStart" min="0" max="120" step="0.5"></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>words &amp; sound</h2>
+        <div class="grid2">
+          <label class="field"><span>caption</span><input type="text" data-key="caption" placeholder="e.g. 2026, nothing happened"></label>
+          <div class="field"><span>caption sits</span><div class="seg" data-key="capPos"><button data-v="above">above</button><button data-v="below">below</button><button data-v="corner">corner</button></div></div>
+          <div class="field"><span>sound <b id="musicName"></b></span><div class="soundpick"><button id="genMusic" type="button">made for it</button><label class="btn" id="ownMusic">your own mp3 or m4a<input id="music" type="file" accept="audio/*"></label><button id="noMusic" type="button">none</button></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>save</h2>
+        <p class="hint">the video records in real time, so keep this tab in front while it plays through.</p>
+        <div class="export">
+          <button id="make" class="solid" type="button">make video</button>
+          <a id="save" class="btn" hidden download>save video</a>
+          <span id="msg"></span>
+        </div>
+        <p class="tagme">posting it? tag <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a> in your post so i can see what you made ♡</p>
+        <a class="fonder" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=reel-page&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="40" height="40" alt=""><span><b>Fonder</b><small>The sample photos were shot with Fonder, a film camera for iPhone.</small></span><i>Get the app</i></a>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="consent-bar" hidden>
+  <p>This site uses Google Analytics to count visits. OK?</p>
+  <button class="consent-yes" type="button">OK</button>
+  <button class="consent-no" type="button">No thanks</button>
+</div>
+
+<script>
+// The sample photos, served from this site, so the canvas stays exportable.
+window.SAMPLES = [
+{
+"name": "snowglass-01",
+"src": "/img/reel/snowglass-01.jpg"
+},
+{
+"name": "lakemist-01",
+"src": "/img/reel/lakemist-01.jpg"
+},
+{
+"name": "cityneg-01",
+"src": "/img/reel/cityneg-01.jpg"
+},
+{
+"name": "gardenparty-01",
+"src": "/img/reel/gardenparty-01.jpg"
+},
+{
+"name": "summer-01",
+"src": "/img/reel/summer-01.jpg"
+},
+{
+"name": "postcard-01",
+"src": "/img/reel/postcard-01.jpg"
+},
+{
+"name": "flamingo-01",
+"src": "/img/reel/flamingo-01.jpg"
+},
+{
+"name": "augustroll-01",
+"src": "/img/reel/augustroll-01.jpg"
+},
+{
+"name": "heatwave-01",
+"src": "/img/reel/heatwave-01.jpg"
+},
+{
+"name": "harbour-01",
+"src": "/img/reel/harbour-01.jpg"
+},
+{
+"name": "weekend-01",
+"src": "/img/reel/weekend-01.jpg"
+},
+{
+"name": "latesupper-01",
+"src": "/img/reel/latesupper-01.jpg"
+},
+{
+"name": "harvest-01",
+"src": "/img/reel/harvest-01.jpg"
+},
+{
+"name": "nightmarket-01",
+"src": "/img/reel/nightmarket-01.jpg"
+}
+];
+</script>
+<script>
+'use strict';
+
+// ---------- "reels made" counter + analytics ----------
+// The count lives on a tiny service on the VPS (server/counter.mjs). ?counter=<url> points the
+// page at another one, for local testing. If it cannot be reached, the count simply stays hidden.
+const COUNTER_URL = new URLSearchParams(location.search).get('counter') || 'https://api.fondercam.online/reel/made';
+
+function showMade(n) {
+  const el = document.getElementById('madeNav');
+  el.textContent = ` · ${n.toLocaleString('en-US')} reel${n === 1 ? '' : 's'} made`;
+  el.hidden = false;
+}
+async function counterCall(method) {
+  try {
+    const res = await fetch(COUNTER_URL, { method, mode: 'cors', cache: 'no-store' });
+    const data = await res.json();
+    return typeof data.count === 'number' ? { ok: res.ok, count: data.count } : null;
+  } catch (e) { return null; }
+}
+
+// Google Analytics: the site's /home/consent.js asks, and loads it only after OK (same property and
+// consent answer as the rest of fondercam.online). Until then window.gtag does not exist.
+// An event, only once analytics is running; every name gets the reel_ prefix.
+// Only settings and counts are sent, never photos or captions.
+const track = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', 'reel_' + name, params || {}); };
+
+const W = 1080, H = 1920, FPS = 30;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+// ---------- settings ----------
+// Defaults started from the reference reel (~4 held steps of ~0.4 s per break); Hai asked for a
+// smoother break, so it is now 8 steps of 0.18 s (about the same 1.4 s), with 2-frame streak
+// flashes before each step and six reveal shapes mixed.
+const S = {
+  effect: 'tiles',
+  // pull back, measured from the second reference: the print shrinks from 64% of the view
+  // to 7% of the photo over ~1.3 s (ease-out), steps 25 times a second (Hai's pick; the reference steps ~10), sits still 0.2 s, cuts every 1.5 s
+  // the print also washes out into the wall as it shrinks: ~45% blended by the still before the cut
+  zSeg: 1.5, zFps: 25, zStart: 0.64, zInset: 0.07, zSettle: 0.2, grain: 0.5, zFade: 0.45,
+  pattern: 'mixed',
+  cols: 12, glitch: 0, steps: 8, stepHold: 0.18, clump: 0.85, strays: 0.06,
+  bg: '#000000', aspect: 1.3333, gridLines: 1, scale: 1,
+  hold: 0.6, jitter: 0.5, endHold: 1.5, musicStart: 0,
+  caption: '', capPos: 'below', seed: 7,
+};
+const STREAK_FPS = 30;   // streak frames change at this rate, whatever the screen refresh
+
+// ---------- photos ----------
+// Each photo keeps its decoded image plus a cover-cropped canvas the size of the photo box,
+// so a tile is the same rectangle in every photo and can be copied straight across.
+let photos = [];   // {img, url, name, box: canvas|null}
+
+function loadImage(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+async function setPhotos(list) {
+  photos = list; invalidateBoxes(); renderThumbs(); rebuild();
+}
+async function useSamples() {
+  const imgs = await Promise.all((window.SAMPLES || []).map(s => loadImage(s.src).then(img => ({ img, url: s.src, name: s.name, box: null }))));
+  setPhotos(imgs);
+}
+
+// ---------- geometry ----------
+function photoRect() {
+  const w = Math.round(W * S.scale);
+  const h = Math.round(w / S.aspect);
+  const x = Math.round((W - w) / 2);
+  const y = Math.round(H * 0.46 - h / 2);   // a touch above centre, like the reference reel
+  return { x, y, w, h };
+}
+function gridDims() {
+  const r = photoRect();
+  const cell = r.w / S.cols;
+  return { r, cell, cols: S.cols, rows: Math.ceil(r.h / cell) };
+}
+function invalidateBoxes() { photos.forEach(p => { p.box = null; p.hi = null; }); patternCache.clear(); }
+
+// Pull back needs the photo at its own resolution (it is zoomed ~9x), with grain baked in
+// at that resolution so the grain blows up into the soft, mottled texture of the reference.
+function hiBoxFor(p) {
+  if (p.hi) return p.hi;
+  const iw = p.img.naturalWidth, ih = p.img.naturalHeight;
+  let w = iw, h = Math.round(iw / S.aspect);
+  if (h > ih) { h = ih; w = Math.round(ih * S.aspect); }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.drawImage(p.img, (iw - w) / 2, (ih - h) / 2, w, h, 0, 0, w, h);
+  if (S.grain > 0) addGrain(g, w, h, S.grain);
+  return (p.hi = c);
+}
+// Monochrome grain in two sizes (fine + clumped), strongest in the midtones, like film.
+function addGrain(g, w, h, amount) {
+  const img = g.getImageData(0, 0, w, h), d = img.data;
+  const amp = 70 * amount;
+  for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j += 4) {
+    const n = 0.55 * hash(x, y, 71, 1) + 0.45 * hash(x >> 1, y >> 1, 72, 2) - 0.5;
+    const lum = (d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) / 255;
+    const v = n * amp * (0.35 + 2.6 * lum * (1 - lum));
+    d[j] += v; d[j + 1] += v; d[j + 2] += v;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// Where the photo before this one hangs: the spot you clicked, or the calmest patch of
+// the photo (a wall, a sky), found by averaging local detail over a print-sized window.
+function anchorFor(p) {
+  if (p.anchorUser) return p.anchorUser;
+  const key = S.aspect + ':' + S.zInset;
+  if (p.anchorAuto && p.anchorKey === key) return p.anchorAuto;
+  const gw = 64, gh = Math.round(64 / S.aspect);
+  const c = document.createElement('canvas'); c.width = gw; c.height = gh;
+  const g = c.getContext('2d');
+  const iw = p.img.naturalWidth, ih = p.img.naturalHeight;
+  let w = iw, h = Math.round(iw / S.aspect); if (h > ih) { h = ih; w = Math.round(ih * S.aspect); }
+  g.drawImage(p.img, (iw - w) / 2, (ih - h) / 2, w, h, 0, 0, gw, gh);
+  const d = g.getImageData(0, 0, gw, gh).data;
+  const lum = new Float32Array(gw * gh);
+  for (let k = 0; k < gw * gh; k++) lum[k] = (d[k * 4] * 0.3 + d[k * 4 + 1] * 0.59 + d[k * 4 + 2] * 0.11) / 255;
+  const det = new Float32Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const k = y * gw + x;
+    det[k] = (x + 1 < gw ? Math.abs(lum[k] - lum[k + 1]) : 0) + (y + 1 < gh ? Math.abs(lum[k] - lum[k + gw]) : 0);
+  }
+  const ww = Math.max(2, Math.round(gw * S.zInset * 1.8)), wh = Math.max(2, Math.round(ww / S.aspect));
+  let best = Infinity, bx = 0.5, by = 0.5;
+  for (let y = Math.round(gh * 0.12); y + wh <= Math.round(gh * 0.88); y++) for (let x = Math.round(gw * 0.1); x + ww <= Math.round(gw * 0.9); x++) {
+    let s = 0;
+    for (let yy = 0; yy < wh; yy++) for (let xx = 0; xx < ww; xx++) s += det[(y + yy) * gw + x + xx];
+    const cx = (x + ww / 2) / gw, cy = (y + wh / 2) / gh;
+    const cost = s / (ww * wh) + 0.015 * Math.hypot(cx - 0.5, cy - 0.5);
+    if (cost < best) { best = cost; bx = cx; by = cy; }
+  }
+  p.anchorKey = key;
+  return (p.anchorAuto = { x: bx, y: by });
+}
+function boxFor(p) {
+  if (p.box) return p.box;
+  const r = photoRect();
+  const c = document.createElement('canvas'); c.width = r.w; c.height = r.h;
+  const g = c.getContext('2d');
+  const s = Math.max(r.w / p.img.naturalWidth, r.h / p.img.naturalHeight);
+  const dw = p.img.naturalWidth * s, dh = p.img.naturalHeight * s;
+  g.drawImage(p.img, (r.w - dw) / 2, (r.h - dh) / 2, dw, dh);
+  return (p.box = c);
+}
+
+// ---------- deterministic randomness ----------
+function hash(a, b, c, d) {
+  let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519) ^ Math.imul(d | 0, 3266489917);
+  h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+// Smooth value noise over the tile grid: nearby tiles get similar values, which makes the clumps.
+function valueNoise(x, y, seed) {
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const a = hash(x0, y0, seed, 1), b = hash(x0 + 1, y0, seed, 1), c = hash(x0, y0 + 1, seed, 1), d = hash(x0 + 1, y0 + 1, seed, 1);
+  return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
+}
+
+// For each break, every tile gets a reveal order in [0,1). The reference never grows two
+// breaks the same way; these are the six shapes it uses:
+//   blobs   – grows out of 2–3 spots            bloom   – one round blob from near the middle
+//   rise    – comes up from the bottom          fall    – comes down from the top
+//   band    – a horizontal band that thickens   columns – vertical slats of tiles, top first
+// Noise on every shape gives ragged, stair-step edges. Stray tiles ignore the shape: some pop
+// up early on their own, some of the old photo hang on late. Ranking the scores keeps the
+// coverage per step even, whatever the shape.
+const PATTERNS = ['blobs', 'bloom', 'rise', 'fall', 'band', 'columns'];
+function patternName(i) {
+  if (S.pattern !== 'mixed') return S.pattern;
+  // A seeded shuffle, cycled, so two breaks in a row are never the same shape.
+  const perm = PATTERNS.slice();
+  for (let k = perm.length - 1; k > 0; k--) { const j = Math.floor(hash(k, S.seed, 8, 8) * (k + 1)); [perm[k], perm[j]] = [perm[j], perm[k]]; }
+  return perm[i % perm.length];
+}
+function shapeScore(kind, u, v, x, y, seed, cols, rows) {
+  const aspect = cols / rows;
+  switch (kind) {
+    case 'bloom': {
+      const cx = 0.4 + 0.2 * hash(seed, 1, 9, 1), cy = 0.4 + 0.2 * hash(seed, 2, 9, 2);
+      return Math.hypot((u - cx) * aspect, v - cy);
+    }
+    case 'rise': return 1 - v;
+    case 'fall': return v;
+    case 'band': {
+      const vc = 0.3 + 0.4 * hash(seed, 3, 9, 3);
+      return Math.abs(v - vc) + 0.35 * Math.abs(u - 0.5);
+    }
+    case 'columns': return 0.7 * hash(x, seed, 9, 4) + 0.3 * v;
+    default: {   // blobs
+      const n = hash(seed, 4, 4, 4) < 0.5 ? 2 : 3;
+      let d = Infinity;
+      for (let s = 0; s < n; s++) d = Math.min(d, Math.hypot((u - hash(s, seed, 5, 1)) * aspect, v - hash(s, seed, 5, 2)));
+      return d;
+    }
+  }
+}
+const patternCache = new Map();
+function patternFor(i) {
+  const kind = patternName(i);
+  const key = [i, kind, S.seed, S.cols, S.clump, S.strays, S.aspect, S.scale].join(':');
+  if (patternCache.has(key)) return patternCache.get(key);
+  const { cols, rows } = gridDims();
+  const seed = S.seed * 1009 + i * 97;
+  const raw = new Float32Array(cols * rows);
+  let lo = Infinity, hi = -Infinity;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const u = (x + 0.5) / cols, v = (y + 0.5) / rows;
+    const s = shapeScore(kind, u, v, x, y, seed, cols, rows) + 0.3 * valueNoise(x / 2.2, y / 2.2, seed);
+    raw[y * cols + x] = s; lo = Math.min(lo, s); hi = Math.max(hi, s);
+  }
+  const scores = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const shape = (raw[y * cols + x] - lo) / (hi - lo || 1);
+    let s = S.clump * shape + (1 - S.clump) * hash(x, y, seed, 2);
+    if (hash(x, y, seed, 6) < S.strays) s = hash(x, y, seed, 7);
+    scores.push({ idx: y * cols + x, s });
+  }
+  scores.sort((a, b) => a.s - b.s);
+  const order = new Float32Array(cols * rows);
+  scores.forEach((o, k) => order[o.idx] = k / scores.length);
+  patternCache.set(key, order);
+  return order;
+}
+
+// ---------- timeline ----------
+let timeline = { segs: [], total: 0 };
+function rebuild() {
+  const segs = []; let t = 0;
+  if (S.effect === 'zoom') photos.forEach((p, i) => {
+    const len = S.zSeg + (i === photos.length - 1 ? S.endHold : 0);
+    segs.push({ type: 'zoom', i, t0: t, t1: t + len }); t += len;
+  });
+  else photos.forEach((p, i) => {
+    const wob = 1 + S.jitter * (hash(i, S.seed, 3, 3) * 2 - 1);
+    const hold = Math.max(0.05, S.hold * wob) + (i === photos.length - 1 ? S.endHold : 0);
+    segs.push({ type: 'hold', i, t0: t, t1: t + hold }); t += hold;
+    if (i < photos.length - 1) { const len = S.steps * S.stepHold; segs.push({ type: 'break', i, t0: t, t1: t + len }); t += len; }
+  });
+  timeline = { segs, total: t };
+  if (!playing) draw(cursor);
+  updateClock();
+  scheduleScore();
+}
+
+// ---------- drawing ----------
+function drawFrame(t) {
+  ctx.fillStyle = S.bg; ctx.fillRect(0, 0, W, H);
+  if (!photos.length) { drawEmpty(); return; }
+  const seg = timeline.segs.find(s => t < s.t1) || timeline.segs[timeline.segs.length - 1];
+  if (seg.type === 'zoom') { drawZoom(seg, t); drawCaption(); return; }
+  const { r } = gridDims();
+  if (seg.type === 'hold') {
+    ctx.drawImage(boxFor(photos[seg.i]), r.x, r.y);
+    // The end of a hold leads into the next break's first step.
+    if (seg.i < photos.length - 1) streaksBefore(seg.i, 0, seg.t1 - t, t);
+  } else {
+    const k = Math.min(S.steps - 1, Math.floor((t - seg.t0) / S.stepHold));
+    drawState(seg.i, coverage(k));
+    // The last step leads into the full photo (coverage 1) at the end of the break.
+    streaksBefore(seg.i, k + 1, seg.t0 + (k + 1) * S.stepHold - t, t);
+  }
+  if (S.gridLines) drawGrid();
+  drawCaption();
+}
+
+// ---------- pull back ----------
+// Where photo i sits on screen at time t. Photo i-1 hangs inside it at its anchor, so at the
+// start of the segment photo i is zoomed in until that print fills zStart of the view, then the
+// view pulls back (ease-out, in stop-motion steps) until photo i fills the frame. The first photo
+// has nothing inside it and just settles from a gentle 1.6x.
+function zoomView(seg, t) {
+  const r = photoRect();
+  const motion = Math.max(0.05, S.zSeg - S.zSettle);
+  const stepped = Math.floor((t - seg.t0) * S.zFps) / S.zFps;
+  const u = Math.min(1, stepped / motion);
+  const ease = 1 - Math.pow(1 - u, 1.5);
+  const s0 = seg.i === 0 ? 1.6 : S.zStart / S.zInset;
+  const s = Math.exp(Math.log(s0) * (1 - ease));
+  const a = seg.i === 0 ? { x: 0.5, y: 0.5 } : anchorFor(photos[seg.i]);
+  // Centre the view on the print, but never show past the photo's edges.
+  const vw = 1 / s;
+  const vx = Math.min(Math.max(a.x - vw / 2, 0), 1 - vw), vy = Math.min(Math.max(a.y - vw / 2, 0), 1 - vw);
+  return { x: r.x - vx * s * r.w, y: r.y - vy * s * r.h, w: s * r.w, h: s * r.h, ease };
+}
+function drawZoom(seg, t) {
+  const r = photoRect(), v = zoomView(seg, t);
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.imageSmoothingQuality = 'high';
+  drawNested(seg.i, v.x, v.y, v.w, v.h, 0, v.ease, 1);
+  ctx.restore();
+}
+// Photo i drawn into a screen rect, with the photo before it hanging at its anchor, all the way down.
+// Only the visible part is copied, so a 9x zoom stays cheap; each print is drawn from its own photo, so it stays sharp.
+// The print fades into the wall as the view pulls back (clear at the start, zFade blended at the end);
+// prints further down already finished their own pull back, so they stay at the faded level.
+function drawNested(i, x, y, w, h, depth, ease, alpha) {
+  ctx.globalAlpha = alpha;
+  const r = photoRect(), box = hiBoxFor(photos[i]);
+  const u0 = Math.max(0, (r.x - x) / w), v0 = Math.max(0, (r.y - y) / h);
+  const u1 = Math.min(1, (r.x + r.w - x) / w), v1 = Math.min(1, (r.y + r.h - y) / h);
+  if (u1 <= u0 || v1 <= v0) return;
+  ctx.drawImage(box, u0 * box.width, v0 * box.height, (u1 - u0) * box.width, (v1 - v0) * box.height,
+    x + u0 * w, y + v0 * h, (u1 - u0) * w, (v1 - v0) * h);
+  ctx.globalAlpha = 1;
+  if (i === 0 || w * S.zInset < 2 || depth > 8) return;
+  const a = anchorFor(photos[i]), iw = w * S.zInset, ih = h * S.zInset;
+  const fade = depth === 0 ? S.zFade * ease : S.zFade;
+  drawNested(i - 1, x + a.x * w - iw / 2, y + a.y * h - ih / 2, iw, ih, depth + 1, ease, alpha * (1 - fade));
+}
+
+// Share of tiles showing the new photo after step k. Eases out (about 30 → 55 → 75 → 90%
+// with 4 steps), like the reference: big jumps first, the last few tiles last.
+function coverage(k) {
+  if (k < 0) return 0;
+  if (k >= S.steps) return 1;
+  return 1 - Math.pow(1 - (k + 1) / (S.steps + 1), 1.6);
+}
+
+// Old photo underneath, new photo's tiles on top wherever their order is below q.
+function drawState(i, q) {
+  const { r, cell, cols, rows } = gridDims();
+  const B = boxFor(photos[i + 1]);
+  const order = patternFor(i);
+  ctx.drawImage(boxFor(photos[i]), r.x, r.y);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    if (order[y * cols + x] >= q) continue;
+    const sx = Math.round(x * cell), sy = Math.round(y * cell);
+    const sw = Math.min(Math.round((x + 1) * cell), r.w) - sx, sh = Math.min(Math.round((y + 1) * cell), r.h) - sy;
+    if (sw > 0 && sh > 0) ctx.drawImage(B, sx, sy, sw, sh, r.x + sx, r.y + sy, sw, sh);
+  }
+}
+
+// Streaks show over the old tiles for the last 2 frames (3 on "a lot") before step kNext lands,
+// as in the reference: lines flicker, then the new tiles snap in clean.
+function streaksBefore(i, kNext, timeToNext, t) {
+  if (!S.glitch) return;
+  const frames = S.glitch === 2 ? 3 : 2, win = frames / STREAK_FPS;
+  if (timeToNext <= 0 || timeToNext > win) return;
+  const nth = Math.min(frames - 1, Math.floor((win - timeToNext) * STREAK_FPS));   // 0, 1 (2 on "a lot")
+  drawStreaks(i, coverage(kNext - 1), coverage(kNext), Math.floor(t * STREAK_FPS), (nth + 1) / frames);
+}
+
+// The reference's streaks, seen frame by frame: for the 2 frames before a step lands, thin
+// horizontal lines flicker over the rows that are about to change. Each line is a slice of the
+// new photo (now and then the old one) smeared sideways like motion blur. They ignore the grid,
+// run one to several tiles long, and there are a few on the first frame and more on the second;
+// then the new tiles snap in cleanly on the grid. "a lot" makes them denser and a little thicker.
+let blurCv = null;
+function drawStreaks(i, q0, q1, f, density) {
+  const { r, cell, cols, rows } = gridDims();
+  const A = boxFor(photos[i]), B = boxFor(photos[i + 1]);
+  const order = patternFor(i);
+  const heavy = S.glitch === 2;
+  if (!blurCv) { blurCv = document.createElement('canvas'); blurCv.width = 128; blurCv.height = 256; }
+  const bg = blurCv.getContext('2d');
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  for (let y = 0; y < rows; y++) {
+    let x0 = cols, x1 = -1;
+    for (let x = 0; x < cols; x++) {
+      const o = order[y * cols + x];
+      if (o >= q0 && o < q1) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+    }
+    if (x1 < 0) continue;
+    const lines = Math.round(density * (heavy ? 5 : 3) * (0.5 + hash(y, f, i, 20)) * Math.min(3, 1 + (x1 - x0) / 4));
+    for (let n = 0; n < lines; n++) {
+      const thin = hash(y, n, f, 21);
+      const h = Math.max(3, Math.round(cell * (heavy ? 0.05 : 0.03) + cell * 0.28 * thin * thin * thin));
+      const yy = Math.round(y * cell + hash(y, n, f, 22) * (cell - h));
+      const len = Math.round(cell * (0.8 + hash(y, n, f, 23) * (heavy ? 6 : 4)));
+      const mid = (x0 + hash(y, n, f, 24) * (x1 + 1 - x0)) * cell;
+      const sx = Math.round(Math.min(Math.max(mid - len / 2, 0), r.w - len));
+      const src = hash(y, n, f, 25) < 0.8 ? B : A;
+      // Shrink the slice to a few pixels wide and stretch it back: a cheap sideways motion blur.
+      const k = Math.max(2, Math.round(len / 30)), hh = Math.min(h, blurCv.height);
+      bg.clearRect(0, 0, k, hh);
+      bg.drawImage(src, sx, yy, Math.min(len, r.w - sx), hh, 0, 0, k, hh);
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(blurCv, 0, 0, k, hh, r.x + sx, r.y + yy, len, hh);
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+function drawGrid() {
+  const { r, cell, cols, rows } = gridDims();
+  ctx.save();
+  ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.strokeStyle = 'rgba(150,150,160,.42)'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (let x = 1; x < cols; x++) { const px = r.x + Math.round(x * cell) + .5; ctx.moveTo(px, r.y); ctx.lineTo(px, r.y + r.h); }
+  for (let y = 1; y <= rows; y++) { const py = r.y + Math.round(y * cell) + .5; ctx.moveTo(r.x, py); ctx.lineTo(r.x + r.w, py); }
+  ctx.stroke(); ctx.restore();
+}
+
+function inkOn(bg) { return bg === '#000000' ? '#f2efe8' : '#151515'; }
+function drawCaption() {
+  if (!S.caption.trim()) return;
+  const r = photoRect(), pad = 44;
+  ctx.fillStyle = inkOn(S.bg);
+  ctx.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
+  ctx.textBaseline = 'alphabetic';
+  const x = Math.max(pad, r.x + (r.x ? 0 : pad));
+  const y = S.capPos === 'above' ? r.y - 30 : S.capPos === 'below' ? r.y + r.h + 64 : 150;
+  ctx.fillText(S.caption, x, y);
+}
+function drawEmpty() {
+  ctx.fillStyle = inkOn(S.bg); ctx.font = '400 40px "Instrument Serif", Georgia, serif';
+  ctx.textAlign = 'center'; ctx.fillText('add some photos', W / 2, H / 2); ctx.textAlign = 'left';
+}
+
+// ---------- playback ----------
+let playing = false, cursor = 0, startedAt = 0, rafId = 0;
+let actx = null, musicNode = null;
+let soundMode = 'gen';               // 'gen' (the made-for-it score), 'own' or 'none'
+let ownBuf = null, ownName = '', genBuf = null;
+function currentMusic() { return soundMode === 'gen' ? genBuf : soundMode === 'own' ? ownBuf : null; }
+
+function draw(t) { drawFrame(Math.min(t, Math.max(0, timeline.total - 1e-4))); updateClock(t); }
+function updateClock(t = cursor) {
+  $('clock').textContent = `${t.toFixed(1)} / ${timeline.total.toFixed(1)} s`;
+  if (timeline.total) $('scrub').value = Math.round(t / timeline.total * 1000);
+}
+function ensureAudio() { if (!actx) actx = new AudioContext(); return actx; }
+function startMusic(fromT, dest) {
+  stopMusic();
+  const buf = currentMusic();
+  if (!buf) return;
+  // The score is cut to the timeline, so it starts where the picture is; your own song starts at "your music starts at".
+  const offset = soundMode === 'own' ? (S.musicStart + fromT) % buf.duration : fromT;
+  if (offset >= buf.duration) return;
+  const a = ensureAudio();
+  musicNode = a.createBufferSource(); musicNode.buffer = buf;
+  const gain = a.createGain(); musicNode.connect(gain);
+  gain.connect(a.destination); if (dest) gain.connect(dest);
+  // Fade out over the last second so the video does not end on a cut.
+  const now = a.currentTime, left = timeline.total - fromT;
+  gain.gain.setValueAtTime(1, now); gain.gain.setValueAtTime(1, now + Math.max(0, left - 1)); gain.gain.linearRampToValueAtTime(0, now + left);
+  musicNode.start(now, offset);
+}
+function stopMusic() { if (musicNode) { try { musicNode.stop(); } catch (e) {} musicNode = null; } }
+
+function play(fromT = cursor, onEnd) {
+  if (!photos.length) return;
+  if (fromT >= timeline.total - 0.05) fromT = 0;
+  playing = true; $('play').textContent = 'pause';
+  startedAt = performance.now() - fromT * 1000;
+  startMusic(fromT, recDest);
+  const tick = () => {
+    cursor = (performance.now() - startedAt) / 1000;
+    if (cursor >= timeline.total) { cursor = timeline.total; draw(cursor); pause(); onEnd && onEnd(); return; }
+    draw(cursor); rafId = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function pause() { playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play'; }
+
+$('play').onclick = async () => {
+  if (playing) return pause();
+  ensureAudio().resume();            // inside the click, so the browser lets it play
+  if (soundMode === 'gen') await scorePromise;
+  play();
+  track('preview_play', { effect: S.effect });
+};
+$('scrub').oninput = e => { pause(); cursor = e.target.value / 1000 * timeline.total; draw(cursor); };
+
+// ---------- the made-for-it score ----------
+// An original soundtrack rendered offline from the timeline, so every sound lands on the picture:
+// a soft chord pad that changes when each photo fully arrives, a muted pluck and a projector
+// tick on every tile step, a short digital crackle on every streak flash, and faint vinyl dust.
+// Nothing is sampled, so there is nothing to license. It re-renders when the timing changes.
+const CHORDS = [            // MIDI notes, a slow dreamy loop: Dmaj9, Bm9, Gmaj9, A6/9
+  [38, 50, 57, 61, 64, 66],
+  [35, 47, 54, 57, 61, 62],
+  [31, 43, 50, 54, 57, 59],
+  [33, 45, 52, 54, 59, 61],
+];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+let genTimer = 0, genVersion = 0, scorePromise = Promise.resolve(null);
+
+function scheduleScore() {
+  clearTimeout(genTimer);
+  const v = ++genVersion;
+  scorePromise = new Promise(res => {
+    genTimer = setTimeout(async () => {
+      const buf = photos.length ? await renderScore() : null;
+      if (v === genVersion) genBuf = buf;
+      res(buf);
+    }, 150);
+  });
+}
+
+async function renderScore() {
+  const sr = 44100, total = timeline.total + 1.5;
+  const oc = new OfflineAudioContext(2, Math.ceil(total * sr), sr);
+  const comp = oc.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
+  const master = oc.createGain(); master.gain.value = 0.9;
+  master.connect(comp); comp.connect(oc.destination);
+  const verb = oc.createConvolver(); verb.buffer = impulse(oc, 3);
+  const wet = oc.createGain(); wet.gain.value = 0.45; verb.connect(wet); wet.connect(master);
+  const noise = noiseBuffer(oc, 2);
+
+  if (S.effect === 'zoom') {
+    // Pull back: a new chord, a pluck and a tick on every cut, and a soft falling whoosh
+    // that follows the zoom as it pulls back and slows down.
+    const segs = timeline.segs;
+    segs.forEach((sg, n) => {
+      const t1 = n + 1 < segs.length ? segs[n + 1].t0 : timeline.total;
+      pad(oc, CHORDS[n % CHORDS.length], n === 0 ? 0 : sg.t0, t1, master, verb);
+      if (n > 0) { pluck(oc, CHORDS[n % CHORDS.length][1] + 24, sg.t0, master, verb, 0.1); tick(oc, noise, sg.t0, master, n); }
+      whoosh(oc, noise, sg.t0, Math.max(0.3, S.zSeg - S.zSettle), master, verb, n);
+    });
+    dust(oc, noise, total, master);
+    return oc.startRendering();
+  }
+  const holds = timeline.segs.filter(s => s.type === 'hold');
+  holds.forEach((h, n) => {
+    const t0 = n === 0 ? 0 : h.t0;
+    const t1 = n + 1 < holds.length ? holds[n + 1].t0 : timeline.total;
+    pad(oc, CHORDS[n % CHORDS.length], t0, t1, master, verb);
+  });
+  timeline.segs.filter(s => s.type === 'break').forEach(b => {
+    for (let k = 0; k <= S.steps; k++) {
+      const t = k < S.steps ? b.t0 + k * S.stepHold : b.t1;
+      const arrive = k === S.steps;
+      const chord = CHORDS[(arrive ? b.i + 1 : b.i) % CHORDS.length];
+      const note = arrive ? chord[1] + 24 : chord[2 + ((k + b.i) % (chord.length - 2))] + 12;
+      // With many steps the plucks ripple like a soft arpeggio, so they sit lower than the arrival.
+      pluck(oc, note, t, master, verb, arrive ? 0.11 : 0.04);
+      tick(oc, noise, t, master, b.i * 17 + k);
+      if (S.glitch) flick(oc, noise, t, master, verb, b.i * 31 + k);
+    }
+  });
+  dust(oc, noise, total, master);
+  return oc.startRendering();
+}
+
+function noiseBuffer(oc, sec) {
+  const b = oc.createBuffer(1, Math.ceil(sec * oc.sampleRate), oc.sampleRate), d = b.getChannelData(0);
+  for (let j = 0; j < d.length; j++) d[j] = hash(j, 1, 2, 3) * 2 - 1;
+  return b;
+}
+function impulse(oc, sec) {
+  const n = Math.ceil(sec * oc.sampleRate), b = oc.createBuffer(2, n, oc.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let j = 0; j < n; j++) d[j] = (hash(j, c, 9, 9) * 2 - 1) * Math.pow(1 - j / n, 3); }
+  return b;
+}
+// Warm, slightly wobbly pad: detuned oscillator pairs through a low-pass, slow swell, overlapping into the next chord.
+function pad(oc, notes, t0, t1, dry, wet) {
+  const end = t1 + 1.2;
+  const f = oc.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1300; f.Q.value = 0.4;
+  const g = oc.createGain(); f.connect(g); g.connect(dry); g.connect(wet);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.045, t0 + 0.5);
+  g.gain.setValueAtTime(0.045, t1); g.gain.linearRampToValueAtTime(0, end);
+  const lfo = oc.createOscillator(); lfo.frequency.value = 0.5;
+  const depth = oc.createGain(); depth.gain.value = 5; lfo.connect(depth);    // ±5 cents, a tape wobble
+  lfo.start(t0); lfo.stop(end);
+  notes.forEach((m, j) => {
+    for (const det of j === 0 ? [0] : [-7, 7]) {
+      const o = oc.createOscillator(); o.type = j === 0 ? 'sine' : 'triangle';
+      o.frequency.value = mtof(m); o.detune.value = det; depth.connect(o.detune);
+      const v = oc.createGain(); v.gain.value = j === 0 ? 2.2 : 1;            // the bass sits a little forward
+      o.connect(v); v.connect(f); o.start(t0); o.stop(end);
+    }
+  });
+}
+// A muted, bell-like pluck on each step.
+function pluck(oc, m, t, dry, wet, level) {
+  const g = oc.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+  g.connect(dry); g.connect(wet);
+  [[1, 1], [2.01, 0.25], [3.02, 0.08]].forEach(([mul, amp]) => {
+    const o = oc.createOscillator(); o.frequency.value = mtof(m) * mul;
+    const a = oc.createGain(); a.gain.value = amp; o.connect(a); a.connect(g); o.start(t); o.stop(t + 1.2);
+  });
+}
+// A dry projector-gate tick on each step.
+function tick(oc, noise, t, dest, seed) {
+  const s = oc.createBufferSource(); s.buffer = noise;
+  const f = oc.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600 + hash(seed, 4, 4, 4) * 1400; f.Q.value = 1.4;
+  const g = oc.createGain(); g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+  s.connect(f); f.connect(g); g.connect(dest); s.start(t, hash(seed, 5, 5, 5), 0.05);
+}
+// The streak sound: a soft film-flick, like a strip of film or a page brushing past.
+// Band-passed noise sweeping down from bright to warm over the streak flash, a touch of
+// reverb, and a random lean left or right so consecutive flicks move around.
+// It ends right on the step, where the tick lands.
+function flick(oc, noise, t, dry, wet, seed) {
+  const dur = (S.glitch === 2 ? 3 : 2) / STREAK_FPS, t0 = Math.max(0, t - dur);
+  const s = oc.createBufferSource(); s.buffer = noise;
+  const f = oc.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.9;
+  const top = 5200 + hash(seed, 1, 3, 1) * 2500;
+  f.frequency.setValueAtTime(top, t0); f.frequency.exponentialRampToValueAtTime(top * 0.3, t0 + dur + 0.04);
+  const g = oc.createGain();
+  const level = S.glitch === 2 ? 0.11 : 0.07;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(level, t0 + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.05);
+  const pan = oc.createStereoPanner(); pan.pan.value = (hash(seed, 2, 3, 2) * 2 - 1) * 0.6;
+  s.connect(f); f.connect(g); g.connect(pan); pan.connect(dry);
+  const w = oc.createGain(); w.gain.value = 0.3; pan.connect(w); w.connect(wet);
+  s.start(t0, hash(seed, 3, 3, 3), dur + 0.08);
+}
+// Filtered noise that falls in pitch and fades over the zoom.
+function whoosh(oc, noise, t, dur, dry, wet, seed) {
+  const s = oc.createBufferSource(); s.buffer = noise; s.loop = true;
+  const f = oc.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2;
+  f.frequency.setValueAtTime(2800, t); f.frequency.exponentialRampToValueAtTime(250, t + dur);
+  const g = oc.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(dry); g.connect(wet);
+  s.start(t, hash(seed, 1, 1, 1)); s.stop(t + dur + 0.05);
+}
+// Vinyl dust: a quiet hiss with sparse soft clicks.
+function dust(oc, noise, total, dest) {
+  const hiss = oc.createBufferSource(); hiss.buffer = noise; hiss.loop = true;
+  const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3500;
+  const hg = oc.createGain(); hg.gain.value = 0.006;
+  hiss.connect(lp); lp.connect(hg); hg.connect(dest); hiss.start(0); hiss.stop(total);
+  for (let t = 0.1, j = 0; t < total; t += 0.08 + hash(j, 7, 7, 7) * 0.5, j++) {
+    const s = oc.createBufferSource(); s.buffer = noise;
+    const f = oc.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800 + hash(j, 8, 8, 8) * 3000;
+    const g = oc.createGain(); g.gain.setValueAtTime(0.02 + hash(j, 9, 9, 9) * 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.004);
+    s.connect(f); f.connect(g); g.connect(dest); s.start(t, hash(j, 6, 6, 6), 0.006);
+  }
+}
+
+// ---------- recording ----------
+let recDest = null;
+function pickMime(withAudio) {
+  const list = ['video/mp4;codecs=avc1.640028' + (withAudio ? ',mp4a.40.2' : ''), 'video/mp4', 'video/webm;codecs=vp9' + (withAudio ? ',opus' : ''), 'video/webm'];
+  return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+$('make').onclick = async () => {
+  if (!photos.length) { $('msg').textContent = 'add some photos first.'; return; }
+  if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'this browser cannot record video. try chrome or safari.'; return; }
+  // Start the audio right inside the click, before any await, or the browser keeps it suspended.
+  const audioReady = soundMode === 'none' ? Promise.resolve() : ensureAudio().resume();
+  pause(); $('save').hidden = true; $('make').disabled = true;
+  await Promise.all([document.fonts.ready, audioReady]);
+  if (soundMode === 'gen') await scorePromise;
+  const stream = cv.captureStream(FPS);
+  const music = currentMusic();
+  if (music) { const a = ensureAudio(); recDest =a.createMediaStreamDestination(); recDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
+  const mime = pickMime(!!music);
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 10e6 } : { videoBitsPerSecond: 10e6 });
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    const type = rec.mimeType || mime || 'video/webm';
+    const blob = new Blob(chunks, { type });
+    const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
+    a.href = URL.createObjectURL(blob);
+    a.download = `tile-by-tile.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+    a.hidden = false; $('make').disabled = false;
+    $('msg').textContent = `done · ${(blob.size / 1e6).toFixed(1)} mb · ${type.split(';')[0]}`;
+    recDest = null;
+    if (!blob.size) return;
+    const format = type.includes('mp4') ? 'mp4' : 'webm';
+    track('video_made', { effect: S.effect, seconds: Math.round(timeline.total), format, mb: Math.round(blob.size / 1e6) });
+    counterCall('POST').then(r => {
+      if (!r) return;
+      showMade(r.count);
+      if (r.ok) $('msg').textContent += ` · reel #${r.count.toLocaleString('en-US')}`;
+    });
+  };
+  rec.start(500);
+  track('video_make', { effect: S.effect, photos: photos.length, seconds: Math.round(timeline.total), sound: soundMode });
+  $('msg').textContent = 'recording… keep this tab in front';
+  play(0, () => setTimeout(() => rec.stop(), 200));
+};
+
+// ---------- controls ----------
+function renderThumbs() {
+  const box = $('thumbs'); box.innerHTML = '';
+  photos.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    d.innerHTML = `<img alt=""><span class="n mono">${String(i + 1).padStart(2, '0')}</span><div class="acts"><button data-a="l" aria-label="move earlier">←</button><button data-a="x" aria-label="remove">×</button><button data-a="r" aria-label="move later">→</button></div>`;
+    d.querySelector('img').src = p.url;
+    d.querySelector('.acts').onclick = e => {
+      const a = e.target.dataset.a; if (!a) return;
+      const list = photos.slice();
+      if (a === 'x') list.splice(i, 1);
+      if (a === 'l' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+      if (a === 'r' && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+      patternCache.clear(); photos = list; renderThumbs(); rebuild();
+    };
+    box.appendChild(d);
+  });
+}
+$('addPhotos').onchange = async e => {
+  const files = [...e.target.files].sort((a, b) => a.lastModified - b.lastModified);
+  const added = await Promise.all(files.map(f => { const url = URL.createObjectURL(f); return loadImage(url).then(img => ({ img, url, name: f.name, box: null })); }));
+  e.target.value = '';
+  setPhotos(photos.concat(added));
+  track('photos_add', { count: added.length, total: photos.length });
+};
+$('useSamples').onclick = () => { useSamples(); track('samples_use'); };
+$('save').addEventListener('click', () => track('video_save', { effect: S.effect }));
+document.querySelector('nav a.ig').addEventListener('click', () => track('instagram_click', { from: 'nav' }));
+document.querySelector('.tagme a.ig').addEventListener('click', () => track('instagram_click', { from: 'save' }));
+document.querySelector('a.fonder').addEventListener('click', () => track('fonder_click', { from: 'save' }));
+document.querySelector('.app-banner-link').addEventListener('click', () => track('fonder_click', { from: 'banner' }));
+$('clearPhotos').onclick = () => { pause(); cursor = 0; setPhotos([]); };
+$('music').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { ownBuf = await ensureAudio().decodeAudioData(await f.arrayBuffer()); ownName = f.name; soundMode = 'own'; }
+  catch (err) { $('msg').textContent = 'could not read that sound file.'; }
+  e.target.value = ''; switchSound();
+};
+$('genMusic').onclick = () => { soundMode = 'gen'; switchSound(); };
+$('noMusic').onclick = () => { soundMode = 'none'; switchSound(); };
+function switchSound() { syncOutputs(); track('sound_select', { mode: soundMode }); if (playing) { pause(); play(); } }
+$('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await scorePromise; play(cursor); } };
+function firstBreak() { const b = timeline.segs.find(s => s.type === 'break'); return b ? Math.max(0, b.t0 - 0.4) : 0; }
+
+const geometryKeys = new Set(['cols', 'aspect', 'scale', 'grain']);
+
+// Pull back: pause on a photo and click the reel to hang the photo before it there.
+cv.addEventListener('click', e => {
+  if (S.effect !== 'zoom' || playing || !photos.length) return;
+  const seg = timeline.segs.find(s => cursor < s.t1) || timeline.segs[timeline.segs.length - 1];
+  if (seg.i === 0) { $('msg').textContent = 'the first photo has nothing hanging on it. pick a later one.'; return; }
+  const b = cv.getBoundingClientRect();
+  const px = (e.clientX - b.left) * W / b.width, py = (e.clientY - b.top) * H / b.height;
+  const v = zoomView(seg, cursor);
+  const ax = (px - v.x) / v.w, ay = (py - v.y) / v.h, m = S.zInset / 2;
+  if (ax < 0 || ax > 1 || ay < 0 || ay > 1) return;
+  photos[seg.i].anchorUser = { x: Math.min(Math.max(ax, m), 1 - m), y: Math.min(Math.max(ay, m), 1 - m) };
+  $('msg').textContent = `photo ${seg.i} now hangs on photo ${seg.i + 1}.`;
+  track('spot_place');
+  draw(cursor);
+});
+$('resetSpots').onclick = () => { photos.forEach(p => p.anchorUser = null); draw(cursor); };
+document.querySelectorAll('.seg').forEach(seg => {
+  const key = seg.dataset.key;
+  seg.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = b.dataset.v; S[key] = isNaN(+v) || key === 'bg' ? v : +v;
+    if (geometryKeys.has(key)) invalidateBoxes();
+    syncOutputs(); rebuild();
+    if (key === 'effect') track('effect_select', { effect: v });
+    else if (key === 'pattern') track('pattern_select', { pattern: v });
+    else track('setting_change', { setting: key, value: String(v) });
+  };
+});
+document.querySelectorAll('[data-key]').forEach(el => {
+  if (el.classList.contains('seg')) return;
+  el.addEventListener('input', () => {
+    S[el.dataset.key] = el.type === 'range' ? +el.value : el.value;
+    if (geometryKeys.has(el.dataset.key)) invalidateBoxes();
+    if (el.dataset.key === 'clump') patternCache.clear();
+    syncOutputs(); rebuild();
+  });
+});
+function syncOutputs() {
+  document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(S[seg.dataset.key]) === b.dataset.v))));
+  document.querySelectorAll('input[data-key]').forEach(el => { if (el.type === 'range') el.value = S[el.dataset.key]; else if (document.activeElement !== el) el.value = S[el.dataset.key]; });
+  const zoom = S.effect === 'zoom';
+  $('zoomBox').hidden = !zoom; $('tilesBox').hidden = zoom;
+  document.querySelectorAll('.tilesOnly').forEach(el => el.hidden = zoom);
+  cv.style.cursor = zoom ? 'crosshair' : '';
+  $('zSegOut').textContent = S.zSeg.toFixed(1) + ' s';
+  $('zFpsOut').textContent = S.zFps + ' / s';
+  $('zStartOut').textContent = Math.round(S.zStart * 100) + '%';
+  $('zInsetOut').textContent = Math.round(S.zInset * 100) + '%';
+  $('zSettleOut').textContent = S.zSettle.toFixed(2) + ' s';
+  $('grainOut').textContent = Math.round(S.grain * 100) + '%';
+  $('zFadeOut').textContent = Math.round(S.zFade * 100) + '%';
+  $('stepsOut').textContent = S.steps;
+  $('stepHoldOut').textContent = S.stepHold.toFixed(2) + ' s';
+  $('clumpOut').textContent = Math.round(S.clump * 100) + '%';
+  $('straysOut').textContent = Math.round(S.strays * 100) + '%';
+  $('scaleOut').textContent = Math.round(S.scale * 100) + '%';
+  $('holdOut').textContent = S.hold.toFixed(1) + ' s';
+  $('jitterOut').textContent = Math.round(S.jitter * 100) + '%';
+  $('endOut').textContent = S.endHold.toFixed(1) + ' s';
+  $('musicOut').textContent = S.musicStart.toFixed(1) + ' s';
+  $('musicName').textContent = soundMode === 'gen' ? 'made for it' : soundMode === 'own' ? ownName : 'none';
+  $('genMusic').setAttribute('aria-pressed', String(soundMode === 'gen'));
+  $('ownMusic').setAttribute('aria-pressed', String(soundMode === 'own'));
+  $('noMusic').setAttribute('aria-pressed', String(soundMode === 'none'));
+  $('seedOut').textContent = 'pattern #' + S.seed;
+}
+
+syncOutputs();
+useSamples();
+document.fonts.ready.then(() => { if (!playing) draw(cursor); });
+counterCall('GET').then(r => { if (r) showMade(r.count); });
+</script>
+</body>
+</html>

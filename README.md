@@ -56,6 +56,21 @@ edit the sources below, then rebuild.
   current, without the app repo. Real stock and simulation names are refused here as on the
   homepage.
 
+## Reel maker
+
+`/reel/index.html` (English only) is "tile by tile", a page that turns photos into a 9:16 reel in the
+browser (canvas + MediaRecorder; photos never leave the device). It is a copy of `index.html` from the
+year-reel-prototype repo with the site's parts added: the self-hosted fonts (Instrument Serif, JetBrains
+Mono, plus the bars' Be Vietnam Pro and Bricolage Grotesque), the App Store bar's head and bar,
+`/home/consent.js` with the banner, and a Fonder card under the save button (`ct=reel-page`). The sample
+photos are `img/reel/*.jpg` (1280 px, no metadata), listed in the page's `window.SAMPLES`. Edit the
+prototype, then carry the change across by hand; `--check` holds the page's consent and App Store parts
+like every other page.
+
+- **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
+  VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
+  reached, the count just stays hidden.
+
 ## The 30-day challenge
 
 `python3 tools/challenge_post.py <day> [--dry-run]` posts one day of the challenge to Threads and
@@ -77,7 +92,7 @@ only Apple's banner, never both.
 - **Source:** `APP_BANNER_HEAD` (the meta, a small head script that decides before first paint, and the
   stylesheet link) and `app_banner_html()` in `tools/build_home.py`. The look is `home/app-banner.css`, and the
   copy is the `banner_*` keys of `home/strings.*.json`. The home, diary and recipes builders insert both
-  parts. The hand-written pages (privacy, terms, and support in both languages) carry copies, which
+  parts. The hand-written pages (privacy, terms, support in both languages, and the reel maker) carry copies, which
   `build_home.py --check` holds to the source.
 - **Tests:** `python3 tools/shots.py --app-banner` runs `tests/app_banner.html`: the decision for each
   browser, and the bar's link, position and close on a real page.
@@ -86,8 +101,11 @@ only Apple's banner, never both.
 
 Google Analytics 4 (`ga4` in `config.json`) runs only after a visitor says OK on the banner: `home/consent.js`
 stores the choice in `localStorage` (`fonder-analytics`) and makes no request to Google before then or after
-"No thanks". Every page (home EN/VI, diary, recipes, privacy, terms) loads it and carries the banner; `tools/build_home.py
+"No thanks". Every page (home EN/VI, diary, recipes, privacy, terms, support, reel) loads it and carries the banner; `tools/build_home.py
 --check` holds the id in `consent.js` equal to `config.json` and checks each page. The homepage sends
 `chapter_view`, `slider_touch`, `action_click`, `lang_bar_accept`, `diary_click` and `recipes_click`, plus `page_lang` on every
 page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click` and `scene_pick` through the same
-gate; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
+gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
+`reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,
+`reel_spot_place`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
+`reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
