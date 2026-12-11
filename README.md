@@ -103,7 +103,7 @@ Google Analytics 4 (`ga4` in `config.json`) runs only after a visitor says OK on
 stores the choice in `localStorage` (`fonder-analytics`) and makes no request to Google before then or after
 "No thanks". Every page (home EN/VI, diary, recipes, privacy, terms, support, reel) loads it and carries the banner; `tools/build_home.py
 --check` holds the id in `consent.js` equal to `config.json` and checks each page. The homepage sends
-`chapter_view`, `slider_touch`, `action_click`, `lang_bar_accept`, `diary_click` and `recipes_click`, plus `page_lang` on every
+`chapter_view`, `slider_touch`, `action_click`, `lang_bar_accept`, `diary_click`, `recipes_click` and `reel_click`, plus `page_lang` on every
 page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click` and `scene_pick` through the same
 gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
 `reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,

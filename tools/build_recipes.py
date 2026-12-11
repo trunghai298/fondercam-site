@@ -887,13 +887,13 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 {app_banner_html(banner_strings(lang))}
 <header class="site-nav">
   <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
-  <nav><a href="{ch["self"]}" aria-current="page">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{esc(ch["toggle_label"])}</a></nav>
+  <nav><a href="{ch["self"]}" aria-current="page">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{esc(ch["toggle_label"])}</a></nav>
 </header>
 <main>{hero_section(dims, tr)}{find_section(tr)}{anatomy_section(dims, tr, label_tr)}{scene_section(data, dims, tr)}{build_section(tr)}{featured_section(data, dims, occasions, tr, lang)}{choose_section(data, tr)}{before_section(tr)}{catalogue_section(data, dims, occasions, tr, lang, cat_vi)}{manifesto_section(tr)}{cta_section(tr, lang)}
 </main>
 <footer class="site-footer">
   <p>{esc(tr("footer.line", "Made in H\u00e0 N\u1ed9i by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner's own frames."))}</p>
-  <nav><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/privacy/">{esc(ch["privacy"])}</a><a href="/terms/">{esc(ch["terms"])}</a></nav>
+  <nav><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="/privacy/">{esc(ch["privacy"])}</a><a href="/terms/">{esc(ch["terms"])}</a></nav>
 </footer>
 <div class="consent-bar" hidden>
   <p>{esc(tr("consent.text", "This site uses Google Analytics to count visits. OK?"))}</p>
