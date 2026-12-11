@@ -80,6 +80,8 @@ box-shadow:0 10px 30px rgba(0,0,0,.35);font:400 15px/1.4 "Be Vietnam Pro",ui-san
       on('.site-nav a[href$="/recipes/"]', 'click', () => track('recipes_click', { from: 'header' }));
       on('.site-footer a[href$="/recipes/"]', 'click', () => track('recipes_click', { from: 'footer' }));
       on('main a[href$="/recipes/"]', 'click', () => track('recipes_click', { from: 'teaser' }));
+      on('.site-nav a[href="/reel/"]', 'click', () => track('reel_click', { from: 'header' }));
+      on('.site-footer a[href="/reel/"]', 'click', () => track('reel_click', { from: 'footer' }));
     }
     // A chapter counts as seen when any of it crosses the middle of the screen — pinned chapters are
     // several screens tall, so a share of their area would never be reached. Only a sent view retires a
