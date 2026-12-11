@@ -32,6 +32,8 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 .open{background:var(--amber);color:#1c1a18}
 .store{margin-top:12px;border:1px solid rgba(243,239,232,.28);color:var(--ink)}
 .note{margin:22px 0 0;color:var(--muted);font-size:14px}
+.soon{margin:0;border:1px dashed rgba(225,173,102,.6);color:var(--amber)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -41,9 +43,12 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <p class="kicker">Recipe</p>
   <h1>Petal Pop 400</h1>
   <p class="line">Every photo comes back with flowers.</p>
-  <a class="btn open" href="fonder://recipe?r=Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBQZXRhbCBQb3AgNDAwCkZyb206IEZvbmRlcgpTaGFyZWQ6IDIwMjYtMTItMTEKCkJhc2U6IFBldGFsIFBvcCA0MDAKRHluYW1pYyBSYW5nZTogMTAwCkV4cG9zdXJlOiArMS8zCkhpZ2hsaWdodDogLTEKU2hhZG93OiAwCkNvbG9yOiArMgpDb2xvciBDaHJvbWU6IE9mZgpDb2xvciBDaHJvbWUgQmx1ZTogV2VhawpXQjogQXV0byBSMCBCMApDbGFyaXR5OiAwClNoYXJwbmVzczogMApHcmFpbjogMzMgLyBMYXJnZQpIYWxhdGlvbjogNgpWaWduZXR0ZTogMTAKQ2hhcmFjdGVyOiBQZXRhbCBQb3AgTmVnCkRyaWZ0OiAwCkJsZWVkOiA1CkNvbXByZXNzOiA1CkN1cnZlOiAwLDQgLyA2NCw3MyAvIDEyOCwxNDUgLyAyNTUsMjU1">Open in Fonder</a>
+  <!-- Petal Pop 400 arrives with Fonder 1.9; until then the app cannot open this recipe (it answers
+       "Unknown base look"). On 1.9's release day: drop `hidden` from the link below and delete the "soon" line. -->
+  <p class="btn soon">Opens in Fonder 1.9, coming soon</p>
+  <a class="btn open" hidden href="fonder://recipe?r=Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBQZXRhbCBQb3AgNDAwCkZyb206IEZvbmRlcgpTaGFyZWQ6IDIwMjYtMTItMTEKCkJhc2U6IFBldGFsIFBvcCA0MDAKRHluYW1pYyBSYW5nZTogMTAwCkV4cG9zdXJlOiArMS8zCkhpZ2hsaWdodDogLTEKU2hhZG93OiAwCkNvbG9yOiArMgpDb2xvciBDaHJvbWU6IE9mZgpDb2xvciBDaHJvbWUgQmx1ZTogV2VhawpXQjogQXV0byBSMCBCMApDbGFyaXR5OiAwClNoYXJwbmVzczogMApHcmFpbjogMzMgLyBMYXJnZQpIYWxhdGlvbjogNgpWaWduZXR0ZTogNDAKQ2hhcmFjdGVyOiBQZXRhbCBQb3AgTmVnCkRyaWZ0OiAwCkJsZWVkOiA1CkNvbXByZXNzOiA1CkN1cnZlOiAwLDQgLyA2NCw3MyAvIDEyOCwxNDUgLyAyNTUsMjU1">Open in Fonder</a>
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=qr-petalpop&mt=8">Get Fonder on the App Store</a>
-  <p class="note">Open in Fonder shows the recipe with all its settings. It's a Pro recipe on the Petal Pop Neg film, new in Fonder 1.9: keeping it and shooting with it needs Fonder's one-time unlock.</p>
+  <p class="note">From Fonder 1.9, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Petal Pop Neg film, new in Fonder 1.9: keeping it and shooting with it needs Fonder's one-time unlock.</p>
 </main>
 </body>
 </html>
