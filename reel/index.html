@@ -129,6 +129,10 @@ a.ig:hover{border-bottom-color:#e1306c}
 .fonder b{font:400 20px/1.1 "Instrument Serif",Georgia,serif}
 .fonder small{color:var(--mute);font-size:12px}
 .fonder i{flex:none;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
+/* While a video records, this takes the Fonder link's place: leaving the tab would spoil the recording. */
+.wait{margin:12px 0 0;padding:14px;border:1px solid var(--ink);border-radius:14px}
+.wait .mono{display:block;margin-bottom:8px}
+.wait p{margin:0 0 12px;text-transform:none}
 </style>
 <script defer src="/home/consent.js"></script>
 </head>
@@ -236,6 +240,11 @@ a.ig:hover{border-bottom-color:#e1306c}
           <button id="make" class="solid" type="button">make video</button>
           <a id="save" class="btn" hidden download>save video</a>
           <span id="msg"></span>
+        </div>
+        <div class="wait" id="wait" hidden>
+          <span class="mono">while you wait</span>
+          <p id="waitText">Like the film look? Fonder is a film camera for iPhone, free to try.</p>
+          <div class="row" id="waitAsk"><button class="solid" id="waitYes" type="button">show me after</button><button id="waitNo" type="button">no thanks</button></div>
         </div>
         <p class="tagme">posting it? tag <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a> in your post so i can see what you made ♡</p>
         <a class="fonder" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=reel-page&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="40" height="40" alt=""><span><b>Fonder</b><small>Like the film look? Fonder is a film camera for iPhone.</small></span><i>Get the app</i></a>
@@ -957,6 +966,24 @@ function pickMime(withAudio) {
   const list = ['video/mp4;codecs=avc1.640028' + (withAudio ? ',mp4a.40.2' : ''), 'video/mp4', 'video/webm;codecs=vp9' + (withAudio ? ',opus' : ''), 'video/webm'];
   return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 }
+// While a video records, the Fonder link gives way to a question that keeps the visitor on the page.
+// "show me after" puts the link right under the save button once the video is done, "no thanks" hides
+// it, and no answer leaves it where it was. It asks until it gets an answer, then not again this visit.
+const fonderLink = document.querySelector('a.fonder');
+let fonderAnswer = null;               // null, 'yes' or 'no'
+function askWhileRecording() { fonderLink.hidden = true; $('wait').hidden = fonderAnswer !== null; }
+function endWait() { $('wait').hidden = true; fonderLink.hidden = fonderAnswer === 'no'; }
+function answerWait(answer) {
+  fonderAnswer = answer;
+  track('fonder_interest', { answer });
+  if (answer === 'no') { $('wait').hidden = true; return; }
+  $('waitAsk').hidden = true;
+  $('waitText').textContent = 'Got it. The link will be here when your video is done.';
+  document.querySelector('.export').after(fonderLink);
+}
+$('waitYes').onclick = () => answerWait('yes');
+$('waitNo').onclick = () => answerWait('no');
+
 $('make').onclick = async () => {
   if (!photos.length) { $('msg').textContent = 'add some photos first.'; return; }
   if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'this browser cannot record video. try chrome or safari.'; return; }
@@ -978,7 +1005,7 @@ $('make').onclick = async () => {
     const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
     a.href = URL.createObjectURL(blob);
     a.download = `tile-by-tile.${type.includes('mp4') ? 'mp4' : 'webm'}`;
-    a.hidden = false; $('make').disabled = false;
+    a.hidden = false; $('make').disabled = false; endWait();
     $('msg').textContent = `done · ${(blob.size / 1e6).toFixed(1)} mb · ${type.split(';')[0]}`;
     recDest = null;
     if (!blob.size) return;
@@ -993,6 +1020,7 @@ $('make').onclick = async () => {
   rec.start(500);
   track('video_make', { effect: S.effect, photos: photos.length, seconds: Math.round(timeline.total), sound: soundMode });
   $('msg').textContent = 'recording… keep this tab in front';
+  askWhileRecording();
   play(0, () => setTimeout(() => rec.stop(), 200));
 };
 
@@ -1025,7 +1053,7 @@ $('useSamples').onclick = () => { useSamples(); track('samples_use'); };
 $('save').addEventListener('click', () => track('video_save', { effect: S.effect }));
 document.querySelector('nav a.ig').addEventListener('click', () => track('instagram_click', { from: 'nav' }));
 document.querySelector('.tagme a.ig').addEventListener('click', () => track('instagram_click', { from: 'save' }));
-document.querySelector('a.fonder').addEventListener('click', () => track('fonder_click', { from: 'save' }));
+fonderLink.addEventListener('click', () => track('fonder_click', { from: fonderAnswer === 'yes' ? 'wait' : 'save' }));
 document.querySelector('.app-banner-link').addEventListener('click', () => track('fonder_click', { from: 'banner' }));
 $('clearPhotos').onclick = () => { pause(); cursor = 0; setPhotos([]); };
 $('music').onchange = async e => {
