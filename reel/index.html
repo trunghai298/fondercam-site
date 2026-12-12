@@ -88,7 +88,7 @@ canvas#cv{width:100%;height:100%;display:block}
 button,.btn{font:inherit;text-transform:lowercase;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--ink)}
 button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:disabled{opacity:.4;cursor:default}
+button:disabled,input:disabled,.btn:has(input:disabled){opacity:.4;cursor:default}
 section{border-top:1px solid var(--line);padding:18px 0 22px}
 section>h2{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
 section>.hint{color:var(--mute);margin:0 0 14px}
@@ -139,7 +139,7 @@ a.ig:hover{border-bottom-color:#e1306c}
 <body>
 <aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
 <div class="wrap">
-  <nav class="top"><span><b>tile by tile</b> · prototype<span id="madeNav" hidden></span></span><span>photos stay on this device · made by <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a></span></nav>
+  <nav class="top"><span><b>tile by tile</b><span id="madeNav" hidden></span></span><span>photos stay on this device · made by <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a></span></nav>
   <header>
     <h1>the year, <i>tile by tile.</i></h1>
     <p>one photo at a time on a sheet of graph paper. each new photo breaks in square by square, with a little glitch, like a stop-motion. preview it here, then save a 9:16 video.</p>
@@ -984,12 +984,18 @@ function answerWait(answer) {
 $('waitYes').onclick = () => answerWait('yes');
 $('waitNo').onclick = () => answerWait('no');
 
+// A recording ends when playback reaches the end, so whatever stops playback would leave it running
+// for good. These controls do, so they are off while a video records.
+function lockPlayback(locked) {
+  for (const id of ['play', 'scrub', 'clearPhotos', 'genMusic', 'noMusic', 'music']) $(id).disabled = locked;
+}
+
 $('make').onclick = async () => {
   if (!photos.length) { $('msg').textContent = 'add some photos first.'; return; }
   if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'this browser cannot record video. try chrome or safari.'; return; }
   // Start the audio right inside the click, before any await, or the browser keeps it suspended.
   const audioReady = soundMode === 'none' ? Promise.resolve() : ensureAudio().resume();
-  pause(); $('save').hidden = true; $('make').disabled = true;
+  pause(); $('save').hidden = true; $('make').disabled = true; lockPlayback(true);
   await Promise.all([document.fonts.ready, audioReady]);
   if (soundMode === 'gen') await scorePromise;
   const stream = cv.captureStream(FPS);
@@ -1005,7 +1011,7 @@ $('make').onclick = async () => {
     const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
     a.href = URL.createObjectURL(blob);
     a.download = `tile-by-tile.${type.includes('mp4') ? 'mp4' : 'webm'}`;
-    a.hidden = false; $('make').disabled = false; endWait();
+    a.hidden = false; $('make').disabled = false; lockPlayback(false); endWait();
     $('msg').textContent = `done · ${(blob.size / 1e6).toFixed(1)} mb · ${type.split(';')[0]}`;
     recDest = null;
     if (!blob.size) return;
