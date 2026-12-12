@@ -138,7 +138,13 @@ def match_export(name, recipes, films):
     return None, None
 
 
-def render_harness(filmcam, out):
+def strip_test_targets(manifest):
+    """FilmKit's test targets, one per line, out of its manifest: their sources aren't copied.
+    A line, not up to the first ")": a test target can carry resources: [.copy("Fixtures")]."""
+    return re.sub(r"\n[ \t]*\.testTarget\(.*\),[ \t]*(?=\n)", "", manifest)
+
+
+def render_harness(filmcam, out, frame):
     """Copy the app's FilmKit package (symlinks resolved), add tools/siterender/ as an
     executable target, build it, and run it: the catalogue dump, every film's palette
     line and the anatomy pairs all come out of the app's own code."""
@@ -147,7 +153,7 @@ def render_harness(filmcam, out):
         pkg.mkdir()
         run("cp", "-RL", filmcam / "FilmKit/Package.swift", filmcam / "FilmKit/Sources", pkg)
         manifest = (pkg / "Package.swift").read_text(encoding="utf-8")
-        manifest = re.sub(r"\n\s*\.testTarget\([^)]*\),", "", manifest)
+        manifest = strip_test_targets(manifest)
         manifest = manifest.replace(
             '.executable(name: "filmfit", targets: ["FilmFitCLI"]),',
             '.executable(name: "filmfit", targets: ["FilmFitCLI"]),\n        .executable(name: "siterender", targets: ["SiteRenderCLI"]),')
@@ -160,7 +166,7 @@ def render_harness(filmcam, out):
         shutil.copy(ROOT / "tools/siterender/main.swift", pkg / "Sources/SiteRenderCLI/main.swift")
         subprocess.run(["swift", "build", "-c", "release", "--package-path", str(pkg)], check=True, capture_output=True)
         run(pkg / ".build/release/siterender",
-            "--frame", neutral_frame(frames_dir(sys.argv[1:]))[0],
+            "--frame", frame,
             "--luts", filmcam / "App/Resources/LUTs",
             "--characters", filmcam / "App/Resources/Characters",
             "--out", out, "--reference", "neg1998", "--longEdge", "1200",
@@ -178,19 +184,41 @@ def neutral_frame(frames):
     return numbered[0]
 
 
+def carried_scene(recipes, old):
+    """--keep-photos: the same-scene strip as the last full sync left it, and its flag on the
+    recipes it shows, so a catalogue grown from the app keeps the photos already on the site."""
+    if not old:
+        return []
+    shown = {r["id"] for r in old.get("recipes", []) if r.get("scene")}
+    for r in recipes:
+        if r["id"] in shown:
+            r["scene"] = True
+    return old.get("scene", [])
+
+
 def sync(argv):
     filmcam = cfg_filmcam(argv)
-    frames = frames_dir(argv)
     if not filmcam.is_dir():
         raise BuildError(f"filmcam repo not found at {filmcam} (config.json `filmcam` or --filmcam PATH)")
-    neutral, frame_no = neutral_frame(frames)
+    # --keep-photos: every recipe the app ships, its card text and its in-app sample, without
+    # the owner's camera exports — the scene strip, hero and anatomy renders stay as they are.
+    keep = "--keep-photos" in argv
+    old = json.loads(DATA.read_text(encoding="utf-8")) if keep and DATA.exists() else None
 
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
-        render_harness(filmcam, work)
+        if keep:
+            # The harness renders its anatomy pairs over a frame; any photo does, and none is kept.
+            frame = work / "frame.jpg"
+            run("sips", "-s", "format", "jpeg", filmcam / "App/Resources/Samples/summer-01.heic", "--out", frame)
+        else:
+            frames = frames_dir(argv)
+            neutral, frame_no = neutral_frame(frames)
+            frame = neutral
+        render_harness(filmcam, work, frame)
         looks = json.loads((work / "catalogue.json").read_text(encoding="utf-8"))
         pal = json.loads((work / "palettes.json").read_text(encoding="utf-8"))
-        for slug in ANATOMY_SLUGS:
+        for slug in ([] if keep else ANATOMY_SLUGS):
             for edge in ANATOMY_EDGES:
                 q = (5 if edge == 700 else 6) if slug == "grain" else (6 if edge == 700 else 7)
                 encode(work / f"anatomy/{slug}-{edge}.jpg", IMG / f"anatomy/{slug}-{edge}.jpg", "null", q)
@@ -204,7 +232,9 @@ def sync(argv):
             meta = json.loads((filmcam / f"App/Resources/LookMetadata/{look['id']}.json").read_text(encoding="utf-8"))
             film_id = look["filmCharacter"]
             film_meta = json.loads((filmcam / f"App/Resources/FilmMetadata/{film_id}.json").read_text(encoding="utf-8"))
-            if look["id"] in FACE_SAMPLES:
+            if keep and (IMG / f"samples/{look['id']}.jpg").exists():
+                pass   # the sample already on the site stays byte for byte
+            elif look["id"] in FACE_SAMPLES:
                 encode(work / f"looks/{look['id']}.jpg", IMG / f"samples/{look['id']}.jpg",
                        "scale=800:-2:flags=lanczos", 6)
             else:
@@ -228,6 +258,9 @@ def sync(argv):
         # names. Anything else in the folder is a personal recipe and is skipped.
         films = pal["names"]
         scene, matched, skipped = [], [], []
+        if keep:
+            scene = carried_scene(recipes, old)
+            frames = None
         x, y = BORDER
         ix, iy, iw, ih = INSET
 
@@ -237,8 +270,9 @@ def sync(argv):
                 encode(src, IMG / f"scene/{slug}-{w}.jpg",
                        f"crop={iw}:{ih}:{cx}:{cy},scale={w}:-2:flags=lanczos", 7 if w <= 1080 else 10)
 
-        scene_encode(neutral, "no-look", developed=False)
-        for f in sorted(frames.glob("*.JPG")):
+        if not keep:
+            scene_encode(neutral, "no-look", developed=False)
+        for f in ([] if keep else sorted(frames.glob("*.JPG"))):
             if f == neutral:
                 continue
             stem = re.sub(rf"\s+{frame_no}$", "", f.stem)
@@ -264,14 +298,15 @@ def sync(argv):
             else:
                 skipped.append(f.name)
         order = {r["id"]: i for i, r in enumerate(recipes)}
-        scene.sort(key=lambda s: (s["custom"], s.get("film", False), order.get(s["slug"], 99)))
+        if not keep:
+            scene.sort(key=lambda s: (s["custom"], s.get("film", False), order.get(s["slug"], 99)))
 
         # The hero pair: the neutral capture against the owner's Toffee Neg Roll develop
         # of the same shutter press, border cropped so the two halves align exactly.
-        toffee = frames / f"Toffee Neg on Roll {frame_no}.JPG"
-        if not toffee.is_file():
+        toffee = None if keep else frames / f"Toffee Neg on Roll {frame_no}.JPG"
+        if toffee is not None and not toffee.is_file():
             raise BuildError(f"hero develop missing: {toffee}")
-        for w in HERO_WIDTHS:
+        for w in ([] if keep else HERO_WIDTHS):
             q = 4 if w <= 800 else (5 if w <= 1600 else 7)
             encode(neutral, IMG / f"hero/before-{w}.jpg", f"crop={iw}:{ih}:{ix}:{iy},scale={w}:-2:flags=lanczos", q)
             encode(toffee, IMG / f"hero/after-{w}.jpg", f"crop={iw}:{ih}:{x + ix}:{y + iy},scale={w}:-2:flags=lanczos", q)
@@ -933,8 +968,9 @@ def check_names(text, where):
 # The budget covers true-2x variants for a 21-state scene viewer whose big renditions load
 # only when picked; the page's initial load is the hero pair plus lazy images on approach.
 # It also has to hold one lazy card image per shipped recipe: raised from 16.5 MB when the
-# fiftieth recipe's sample arrived with 17 KB of room left.
-def check_images(budget=16_700_000, long_edge=2200):
+# fiftieth recipe's sample arrived with 17 KB of room left. Raised again to 19.8 MB on
+# 2026-12-13, when the catalogue grew from 51 recipes to 79 (28 lazy card images, ~2.9 MB).
+def check_images(budget=19_800_000, long_edge=2200):
     total = 0
     for path in sorted(IMG.rglob("*.jpg")):
         data = path.read_bytes()

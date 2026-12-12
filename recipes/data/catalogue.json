@@ -7,7 +7,7 @@
         "id": "daylight-cine",
         "name": "Daylight Cine",
         "palette": [
-          "#30393c",
+          "#323a3d",
           "#ad5545",
           "#d9a074",
           "#5d7d3c",
@@ -30,7 +30,7 @@
         "id": "harbour-cool",
         "name": "Harbour Cool",
         "palette": [
-          "#32393e",
+          "#333a3f",
           "#ac545c",
           "#cb9c72",
           "#3e8256",
@@ -53,12 +53,12 @@
         "id": "amber-neg",
         "name": "Amber Neg",
         "palette": [
-          "#35393e",
+          "#373b40",
           "#b24d35",
           "#e5ac7a",
           "#5f7c3d",
           "#5f7cb6",
-          "#e1d3c6"
+          "#e1d2c5"
         ],
         "line": "Warm skin against a heavy sky. Reds turn toward orange and gain weight, growing warmer still as they brighten, while blue turns toward violet and darkens — so a face warms as the sky behind it goes down. Skin is held back from following the reds too far and eased at its brightest, so a lit cheek keeps its shape."
       },
@@ -76,12 +76,12 @@
         "id": "chrome-slide",
         "name": "Chrome Slide",
         "palette": [
-          "#313337",
+          "#323539",
           "#b84d3a",
           "#e1a675",
           "#008b4d",
           "#3f90cc",
-          "#d9d8d5"
+          "#d7d6d3"
         ],
         "line": "The one slide film here, and it behaves like one: every colour heavy, green deepest of all and turned toward blue, and the dark end closing up instead of opening. A sky goes deep rather than pale. Nothing holds skin back, so a face takes the full weight of the colour — the honest cost of a picture this dense."
       },
@@ -99,12 +99,12 @@
         "id": "amber-neg",
         "name": "Amber Neg",
         "palette": [
-          "#35393e",
+          "#373b40",
           "#b24d35",
           "#e5ac7a",
           "#5f7c3d",
           "#5f7cb6",
-          "#e1d3c6"
+          "#e1d2c5"
         ],
         "line": "Warm skin against a heavy sky. Reds turn toward orange and gain weight, growing warmer still as they brighten, while blue turns toward violet and darkens — so a face warms as the sky behind it goes down. Skin is held back from following the reds too far and eased at its brightest, so a lit cheek keeps its shape."
       },
@@ -122,7 +122,7 @@
         "id": "overcast",
         "name": "Overcast",
         "palette": [
-          "#353f46",
+          "#333d44",
           "#a4565a",
           "#c89971",
           "#4a7f53",
@@ -145,7 +145,7 @@
         "id": "harbour-cool",
         "name": "Harbour Cool",
         "palette": [
-          "#32393e",
+          "#333a3f",
           "#ac545c",
           "#cb9c72",
           "#3e8256",
@@ -168,7 +168,7 @@
         "id": "faded-print",
         "name": "Faded Print",
         "palette": [
-          "#3f3e3f",
+          "#404040",
           "#a05a4d",
           "#c29874",
           "#627944",
@@ -191,12 +191,12 @@
         "id": "ember",
         "name": "Ember",
         "palette": [
-          "#3a3536",
+          "#3c3839",
           "#bb440f",
           "#e7ad73",
           "#627d3a",
           "#5776a5",
-          "#e4d0c3"
+          "#e4d0c2"
         ],
         "line": "The strongest red in the catalogue, and it runs hotter still toward the light, so anything already warm ignites. Blue is crushed at both ends and the dark and bright parts are both warmed, so nothing cool is left anywhere in the frame. Nothing holds skin back — a face takes the red straight, which is what makes it wrong in daylight and right by a fire."
       },
@@ -214,12 +214,12 @@
         "id": "diary-neg",
         "name": "Diary Neg",
         "palette": [
-          "#3a3c3e",
+          "#393b3d",
           "#b45d63",
           "#cc9d77",
           "#537c40",
           "#6cacdf",
-          "#d9d8d4"
+          "#d9d7d4"
         ],
         "line": "The everyday negative that looks like the place rather than a style: colour sits just under full strength everywhere except yellow and fresh green, which keep their weight, and the tones are left as the scene gave them. Red turns a step toward crimson and orange a step toward red; blue turns toward cyan and lightens, so a sky stays open, while magenta is quieted hardest and leans toward violet. Skin keeps its own warmth, a shade richer than the colour around it."
       },
@@ -237,7 +237,7 @@
         "id": "tungsten-cine",
         "name": "Tungsten Cine",
         "palette": [
-          "#33383a",
+          "#353a3c",
           "#af5341",
           "#e7a36d",
           "#5f7d3c",
@@ -306,12 +306,12 @@
         "id": "pastel-day",
         "name": "Pastel Day",
         "palette": [
-          "#3a3b3e",
+          "#393b3d",
           "#a66457",
           "#cca28c",
           "#6b8055",
           "#87a0d2",
-          "#d8d0d6"
+          "#d7ced5"
         ],
         "line": "Everything lifted slightly and drained unevenly: green goes furthest, then purple, magenta, red and blue, while yellow is left almost alone — so a yellow wall keeps its colour while the rest of the frame goes to chalk. The bright end is tinted pink and fades away. The dark end is left completely untouched, which is what keeps it from going milky the way Dream Haze does."
       },
@@ -329,7 +329,7 @@
         "id": "meadow",
         "name": "Meadow",
         "palette": [
-          "#373939",
+          "#383b3b",
           "#ad5343",
           "#d49f71",
           "#5f8433",
@@ -353,7 +353,7 @@
         "id": "verdant",
         "name": "Verdant",
         "palette": [
-          "#363a3b",
+          "#373b3c",
           "#aa5546",
           "#c89a74",
           "#007237",
@@ -377,12 +377,12 @@
         "id": "rust",
         "name": "Rust",
         "palette": [
-          "#393537",
+          "#3b383a",
           "#b84832",
           "#e59c6e",
           "#677a39",
           "#5a77aa",
-          "#e5d4ca"
+          "#e5d3ca"
         ],
         "line": "Red and orange converge on each other and both gain weight, so the whole warm end of the frame collapses into one oxidised colour. Green swings toward yellow and loses its life, which turns foliage olive, and blue is held right down. Everything from yellow round to magenta is trimmed and the dark parts are warmed too, so there is nothing cool left to balance it."
       },
@@ -401,7 +401,7 @@
         "id": "dusk",
         "name": "Dusk",
         "palette": [
-          "#33383f",
+          "#363b41",
           "#ab5258",
           "#cc9779",
           "#438156",
@@ -425,7 +425,7 @@
         "id": "nightshade",
         "name": "Nightshade",
         "palette": [
-          "#31363f",
+          "#343940",
           "#a95459",
           "#c99a73",
           "#468156",
@@ -448,12 +448,12 @@
         "id": "magic-hour",
         "name": "Magic Hour",
         "palette": [
-          "#3d3735",
+          "#3f3937",
           "#b74923",
           "#e9a366",
           "#6b7a2e",
           "#5b7ebc",
-          "#ead2b9"
+          "#e8d0b7"
         ],
         "line": "Yellow is the strongest colour here and turns toward orange, over a warmth that runs through the dark, middle and bright parts alike — the heaviest golden cast in the set. Skin is deliberately taken the other way, held back and pulled toward red, so a face does not turn orange under all of it. Blue keeps its colour but loses its brightness, so a sky goes deep while staying blue."
       },
@@ -471,7 +471,7 @@
         "id": "neon-night",
         "name": "Neon Night",
         "palette": [
-          "#293338",
+          "#2d363a",
           "#bf452d",
           "#d29b6c",
           "#39855a",
@@ -494,12 +494,12 @@
         "id": "acid-cross",
         "name": "Acid Cross",
         "palette": [
-          "#2d2c36",
+          "#2f2e38",
           "#c45337",
-          "#e2b050",
+          "#e1b050",
           "#1c895e",
           "#6d7bc6",
-          "#dddeb5"
+          "#dadbb1"
         ],
         "line": "Every colour has moved, and moved the same way round: grass toward blue-green, a red door toward orange, a blue wall toward purple. Magenta alone turns back against the others, which is what makes a picture read as a roll developed wrong rather than a deliberate look. Nothing here protects faces, and it is the hardest of the colour films, so skin moves and hardens with everything else."
       },
@@ -546,7 +546,7 @@
           "#caa79c",
           "#697a5a",
           "#819ab9",
-          "#dcccd0"
+          "#dbcbcf"
         ],
         "line": "Half the colour is simply gone, greens and blues furthest, and the dark end is lifted so nothing in the frame reaches black. It is the softest and palest film here: a bright sky turns to paper and the picture loses both its ends. Skin is cut back less than everything around it, so a face stays the most coloured thing left."
       },
@@ -564,7 +564,7 @@
         "id": "scarlet-mono",
         "name": "Scarlet Mono",
         "palette": [
-          "#313131",
+          "#323232",
           "#bababa",
           "#d9d9d9",
           "#515151",
@@ -588,12 +588,12 @@
         "id": "fern-mono",
         "name": "Fern Mono",
         "palette": [
-          "#353535",
+          "#373737",
           "#535353",
           "#919191",
           "#9e9e9e",
           "#7e7e7e",
-          "#d8d8d8"
+          "#d5d5d5"
         ],
         "line": "Black and white through a green filter: leaves and grass open up bright while the sky, and the cloud in it, both come down toward grey. Reds and oranges are pushed the other way, which darkens skin just as surely as it lightens a hedge."
       },
@@ -680,12 +680,12 @@
         "id": "frost-chrome",
         "name": "Frost Chrome",
         "palette": [
-          "#243137",
+          "#273238",
           "#bb4a4d",
           "#cd9a6f",
           "#388754",
           "#3793d9",
-          "#d6d5d2"
+          "#d8d7d3"
         ],
         "line": "The second slide film, and the cold one. Shadows take a real blue-cyan cast rather than a hint of one, whites stay clean, and yellow is pulled back so a winter scene does not warm up on its own. Red stays crisp instead of turning orange, and cyan is the colour it pushes hardest — ice, water, glass and sky separate from each other instead of merging into one pale grey. Skin is given a little back so a face in cold light does not go bloodless."
       },
@@ -704,7 +704,7 @@
         "id": "rose-neg",
         "name": "Rose Neg",
         "palette": [
-          "#424041",
+          "#424042",
           "#ad5047",
           "#d7a888",
           "#5b7c4a",
@@ -727,12 +727,12 @@
         "id": "bloom-neg",
         "name": "Bloom Neg",
         "palette": [
-          "#3b3f42",
+          "#3b3f41",
           "#b15f54",
           "#d2a27c",
           "#648a45",
           "#71a8d5",
-          "#ddd5cd"
+          "#dad3cb"
         ],
         "line": "Built for new growth. Young leaves are lifted and given colour rather than deepened, so a spring hedge reads as light passing through it instead of a mass of dark green. Pinks and pale yellows are kept light, blue is pulled toward cyan so a sky stays airy, and the bright end turns soft early — the creamy edge on a white petal. Skin is left where it is. The whole picture sits gently, which is why it suits the months when the light is thin and nothing wants to be forced."
       },
@@ -751,12 +751,12 @@
         "id": "rust",
         "name": "Rust",
         "palette": [
-          "#393537",
+          "#3b383a",
           "#b84832",
           "#e59c6e",
           "#677a39",
           "#5a77aa",
-          "#e5d4ca"
+          "#e5d3ca"
         ],
         "line": "Red and orange converge on each other and both gain weight, so the whole warm end of the frame collapses into one oxidised colour. Green swings toward yellow and loses its life, which turns foliage olive, and blue is held right down. Everything from yellow round to magenta is trimmed and the dark parts are warmed too, so there is nothing cool left to balance it."
       },
@@ -774,7 +774,7 @@
         "id": "neon-night",
         "name": "Neon Night",
         "palette": [
-          "#293338",
+          "#2d363a",
           "#bf452d",
           "#d29b6c",
           "#39855a",
@@ -798,7 +798,7 @@
         "id": "nightshade",
         "name": "Nightshade",
         "palette": [
-          "#31363f",
+          "#343940",
           "#a95459",
           "#c99a73",
           "#468156",
@@ -821,7 +821,7 @@
         "id": "harbour-cool",
         "name": "Harbour Cool",
         "palette": [
-          "#32393e",
+          "#333a3f",
           "#ac545c",
           "#cb9c72",
           "#3e8256",
@@ -845,7 +845,7 @@
         "id": "daylight-cine",
         "name": "Daylight Cine",
         "palette": [
-          "#30393c",
+          "#323a3d",
           "#ad5545",
           "#d9a074",
           "#5d7d3c",
@@ -869,7 +869,7 @@
         "id": "rose-neg",
         "name": "Rose Neg",
         "palette": [
-          "#424041",
+          "#424042",
           "#ad5047",
           "#d7a888",
           "#5b7c4a",
@@ -892,7 +892,7 @@
         "id": "harbour-cool",
         "name": "Harbour Cool",
         "palette": [
-          "#32393e",
+          "#333a3f",
           "#ac545c",
           "#cb9c72",
           "#3e8256",
@@ -915,7 +915,7 @@
         "id": "tungsten-cine",
         "name": "Tungsten Cine",
         "palette": [
-          "#33383a",
+          "#353a3c",
           "#af5341",
           "#e7a36d",
           "#5f7d3c",
@@ -938,7 +938,7 @@
         "id": "tungsten-cine",
         "name": "Tungsten Cine",
         "palette": [
-          "#33383a",
+          "#353a3c",
           "#af5341",
           "#e7a36d",
           "#5f7d3c",
@@ -961,7 +961,7 @@
         "id": "memoir-chrome",
         "name": "Memoir Chrome",
         "palette": [
-          "#333537",
+          "#323436",
           "#a15a59",
           "#c4957c",
           "#527147",
@@ -970,10 +970,10 @@
         ],
         "line": "The quiet slide film, the one a magazine story is printed on: colour held down everywhere except orange, which keeps its full weight, and every warm colour turned a step toward red. Blue turns toward cyan and lightens rather than deepening, and purple and magenta are pulled back hardest, so a sky reads as air and a neon sign loses its shout. Skin is quieted a little, the dark end closes to a deep black, and the brightest whites ease off softly instead of burning out."
       },
-      "description": "Memoir Chrome with the blue drawn out and a light grain laid on. A clear sky settles to a soft grey-blue and a white cloud turns to cream, while brick and terracotta deepen to a dusky red and glass goes teal. Colour runs a little fuller than the film's own, but the brightest parts are held well back and the picture sits on the dim side, so it wants more light than the scene seems to need. Edges and fine detail are softened, and a light, fine grain lies over everything, with a faint glow at bright edges and corners darkened barely at all.",
-      "guidance": "Sunny streets and warm brick in good light. Give it a little more light than the camera asks for, or the frame comes out dim and grey; on a dull day it only turns flat.",
+      "description": "Memoir Chrome as a warm everyday roll. The blue is drawn out of a clear sky, so it settles to a soft grey-blue, while brick and terracotta deepen toward a dusky red and glass goes teal. It opens brighter with the shade lifted, so the picture sits light and soft, and yellow and orange are calmed so sunlit walls and faces stay warm without turning brassy. Edges and fine detail are softened under a fine grain, with a faint glow at bright edges and the corners darkened barely at all.",
+      "guidance": "Sunny streets, warm brick and everyday colour in good light. The extra brightness is built in, so expose as the camera asks.",
       "grain": {
-        "strength": 30,
+        "strength": 35,
         "large": false
       },
       "scene": true
@@ -985,12 +985,12 @@
         "id": "diary-neg",
         "name": "Diary Neg",
         "palette": [
-          "#3a3c3e",
+          "#393b3d",
           "#b45d63",
           "#cc9d77",
           "#537c40",
           "#6cacdf",
-          "#d9d8d4"
+          "#d9d7d4"
         ],
         "line": "The everyday negative that looks like the place rather than a style: colour sits just under full strength everywhere except yellow and fresh green, which keep their weight, and the tones are left as the scene gave them. Red turns a step toward crimson and orange a step toward red; blue turns toward cyan and lightens, so a sky stays open, while magenta is quieted hardest and leans toward violet. Skin keeps its own warmth, a shade richer than the colour around it."
       },
@@ -1008,7 +1008,7 @@
         "id": "butter-neg",
         "name": "Butter Neg",
         "palette": [
-          "#373a34",
+          "#383c34",
           "#b24f39",
           "#cdaa6d",
           "#607729",
@@ -1032,12 +1032,12 @@
         "id": "diary-neg",
         "name": "Diary Neg",
         "palette": [
-          "#3a3c3e",
+          "#393b3d",
           "#b45d63",
           "#cc9d77",
           "#537c40",
           "#6cacdf",
-          "#d9d8d4"
+          "#d9d7d4"
         ],
         "line": "The everyday negative that looks like the place rather than a style: colour sits just under full strength everywhere except yellow and fresh green, which keep their weight, and the tones are left as the scene gave them. Red turns a step toward crimson and orange a step toward red; blue turns toward cyan and lightens, so a sky stays open, while magenta is quieted hardest and leans toward violet. Skin keeps its own warmth, a shade richer than the colour around it."
       },
@@ -1056,12 +1056,12 @@
         "id": "afterglow-neg",
         "name": "Afterglow Neg",
         "palette": [
-          "#3e3d3d",
+          "#3d3c3c",
           "#a85947",
           "#c79569",
           "#547546",
           "#71aed9",
-          "#dbd3c6"
+          "#dcd4c7"
         ],
         "line": "A negative like a print that has spent years in an album: the brightest parts warm to a soft amber, the darkest ones lift a little off black, and the brightest whites ease down softly instead of burning out. Colour is held back almost everywhere, green and magenta most, so foliage goes quiet rather than fresh. Blue alone keeps its full weight, turning toward cyan and lightening, so a sky stays open and clear. Red turns a step toward orange and reads as brick, and yellow leans toward amber. Skin keeps its own warmth."
       },
@@ -1080,7 +1080,7 @@
         "id": "lost-summer-neg",
         "name": "Lost Summer Neg",
         "palette": [
-          "#303538",
+          "#2e3336",
           "#b9614f",
           "#d7a480",
           "#51775f",
@@ -1089,11 +1089,11 @@
         ],
         "line": "A hard, dry negative, like a summer print that has lost its colour but kept its bite: the tones are steep, so shadows close down deep and bright parts come up clean, and colour drains out of soft, dull colours while strong ones keep most of their weight. Hues move rather than just fade. Red turns toward orange and reads as brick, yellow leans toward orange, green swings toward teal, and cyan turns toward blue and alone keeps its full strength. Blue leans toward cyan and lightens, so a sky stays pale and open. The shadows go colourless with a faint teal cast and the brightest parts warm slightly toward peach. Skin keeps more colour than anything around it."
       },
-      "description": "Lost Summer Neg as an everyday summer roll. Colour stays quiet and slightly faded: a clear blue sky pales almost to a soft grey, green roofs go grey-teal, a red shopfront turns toward vermilion and a pink wall toward salmon, while white walls stay clean with only a faint warmth. The tones sit soft and even, with bright walls held back from glare and the shadows opened a little, and edges and fine detail are softened, with a light, fine grain over everything. A faint glow sits at bright edges and the corners are gently darkened.",
+      "description": "Lost Summer Neg as an everyday summer roll, with more bite than before. The shade sits deeper and white walls come up bright, while colour stays quiet: a clear sky turns a soft teal-grey, green roofs and leaves lean toward teal, water goes a deeper teal, and orange is held back so a red shopfront turns toward vermilion without glowing. Edges and fine detail are softened under a coarse grain, with a faint glow at bright edges and the corners gently darkened.",
       "guidance": "Everyday summer days: streets, errands, trips and friends outdoors in good light. Under hard midday sun with a bright sky, raise the dynamic range to DR200 to hold the brightest parts. Expose as the camera asks or up to two-thirds of a stop brighter; darker than that, the colour goes muddy.",
       "grain": {
-        "strength": 25,
-        "large": false
+        "strength": 30,
+        "large": true
       }
     },
     {
@@ -1103,7 +1103,7 @@
         "id": "lost-summer-neg",
         "name": "Lost Summer Neg",
         "palette": [
-          "#303538",
+          "#2e3336",
           "#b9614f",
           "#d7a480",
           "#51775f",
@@ -1127,7 +1127,7 @@
         "id": "olive-neg",
         "name": "Olive Neg",
         "palette": [
-          "#254227",
+          "#264328",
           "#ab5700",
           "#d19722",
           "#337e22",
@@ -1174,7 +1174,7 @@
         "id": "terracotta-chrome",
         "name": "Terracotta Chrome",
         "palette": [
-          "#343435",
+          "#363738",
           "#b34f47",
           "#d7a371",
           "#6a7000",
@@ -1188,6 +1188,650 @@
       "grain": {
         "strength": 15,
         "large": false
+      }
+    },
+    {
+      "id": "morningbus",
+      "name": "Morning Bus 400",
+      "film": {
+        "id": "butter-neg",
+        "name": "Butter Neg",
+        "palette": [
+          "#383c34",
+          "#b24f39",
+          "#cdaa6d",
+          "#607729",
+          "#658eac",
+          "#d7d5c1"
+        ],
+        "line": "The warm snapshot negative, scanned the way a corner photo lab once printed it: everything light and middle turns toward butter yellow with a faint green in it, so white walls, paper and shirts go cream rather than orange. Skin turns a warm golden peach rather than pink or orange, a step less yellow than the walls behind it, and its brightest part eases down softly. Red stays rich and keeps its place, orange leans toward gold, green goes olive, and blue and cyan are quieted toward navy and teal. The darkest end stays deep and turns faintly cool, so a dark suit reads as navy against the warm room. Where Peach Neg and Amber Neg warm toward orange, this one warms toward yellow."
+      },
+      "description": "Butter Neg by day, for someone in the shade while the sun is bright outside — a seat on a bus, a doorway, the near side of a window. The whole picture is lifted so a face in shade comes up light and golden, and the brightest parts are held back so a window or a white shirt settles at cream and does not burn out. Grey walls and plastics turn a warm beige, blue quietens toward grey, and the dark stays dark enough to hold the frame. It is soft under a light, fine grain, with a faint glow round the brightest edges. Where Midnight Club 100 uses this film for a face lit by the camera at night, this one is its daylight side.",
+      "guidance": "People in open shade or against a bright window on a sunny day. It brightens everything, so a frame that is already light can look washed, and a white wall will not stay white.",
+      "grain": {
+        "strength": 30,
+        "large": false
+      }
+    },
+    {
+      "id": "lastexit",
+      "name": "Last Exit 800",
+      "film": {
+        "id": "olive-neg",
+        "name": "Olive Neg",
+        "palette": [
+          "#264328",
+          "#ab5700",
+          "#d19722",
+          "#337e22",
+          "#479695",
+          "#d4d4be"
+        ],
+        "line": "The night negative printed under a flickering tube light: a green that lives in the dark and middle of the frame, so grey walls, tiles and floors turn a deep bottle green while the brightest parts stay a pale green-tinged cream. Skin does not follow the room into green; it turns yellow and olive-gold, a warm glow against the green, and even a face in shade stays golden rather than grey. Brown cloth and wood keep their weight and lean toward olive, red leans toward orange, and blue and purple are quieted almost away. The darkest end stays deep with green in it, and the whole picture sits soft and a little flat, like a film scene lit from overhead. Where Verdant turns foliage green and Butter Neg warms toward yellow, this one turns the room green and the people gold."
+      },
+      "description": "Olive Neg after dark, for people dressed in white under the lamps of a road tunnel, a car park or an underpass. The whole picture is taken down, so the walls, the road and the dark corners sink into a deep bottle green and the blacks close up, while a white shirt or a wedding dress still comes up bright out of them and settles at a pale cream. Faces stay warm and golden against the green, yellow paint and road markings keep their colour, and lamps and headlights carry a warm glow. The grain is fine but plain to see, and the corners darken like the edge of a frame. Where Underpass 400 opens a room up green around one face, this one keeps the dark close around two people.",
+      "guidance": "People in white or pale clothes under tunnel, car-park or underpass lights at night. It takes the whole picture down a long way, so a frame that is already dim falls to black, and in daylight a face turns dark and grey-olive. The blacks keep a green tinge, and a grey wall turns grey-green rather than the deep teal the light itself can give.",
+      "grain": {
+        "strength": 45,
+        "large": false
+      }
+    },
+    {
+      "id": "holidayroll",
+      "name": "Holiday Roll 400",
+      "film": {
+        "id": "amber-neg",
+        "name": "Amber Neg",
+        "palette": [
+          "#373b40",
+          "#b24d35",
+          "#e5ac7a",
+          "#5f7c3d",
+          "#5f7cb6",
+          "#e1d2c5"
+        ],
+        "line": "Warm skin against a heavy sky. Reds turn toward orange and gain weight, growing warmer still as they brighten, while blue turns toward violet and darkens — so a face warms as the sky behind it goes down. Skin is held back from following the reds too far and eased at its brightest, so a lit cheek keeps its shape."
+      },
+      "description": "Amber Neg printed dense, the way a holiday roll came back from the counter: greens go deep and a little olive, the sky sits heavy and whites turn to cream, while faces are spared most of the warmth. Blacks are real blacks. A light, fine grain and a glow on anything bright.",
+      "guidance": "Sun, people outdoors, gardens, travel. Under a bulb the room goes amber while faces stay close to natural.",
+      "grain": {
+        "strength": 30,
+        "large": false
+      }
+    },
+    {
+      "id": "matinee",
+      "name": "Matinee 250",
+      "film": {
+        "id": "daylight-cine",
+        "name": "Daylight Cine",
+        "palette": [
+          "#323a3d",
+          "#ad5545",
+          "#d9a074",
+          "#5d7d3c",
+          "#5f88c6",
+          "#e4d4c8"
+        ],
+        "line": "Cool shadows, warm highlights, and a face sitting between them: the dark parts go faintly blue-green while the bright parts go golden, so the two ends of the frame disagree. Skin is the only thing protected — a little richer, a little brighter, and eased where the light lands, so a cheek in the sun keeps its detail. Everything else is trimmed back, so only the ends of the picture are coloured."
+      },
+      "description": "Daylight Cine at full weight: the same clean, slightly warm colour as Summer Chrome, with its depth and richness left in. Skies deepen, greens thicken, shadows fall properly dark and bright things glow a little.",
+      "guidance": "An everyday look for daylight: streets, people, trips. The one to try first if Summer Chrome feels thin.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "gardenparty",
+      "name": "Garden Party 160",
+      "film": {
+        "id": "rose-neg",
+        "name": "Rose Neg",
+        "palette": [
+          "#424042",
+          "#ad5047",
+          "#d7a888",
+          "#5b7c4a",
+          "#6c90c3",
+          "#dccfc7"
+        ],
+        "line": "Built around people. Red and orange are left almost where they are, so lips and warm clothing keep their colour, while magenta is pulled down and green held back so nothing behind a face competes with it. Skin loses a little of its colour and gains a little light, and its bright side turns soft early, which is what keeps a lit cheek creamy instead of orange. Shadows open rather than deepen and the whole picture sits gently, so a face in hard light still has somewhere to live. It works the same way on fur."
+      },
+      "description": "Rose Neg for faces, with the body it has been missing. Skin stays soft and rosy and is spared most of the push; the garden behind it goes green and the dress keeps its colour. Shadows are open but no longer grey.",
+      "guidance": "People in soft daylight: a table outdoors, a window, open shade. The safe one for faces.",
+      "grain": {
+        "strength": 20,
+        "large": false
+      }
+    },
+    {
+      "id": "sunroom",
+      "name": "Sunroom 200",
+      "film": {
+        "id": "pollen-neg",
+        "name": "Pollen Neg",
+        "palette": [
+          "#413b1c",
+          "#b35600",
+          "#dc9b2c",
+          "#6c7d00",
+          "#4185b0",
+          "#dfd4b3"
+        ],
+        "line": "A negative printed in the middle of a bright afternoon: a pollen yellow sits across the whole frame, so pavements, walls and water turn sunny, and leaves glow a fresh lime green rather than a deep one. Yellow and orange grow richer, red leans toward orange, and the sky deepens to a clear blue that stands out against all the warmth. Skin turns golden and sunlit. The dark parts stay open and the picture has a light, bright snap. Where Butter Neg warms toward yellow and Olive Neg turns the room green, this one turns the whole day to sunshine."
+      },
+      "description": "Pollen Neg on a bright afternoon: yellow sunshine through the whole frame, lime-fresh leaves and a clear deep blue sky against it. Walls and pavements turn sunny, and faces are spared most of the yellow.",
+      "guidance": "Bright days, yellow walls, beaches, lunch outside. Indoors under warm bulbs it is too yellow.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "shelfprint",
+      "name": "Shelf Print 200",
+      "film": {
+        "id": "toffee-neg",
+        "name": "Toffee Neg",
+        "palette": [
+          "#4e341d",
+          "#be4300",
+          "#e39d4e",
+          "#7d6a00",
+          "#518a9d",
+          "#dcd2ba"
+        ],
+        "line": "A print left on a sunny shelf for years: amber has soaked into the middle of every picture and the dark parts have turned a deep chocolate brown, while the brightest parts settle into a warm cream. Leaves go ochre and khaki, red leans toward orange, and oranges and yellows glow like toffee. Blue does not fade to grey; the sky turns a dusty teal that sits against all the warmth. Skin stays golden and warm without going orange. The picture is soft and a little faded at the top and rich at the bottom. Where Amber Neg warms the light, this one warms the whole print."
+      },
+      "description": "Toffee Neg as the print that sat on a sunny shelf: amber through the middle of the picture, chocolate in the dark, cream at the top. Leaves go ochre, reds lean orange, and the sky turns a dusty teal against the warmth.",
+      "guidance": "Old streets, interiors with daylight, autumn, anything brown, brick or wood. It turns green fields to khaki; that is the look.",
+      "grain": {
+        "strength": 30,
+        "large": false
+      }
+    },
+    {
+      "id": "postcard",
+      "name": "Postcard 100",
+      "film": {
+        "id": "chrome-slide",
+        "name": "Chrome Slide",
+        "palette": [
+          "#323539",
+          "#b84d3a",
+          "#e1a675",
+          "#008b4d",
+          "#3f90cc",
+          "#d7d6d3"
+        ],
+        "line": "The one slide film here, and it behaves like one: every colour heavy, green deepest of all and turned toward blue, and the dark end closing up instead of opening. A sky goes deep rather than pale. Nothing holds skin back, so a face takes the full weight of the colour — the honest cost of a picture this dense."
+      },
+      "description": "Chrome Slide as a slide on a light table: deep blue sky, clean whites, hard black shadows and every colour at full strength. Reds and yellows are loud, greens are dark and rich.",
+      "guidance": "Clear days, travel, architecture, signs and paint. It punishes contrast: a face half in shade loses the shaded half.",
+      "grain": {
+        "strength": 15,
+        "large": false
+      }
+    },
+    {
+      "id": "monsoongreen",
+      "name": "Monsoon Green 100",
+      "film": {
+        "id": "verdant",
+        "name": "Verdant",
+        "palette": [
+          "#373b3c",
+          "#aa5546",
+          "#c89a74",
+          "#007237",
+          "#488cbe",
+          "#d8d7d4"
+        ],
+        "line": "Green runs to its limit, turns toward blue and darkens — deep, cold foliage, the opposite of Meadow's light warm leaves. The yellow-greens gain a great deal, while red, orange, purple and magenta are each pulled back, so a green frame has nothing competing in it. Nothing protects skin, so a face simply sits under whatever the greens are doing."
+      },
+      "description": "Verdant after rain: greens deep and dark instead of bright, the sky a clear cool blue, whites clean. Foliage has weight; the rest of the picture stays honest.",
+      "guidance": "Forest, garden, hills, rice fields, wet streets with trees. Little to say in a frame with no green.",
+      "grain": {
+        "strength": 20,
+        "large": false
+      }
+    },
+    {
+      "id": "rooftiles",
+      "name": "Roof Tiles 100",
+      "film": {
+        "id": "terracotta-chrome",
+        "name": "Terracotta Chrome",
+        "palette": [
+          "#363738",
+          "#b34f47",
+          "#d7a371",
+          "#6a7000",
+          "#4c7f91",
+          "#d6d5cf"
+        ],
+        "line": "A slide film for old towns in direct sun, and it takes the blue out to make room for the warm colours. Sky and sea are pulled from blue to a quiet grey-teal and set a little darker, while brick, roof tile and ochre walls stay full and turn slightly golden. Greens go olive and stay dark, and reds and magentas keep their strength. Shade closes almost to black with a faint brown warmth in it, and whites settle at a soft cream instead of glaring. A blue door or blue paint goes grey along with the sky."
+      },
+      "description": "Terracotta Chrome in hard sun: tile, brick and ochre at full strength against a sky pulled down to deep teal. Whites are bright, shade is nearly black.",
+      "guidance": "Rooftops, old walls, markets, sun on warm stone. It turns grass yellow; faces are spared most of the warmth.",
+      "grain": {
+        "strength": 15,
+        "large": false
+      }
+    },
+    {
+      "id": "backlot",
+      "name": "Back Lot 800",
+      "film": {
+        "id": "tungsten-cine",
+        "name": "Tungsten Cine",
+        "palette": [
+          "#353a3c",
+          "#af5341",
+          "#e7a36d",
+          "#5f7d3c",
+          "#3e8bb0",
+          "#eccdc2"
+        ],
+        "line": "Balanced for bulbs: blue is turned toward cyan and cyan lifted, so a window or a screen in a lamp-lit room comes out cold green rather than violet. The two ends pull apart — the dark parts lean faintly cool and sea-green while the bright parts go amber — so shade and lamplight separate instead of warming together as they do on Ember. Reds and oranges are raised only a little. Skin keeps its own colour and is eased where the light lands, so a face close to a lamp keeps its detail rather than burning out."
+      },
+      "description": "Tungsten Cine graded like a film scene: the dark and the middle of the frame go teal, lamps and skin stay warm, and every light wears a red glow. Coarse grain, dark corners.",
+      "guidance": "Streets after dark, signs, shop fronts, a lit window. In daylight the whole frame goes cyan with pink clouds, which is a look but not a natural one.",
+      "grain": {
+        "strength": 40,
+        "large": true
+      }
+    },
+    {
+      "id": "lanternstreet",
+      "name": "Lantern Street 800",
+      "film": {
+        "id": "lantern-neg",
+        "name": "Lantern Neg",
+        "palette": [
+          "#044344",
+          "#a65a21",
+          "#ee974d",
+          "#008060",
+          "#0095b3",
+          "#e6cfb8"
+        ],
+        "line": "The night negative printed for the lamps: a deep sea-teal fills the dark and middle of the frame, so walls, streets and leaves turn the colour of a canal at dusk, while every lamp, sign and sunlit edge burns amber against it. Red leans toward orange and orange glows, so shop fronts and tail lights read like lanterns in the blue. Skin does not follow the room into teal; it turns warm gold, a lit face against a cool street. Purple and magenta are quieted almost away, and the whole picture sits soft and a little flat, like a film scene lit by the street itself. Where Tungsten Cine only hints at teal and orange, this one builds the whole frame out of them."
+      },
+      "description": "Lantern Neg with the dark kept dark: a deep sea-teal street and every lamp, sign and lit face burning amber against it. Lights flare, grain is coarse.",
+      "guidance": "Night streets, stalls, lanterns, tail lights. By day it paints white walls green; keep it for the dark.",
+      "grain": {
+        "strength": 45,
+        "large": true
+      }
+    },
+    {
+      "id": "afterhours",
+      "name": "After Hours 400",
+      "film": {
+        "id": "ink-neg",
+        "name": "Ink Neg",
+        "palette": [
+          "#1e3852",
+          "#a95746",
+          "#dd925f",
+          "#14736b",
+          "#2476bd",
+          "#ddd3be"
+        ],
+        "line": "The cold hour after sunset, printed deep: a navy ink runs through the dark and middle of the frame, so streets, water and leaves turn the colour of a fountain pen, while the last light on walls and clouds stays a warm cream. The sky goes a deep blue, never neon, cyan leans into blue, and green darkens toward blue-black. Red and orange keep their heat and lean warmer, the only fire in the frame. A lit face stays warm and golden against the blue. The darkest end is dense and the picture has some bite. Where Nightshade tints the shadows and pushes purple, this one soaks the whole frame in ink."
+      },
+      "description": "Ink Neg in the hour after sunset: navy runs through the dark and the middle of the frame, the sky goes a deep blue, and whatever is still lit stays warm. Blacks are dense.",
+      "guidance": "Blue hour, rain, harbour, a city at dusk. It darkens greens toward blue-black, so not for a park at noon.",
+      "grain": {
+        "strength": 35,
+        "large": false
+      }
+    },
+    {
+      "id": "thunderhead",
+      "name": "Thunderhead 400",
+      "film": {
+        "id": "scarlet-mono",
+        "name": "Scarlet Mono",
+        "palette": [
+          "#323232",
+          "#bababa",
+          "#d9d9d9",
+          "#515151",
+          "#5d5d5d",
+          "#d7d7d7"
+        ],
+        "line": "Black and white through a red filter, and the strongest one here: a clear blue sky comes off near-black and cloud stands clear of it. Reds and oranges are lifted further while cyans, blues and purples come down. It lightens skin a good deal, which flatters some faces and erases the texture of others — and on a hazy or pale sky it collapses, because there is nothing left for a filter to separate."
+      },
+      "description": "Scarlet Mono printed hard: a red filter's black sky and white clouds, bright skin, deep blacks and a coarse grain you can see.",
+      "guidance": "Skies, architecture, street in hard sun. Shadows close up; expose for the light part.",
+      "grain": {
+        "strength": 55,
+        "large": true
+      }
+    },
+    {
+      "id": "flamingo",
+      "name": "Flamingo 200",
+      "film": {
+        "id": "dusk",
+        "name": "Dusk",
+        "palette": [
+          "#363b41",
+          "#ab5258",
+          "#cc9779",
+          "#438156",
+          "#5377b3",
+          "#e0d0d6"
+        ],
+        "line": "All the work is at the violet end: purples turn toward blue and gain weight, magentas turn toward red and gain more, while reds, oranges and greens are trimmed away. Blue darkens and goes further toward purple low down, so the top of a sky separates from the bottom of it. The dark parts turn blue-violet against pink highlights, and faces cool along with the frame."
+      },
+      "description": "A tropical coast at sundown with the colour turned up: hot pink and gold in the sky, magenta in the clouds, a deep teal sea and blue in the dark. Lit signs keep their own colour, bright lights wear a soft glow, and faces stay warm without turning orange. Where Dusk 400 keeps the hour after sunset quiet, this one makes it loud.",
+      "guidance": "Sunsets, beaches, palms and signs at dusk. In flat midday light it turns a pale sky pinkish white, so keep it for low sun and after.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "linen",
+      "name": "Linen 160",
+      "film": {
+        "id": "memoir-chrome",
+        "name": "Memoir Chrome",
+        "palette": [
+          "#323436",
+          "#a15a59",
+          "#c4957c",
+          "#527147",
+          "#77aed0",
+          "#d6d4d1"
+        ],
+        "line": "The quiet slide film, the one a magazine story is printed on: colour held down everywhere except orange, which keeps its full weight, and every warm colour turned a step toward red. Blue turns toward cyan and lightens rather than deepening, and purple and magenta are pulled back hardest, so a sky reads as air and a neon sign loses its shout. Skin is quieted a little, the dark end closes to a deep black, and the brightest whites ease off softly instead of burning out."
+      },
+      "description": "Memoir Chrome made soft for people in daylight. The tones are open and gentle, the shade lifted a little and the brightest parts kept clean, and colour stays quiet everywhere except a warm, natural face, with yellow and orange held back so skin never turns sallow. A light, fine grain lies over everything, with a faint glow at bright edges.",
+      "guidance": "Portraits and everyday daylight, at its best in soft light or open shade. In hard midday sun it turns bright and thin.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "weekend",
+      "name": "Weekend 400",
+      "film": {
+        "id": "memoir-chrome",
+        "name": "Memoir Chrome",
+        "palette": [
+          "#323436",
+          "#a15a59",
+          "#c4957c",
+          "#527147",
+          "#77aed0",
+          "#d6d4d1"
+        ],
+        "line": "The quiet slide film, the one a magazine story is printed on: colour held down everywhere except orange, which keeps its full weight, and every warm colour turned a step toward red. Blue turns toward cyan and lightens rather than deepening, and purple and magenta are pulled back hardest, so a sky reads as air and a neon sign loses its shout. Skin is quieted a little, the dark end closes to a deep black, and the brightest whites ease off softly instead of burning out."
+      },
+      "description": "Memoir Chrome as a warm, creamy portrait roll. The shade is lifted to a gentle matte, the middle of the picture sits bright and the whites ease to a soft cream. Skin stays warm and even while yellow is pulled back, so greens go quiet and a little olive and a blue sky stays calm, under a fine grain.",
+      "guidance": "People outdoors and travel days in good light. A little extra brightness is already built in, so expose as the camera asks.",
+      "grain": {
+        "strength": 35,
+        "large": false
+      }
+    },
+    {
+      "id": "snapshot",
+      "name": "Snapshot 400",
+      "film": {
+        "id": "memoir-chrome",
+        "name": "Memoir Chrome",
+        "palette": [
+          "#323436",
+          "#a15a59",
+          "#c4957c",
+          "#527147",
+          "#77aed0",
+          "#d6d4d1"
+        ],
+        "line": "The quiet slide film, the one a magazine story is printed on: colour held down everywhere except orange, which keeps its full weight, and every warm colour turned a step toward red. Blue turns toward cyan and lightens rather than deepening, and purple and magenta are pulled back hardest, so a sky reads as air and a neon sign loses its shout. Skin is quieted a little, the dark end closes to a deep black, and the brightest whites ease off softly instead of burning out."
+      },
+      "description": "Memoir Chrome as a punchy drugstore roll. The darks are deep and dense, colour is pushed hard with orange strong and yellow tamed, and edges stay crisp under a coarse grain, like a bright day printed at the corner shop.",
+      "guidance": "Bright days, streets and colour. In dim light the darks close up quickly, so brighten the exposure a little.",
+      "grain": {
+        "strength": 45,
+        "large": true
+      }
+    },
+    {
+      "id": "heatwave",
+      "name": "Heatwave 200",
+      "film": {
+        "id": "memoir-chrome",
+        "name": "Memoir Chrome",
+        "palette": [
+          "#323436",
+          "#a15a59",
+          "#c4957c",
+          "#527147",
+          "#77aed0",
+          "#d6d4d1"
+        ],
+        "line": "The quiet slide film, the one a magazine story is printed on: colour held down everywhere except orange, which keeps its full weight, and every warm colour turned a step toward red. Blue turns toward cyan and lightens rather than deepening, and purple and magenta are pulled back hardest, so a sky reads as air and a neon sign loses its shout. Skin is quieted a little, the dark end closes to a deep black, and the brightest whites ease off softly instead of burning out."
+      },
+      "description": "Memoir Chrome in the heat. A red-gold warmth runs over the whole frame, the shadows sit deep and the brightest parts soft, and teal goes deeper while orange glows, so a summer street looks as hot as it felt. A fine grain sits over everything.",
+      "guidance": "Summer streets, travel and golden afternoons. Grey days turn brown, so keep it for sun.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "siesta",
+      "name": "Siesta 400",
+      "film": {
+        "id": "lost-summer-neg",
+        "name": "Lost Summer Neg",
+        "palette": [
+          "#2e3336",
+          "#b9614f",
+          "#d7a480",
+          "#51775f",
+          "#99bcdb",
+          "#e0d5d0"
+        ],
+        "line": "A hard, dry negative, like a summer print that has lost its colour but kept its bite: the tones are steep, so shadows close down deep and bright parts come up clean, and colour drains out of soft, dull colours while strong ones keep most of their weight. Hues move rather than just fade. Red turns toward orange and reads as brick, yellow leans toward orange, green swings toward teal, and cyan turns toward blue and alone keeps its full strength. Blue leans toward cyan and lightens, so a sky stays pale and open. The shadows go colourless with a faint teal cast and the brightest parts warm slightly toward peach. Skin keeps more colour than anything around it."
+      },
+      "description": "Lost Summer Neg bright and hazy, the picture lifted toward a warm, airy glare. Orange and red stay strong, the shade opens up, detail softens and a coarse grain sits over it all, like a holiday print left in the sun.",
+      "guidance": "Beaches, lakes and streets in strong sun. In flat light it washes out, so keep it for bright days.",
+      "grain": {
+        "strength": 45,
+        "large": true
+      }
+    },
+    {
+      "id": "augustroll",
+      "name": "August Roll 400",
+      "film": {
+        "id": "lost-summer-neg",
+        "name": "Lost Summer Neg",
+        "palette": [
+          "#2e3336",
+          "#b9614f",
+          "#d7a480",
+          "#51775f",
+          "#99bcdb",
+          "#e0d5d0"
+        ],
+        "line": "A hard, dry negative, like a summer print that has lost its colour but kept its bite: the tones are steep, so shadows close down deep and bright parts come up clean, and colour drains out of soft, dull colours while strong ones keep most of their weight. Hues move rather than just fade. Red turns toward orange and reads as brick, yellow leans toward orange, green swings toward teal, and cyan turns toward blue and alone keeps its full strength. Blue leans toward cyan and lightens, so a sky stays pale and open. The shadows go colourless with a faint teal cast and the brightest parts warm slightly toward peach. Skin keeps more colour than anything around it."
+      },
+      "description": "Lost Summer Neg as the last roll of the summer. It runs warm, with orange and terracotta rich against teal water and sky, the shadows open and the whites clean, under a fine grain.",
+      "guidance": "Summer streets, old towns and travel in good light.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "fogline",
+      "name": "Fog Line 400",
+      "film": {
+        "id": "lost-summer-neg",
+        "name": "Lost Summer Neg",
+        "palette": [
+          "#2e3336",
+          "#b9614f",
+          "#d7a480",
+          "#51775f",
+          "#99bcdb",
+          "#e0d5d0"
+        ],
+        "line": "A hard, dry negative, like a summer print that has lost its colour but kept its bite: the tones are steep, so shadows close down deep and bright parts come up clean, and colour drains out of soft, dull colours while strong ones keep most of their weight. Hues move rather than just fade. Red turns toward orange and reads as brick, yellow leans toward orange, green swings toward teal, and cyan turns toward blue and alone keeps its full strength. Blue leans toward cyan and lightens, so a sky stays pale and open. The shadows go colourless with a faint teal cast and the brightest parts warm slightly toward peach. Skin keeps more colour than anything around it."
+      },
+      "description": "Lost Summer Neg for winter fog in the city. The blacks close right down and the sky stays white as paper, and nearly all the colour drains away except a few warm notes: orange headlights, rust and shop light against cold teal steel. Greens go sage and yellows khaki, and every lamp wears a soft glow under a fine grain.",
+      "guidance": "Foggy, misty or grey days in the city: streets, rivers, railways and lights. On a bright blue day it turns heavy and dark, so keep it for grey weather.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "pocketstreet",
+      "name": "Pocket Street 200",
+      "film": {
+        "id": "street-standard",
+        "name": "Street Standard",
+        "palette": [
+          "#2e3538",
+          "#863735",
+          "#c68b70",
+          "#597e4a",
+          "#859fbe",
+          "#d2d9d8"
+        ],
+        "line": "The street film, the colour a small camera puts on its own pictures, pushed until you can see it. Yellow is pulled down hard and turned toward orange, greens and cyan go quiet, blue and purple fade almost to grey, and orange keeps its full weight, so signs, lamps and skin stand out against a calm, cool street. The shadows sink deeper and take a faint blue-grey cast, and the middle tones get punchier."
+      },
+      "description": "Street Standard at full punch, for city streets in good light. Yellows and greens are held right back while orange, red and skin keep their punch, and the street goes calm and a little cool. A hard S-curve sinks the shadows to deep, cool blacks and lifts the middle, and edges come out crisp and clean, with no grain over the frame.",
+      "guidance": "Daylight streets, buildings and people out and about. The deep shadows close up in dim light, so lift the exposure a little indoors or after dark.",
+      "grain": {
+        "strength": 0,
+        "large": false
+      }
+    },
+    {
+      "id": "sundayportrait",
+      "name": "Sunday Portrait 400",
+      "film": {
+        "id": "cream-neg",
+        "name": "Cream Neg",
+        "palette": [
+          "#394745",
+          "#ab6963",
+          "#c6a37d",
+          "#617f54",
+          "#949d9c",
+          "#d6dbd7"
+        ],
+        "line": "Made for faces, and measured from real portraits rather than set by hand. The blacks lift into a soft matte and the whites settle into cream, with a touch of teal in the darks. Skin turns from pink toward a calm peach without gaining any colour, so a face under a warm bulb or in shade comes out even and clean, while lips keep their coral."
+      },
+      "description": "Cream Neg as it is, made for faces. The blacks sit in a soft matte, the whites in cream, and skin turns calm and peach without gaining colour while lips stay coral. Edges are a touch soft, a fine grain sits over the frame and the corners fall away gently, so the face is where the eye goes.",
+      "guidance": "People in soft or warm light: a window, a lamp, open shade, a selfie. In hard midday sun the matte blacks can look flat, so find some shade.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "daytrip",
+      "name": "Day Trip 400",
+      "film": {
+        "id": "day-trip-neg",
+        "name": "Day Trip Neg",
+        "palette": [
+          "#363233",
+          "#b94e46",
+          "#d9995a",
+          "#5c8731",
+          "#79a9d9",
+          "#dfd6cc"
+        ],
+        "line": "Measured from real lab scans of a consumer colour film shot on a sunny day trip. Greens come out clean and fresh, teal in the shade and yellow-green where the sun hits, and water turns jade. The blacks lift slightly with a cool green-blue tint, skin stays warm peach, and the brightest leaves keep their shine."
+      },
+      "description": "Day Trip Neg as it is, for sunny days out. Greens are clean and fresh, water turns jade and skin stays warm. The highlights are lifted so sunlit leaves and water shine, edges are crisp and the grain is fine, like a lab scan of a good roll.",
+      "guidance": "Sunny days outdoors: trees, rivers, lakes, the sea, people on a trip. Under a flat grey sky it still works but looks softer, so it is at its best when the sun is out.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "aciddusk",
+      "name": "Acid Dusk 400",
+      "film": {
+        "id": "acid-cross",
+        "name": "Acid Cross",
+        "palette": [
+          "#2f2e38",
+          "#c45337",
+          "#e1b050",
+          "#1c895e",
+          "#6d7bc6",
+          "#dadbb1"
+        ],
+        "line": "Every colour has moved, and moved the same way round: grass toward blue-green, a red door toward orange, a blue wall toward purple. Magenta alone turns back against the others, which is what makes a picture read as a roll developed wrong rather than a deliberate look. Nothing here protects faces, and it is the hardest of the colour films, so skin moves and hardens with everything else."
+      },
+      "description": "Dusk and night pushed the way a roll developed wrong pushes them. A clear sky slides from blue into violet and pink, lamps and headlights go orange and glow, and the dark closes almost to black with a cold blue in it. A visible, coloured grain sits over everything and bright lights leave a short trail to the side, so the picture feels caught on the move.",
+      "guidance": "After sunset and at night, with lights in the frame: a street, a funfair, headlights on a road. A slow shot taken on the move suits it; in flat daylight the colour turns harsh.",
+      "grain": {
+        "strength": 50,
+        "large": true
+      }
+    },
+    {
+      "id": "bluehour",
+      "name": "Blue Hour 800",
+      "film": {
+        "id": "nightshade",
+        "name": "Nightshade",
+        "palette": [
+          "#343940",
+          "#a95459",
+          "#c99a73",
+          "#468156",
+          "#4276b5",
+          "#ccd8d6"
+        ],
+        "line": "The darkest sky here: blue is deepened, strengthened, and goes bluer still low in the frame, under the strongest purple in the set. The dark parts are made denser and turned violet, with cool highlights set against them. Skin is the one warm thing left, so a face still reads against a frame that has gone blue everywhere else."
+      },
+      "description": "The minutes after sunset, made to last. The sky turns violet and lilac with a strip of pink near the horizon, a river or the sea takes on the same violet, and the ground falls quietly into the dark. Lamps and windows keep a small warm glow against all that cool, under a fine grain.",
+      "guidance": "Just after sunset until the sky is nearly dark: a window, a road, the sea, a city from above. In full daylight it turns everything blue.",
+      "grain": {
+        "strength": 30,
+        "large": false
+      }
+    },
+    {
+      "id": "petalpop",
+      "name": "Petal Pop 400",
+      "film": {
+        "id": "petal-pop-neg",
+        "name": "Petal Pop Neg",
+        "palette": [
+          "#34383a",
+          "#bd4542",
+          "#d8a174",
+          "#5f893f",
+          "#5ea4dd",
+          "#dcd7cf"
+        ],
+        "line": "A bright, punchy colour film whose roll comes with flowers already printed along the long edges of every frame, so each photo gets one of twelve flower patterns you only see once it is taken. Reds, pinks and blues come out bold, skies go a deep clear blue and greens stay fresh, while skin keeps a clean, warm glow in daylight and under a flash. Over a bright sky the flowers turn pale and ghostly; over dark ground they come out vivid."
+      },
+      "description": "Petal Pop Neg as it is, for bright days and flash. Colours come out bold and clean, skies deep blue and skin warm and fresh. Every photo has flowers along its long edges, printed on the roll before you shoot: one of twelve patterns, picked for you, that you see once the photo is taken.",
+      "guidance": "Sunny days out, friends, picnics, holidays and flash at night: anything with colour in it. The flowers show strongest over darker ground and turn pale over a bright sky, so keep some shade or green along the edges when you want them vivid.",
+      "grain": {
+        "strength": 33,
+        "large": true
       }
     }
   ],
