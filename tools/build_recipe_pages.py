@@ -66,11 +66,15 @@ def esc(s):
 
 
 def open_href(entry):
-    """The Open in Fonder link. A page carrying the recipe keeps the fonder://recipe link every
-    version of the app reads (1.8 and earlier know no fonder://look); the others name the look."""
-    if entry.get("payload"):
-        return f"fonder://recipe?r={entry['payload']}"
-    return f"fonder://look/{entry.get('lookID') or entry['id']}"
+    """The Open in Fonder link. 1.9 reads fonder://look/<id>: the recipe's own page when the app
+    has it, and the payload (`?r=`) as a recipe someone sent when it doesn't. A page that went
+    out to 1.8 or earlier, which know no fonder://look, says "openWith": "recipe" and keeps the
+    fonder://recipe link every version reads (Xmas 26)."""
+    payload = entry.get("payload")
+    if payload and entry.get("openWith") == "recipe":
+        return f"fonder://recipe?r={payload}"
+    link = f"fonder://look/{entry.get('lookID') or entry['id']}"
+    return f"{link}?r={payload}" if payload else link
 
 
 def image_tag(img, first, cls=None):

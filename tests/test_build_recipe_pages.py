@@ -34,8 +34,13 @@ class PageTests(unittest.TestCase):
         self.assertIn('href="fonder://look/xmas-26"', p.render_page(entry(id="xmas26", lookID="xmas-26")))
 
     def test_open_link_with_payload(self):
-        # Every app version reads fonder://recipe; 1.8 and earlier know no fonder://look.
-        self.assertIn('href="fonder://recipe?r=QUJD"', p.render_page(entry(payload="QUJD")))
+        # 1.9 opens the recipe's own page when it has it, and the payload when it doesn't.
+        self.assertIn('href="fonder://look/petalpop?r=QUJD"', p.render_page(entry(id="petalpop", payload="QUJD")))
+
+    def test_a_page_older_apps_open_keeps_the_recipe_link(self):
+        # Xmas 26 went out to 1.8, which knows no fonder://look.
+        page = p.render_page(entry(id="xmas26", payload="QUJD", openWith="recipe"))
+        self.assertIn('href="fonder://recipe?r=QUJD"', page)
 
     def test_opens_in_hides_the_button(self):
         page = p.render_page(entry(opensIn="1.9", payload="QUJD"))
@@ -79,7 +84,7 @@ class OutputTests(unittest.TestCase):
         files = p.outputs(CATALOGUE, self._qr([entry(id="amber", name="Amber 400", payload="QUJD")]))
         page = files[p.ROOT / "r/amber/index.html"]
         self.assertIn("Amber 400", page)
-        self.assertIn("fonder://recipe?r=QUJD", page)
+        self.assertIn("fonder://look/amber?r=QUJD", page)
 
     def test_aasa_shape(self):
         files = p.outputs(CATALOGUE, self._qr([]))

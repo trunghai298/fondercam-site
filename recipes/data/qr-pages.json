@@ -1,5 +1,5 @@
 {
-  "note": "Hand-written /r pages: QR-first recipes the shipped app does not have yet (payload = the r of their fonder://recipe link), and drops. Wins over a catalogue recipe with the same id. opensIn: the version that ships it, shown as coming soon until then; null once it is out.",
+  "note": "Hand-written /r pages: QR-first recipes the shipped app does not have yet (payload = the r of their fonder://recipe link), and drops. Wins over a catalogue recipe with the same id. opensIn: the version that ships it, shown as coming soon until then; null once it is out. openWith \"recipe\": keep the fonder://recipe link 1.8 and earlier read (they know no fonder://look).",
   "pages": [
     {
       "id": "xmas26",
@@ -16,7 +16,8 @@
       "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBYbWFzIDI2CkZyb206IEZvbmRlcgpTaGFyZWQ6IDIwMjYtMTItMDEKCkJhc2U6IEJhY2sgTG90IDgwMApEeW5hbWljIFJhbmdlOiAyMDAKSGlnaGxpZ2h0OiArMC41ClNoYWRvdzogKzEKQ29sb3I6ICsyCkNvbG9yIENocm9tZTogU3Ryb25nCkNvbG9yIENocm9tZSBCbHVlOiBXZWFrCldCOiBBdXRvIDUxMDBLIFIwIEIwCkNsYXJpdHk6IDAKU2hhcnBuZXNzOiAwCkdyYWluOiAyNSAvIFNtYWxsCkhhbGF0aW9uOiA3NQpTdGFyYnVyc3Q6IDQwClZpZ25ldHRlOiAxNQpTa2luOiA5MApDaGFyYWN0ZXI6IExhbnRlcm4gTmVnCkRyaWZ0OiAwCkJsZWVkOiAyCkNvbXByZXNzOiA1CkhTTCBSZWQ6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMTIgLyBMdW1pbmFuY2UgLTMKSFNMIE9yYW5nZTogSHVlIC02IC8gU2F0dXJhdGlvbiArNiAvIEx1bWluYW5jZSArNApIU0wgWWVsbG93OiBIdWUgLTggLyBTYXR1cmF0aW9uIDAgLyBMdW1pbmFuY2UgMApIU0wgR3JlZW46IEh1ZSAtMTUgLyBTYXR1cmF0aW9uICs4IC8gTHVtaW5hbmNlIC01CkhTTCBBcXVhOiBIdWUgKzkwIC8gU2F0dXJhdGlvbiAtNDAgLyBMdW1pbmFuY2UgKzE1CkhTTCBCbHVlOiBIdWUgKzE1IC8gU2F0dXJhdGlvbiAtMzUgLyBMdW1pbmFuY2UgKzIwCkN1cnZlOiAwLDggLyA2NCw2MSAvIDEyOCwxMjggLyAxOTEsMTk2IC8gMjU1LDI1MgpDdXJ2ZSBSZWQ6IDAsMCAvIDY0LDYwIC8gMTI4LDEyOCAvIDI1NSwyNTUKQ3VydmUgR3JlZW46IDAsMCAvIDY0LDYxIC8gMTI4LDEyNSAvIDI1NSwyNTUKQ3VydmUgQmx1ZTogMCwxMCAvIDY0LDY5IC8gMTI4LDEyOCAvIDIwNCwyMDEgLyAyNTUsMjUw",
       "note": "Open in Fonder shows the recipe with all its settings. It's a Pro recipe: keeping it and shooting with it needs Fonder's one-time unlock.",
       "lookID": "xmas-26",
-      "opensIn": null
+      "opensIn": null,
+      "openWith": "recipe"
     },
     {
       "id": "petalpop",
