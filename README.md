@@ -63,13 +63,19 @@ browser (canvas + MediaRecorder; photos never leave the device). It is a copy of
 year-reel-prototype repo with the site's parts added: the self-hosted fonts (Instrument Serif, JetBrains
 Mono, plus the bars' Be Vietnam Pro and Bricolage Grotesque), the App Store bar's head and bar,
 `/home/consent.js` with the banner, and a Fonder card under the save button (`ct=reel-page`). The sample
-photos are `img/reel/*.jpg` (1280 px, no metadata), listed in the page's `window.SAMPLES`. Edit the
+photos are in `img/reel/` (1280 px, no metadata); the page uses the 15 listed in its `window.SAMPLES`, which are
+generated images, and says so under the photo buttons. Edit the
 prototype, then carry the change across by hand; `--check` holds the page's consent and App Store parts
 like every other page.
 
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
+- **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
+  agreement. It is picked by default and starts 53 s in; the card links to Spotify and his Instagram.
+- **While you wait:** while a video records, the Fonder link is swapped for a card asking "show me after" or
+  "no thanks", because leaving the tab spoils the recording. Yes puts the link under the save button when the
+  video is done, no hides it for the visit.
 
 ## The 30-day challenge
 
@@ -108,4 +114,4 @@ page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click
 gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
 `reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,
 `reel_spot_place`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
-`reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
+`reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_fonder_click`, `reel_fonder_interest`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
