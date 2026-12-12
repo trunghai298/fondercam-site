@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/scarlet.jpg" width="800" height="533" alt="A sample photo on the Scarlet Sky Mono recipe.">
+  <div class="carousel" aria-label="Two sample photos on Scarlet Sky Mono; swipe for more">
+    <img src="/img/recipes/samples/scarlet.jpg" width="800" height="533" alt="A sample photo on the Scarlet Sky Mono recipe.">
+    <img src="/img/recipes/scene/scarlet-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Scarlet Sky Mono." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Scarlet Mono</p>
   <h1>Scarlet Sky Mono</h1>
   <p class="line">A near-black sky with white cloud standing clear of it, foliage gone dark, and skin a good deal lighter than you expect. It is the most graphic photograph in the catalogue: shapes first, tones second.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-scarlet&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Blue sky with cloud in it; on an overcast day the filter has nothing to separate.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

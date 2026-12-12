@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/neg1998.jpg" width="800" height="533" alt="A sample photo on the 1998 Neg recipe.">
+  <div class="carousel" aria-label="Two sample photos on 1998 Neg; swipe for more">
+    <img src="/img/recipes/samples/neg1998.jpg" width="800" height="533" alt="A sample photo on the 1998 Neg recipe.">
+    <img src="/img/recipes/scene/neg1998-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through 1998 Neg." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Afterglow Neg</p>
   <h1>1998 Neg</h1>
   <p class="line">Afterglow Neg as a snapshot from a late-nineties summer. The whole picture leans warm with a faint olive tinge, so a cream wall turns khaki, brown paper goes golden and a pale window frame goes sage, while red flowers and warm colours stay full and rich. The darks lift to a soft brown-grey instead of black and the bright parts glow without going harsh, so the frame reads gentle rather than punchy. Edges and fine detail are softened, and a light, fine grain lies over everything, with a faint glow at bright edges and corners gently darkened.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-neg1998&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Bright days out: streets, sunlit walls, flowers, friends outdoors. Give it a third to a full stop more light than the camera asks for; underexposed, the colour goes muddy and the shadows turn flat and brown.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

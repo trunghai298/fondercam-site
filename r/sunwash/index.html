@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/sunwash.jpg" width="800" height="533" alt="A sample photo on the Sunwash 200 recipe.">
+  <div class="carousel" aria-label="Two sample photos on Sunwash 200; swipe for more">
+    <img src="/img/recipes/samples/sunwash.jpg" width="800" height="533" alt="A sample photo on the Sunwash 200 recipe.">
+    <img src="/img/recipes/scene/sunwash-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Sunwash 200." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Daylight Cine</p>
   <h1>Sunwash 200</h1>
   <p class="line">Summer remembered rather than summer seen. The highlights are pulled down until they go soft, the shadows open, the colour comes off a little, and the warmth goes up — the look of a holiday photograph that has sat in a drawer. Soft throughout, with a little grain in it; nothing here is sharp.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-sunwash&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Bright open daylight you want to feel older than it is. It will take the bite off a scene that needed it.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

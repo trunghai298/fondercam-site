@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/acid.jpg" width="800" height="450" alt="A sample photo on the Acid Cross recipe.">
+  <div class="carousel" aria-label="Two sample photos on Acid Cross; swipe for more">
+    <img src="/img/recipes/samples/acid.jpg" width="800" height="450" alt="A sample photo on the Acid Cross recipe.">
+    <img src="/img/recipes/scene/acid-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Acid Cross." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Acid Cross</p>
   <h1>Acid Cross</h1>
   <p class="line">Every colour has slid to the one next door — grass toward blue-green, a red door toward orange, a blue wall toward purple — and faces slide with them. Whites pick up a green tinge, the shadows pool magenta, and the whole thing reads as a roll developed wrong rather than a treatment.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-acid&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">A deliberate effect, best on plain subjects and flat light that can absorb the shift.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

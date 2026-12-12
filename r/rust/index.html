@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/rust.jpg" width="800" height="532" alt="A sample photo on the Rust Neg recipe.">
+  <div class="carousel" aria-label="Two sample photos on Rust Neg; swipe for more">
+    <img src="/img/recipes/samples/rust.jpg" width="800" height="532" alt="A sample photo on the Rust Neg recipe.">
+    <img src="/img/recipes/scene/rust-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Rust Neg." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Rust</p>
   <h1>Rust Neg</h1>
   <p class="line">Dry ground, old paint and corroded metal: the warm end of the frame collapses into one oxidised colour and greens turn olive and strawy. Blue is held right down, so nothing anywhere in the picture reads as fresh or cool.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-rust&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Dry ground, old paint and rusted metal in low sun.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

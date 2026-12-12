@@ -979,6 +979,9 @@ def main(argv):
             if out.suffix == ".html":
                 check_page(page)
             pages[out] = page
+        waiting = build_recipe_pages.unplaced(build_recipe_pages.load_samples(), data, build_recipe_pages.qr_entries())
+        if waiting:
+            print("build_recipes: carousel photos waiting for --sync to add their recipe: " + ", ".join(waiting))
         if "--check" in argv:
             check_images()
             for out, page in pages.items():

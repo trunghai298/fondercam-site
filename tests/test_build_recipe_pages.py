@@ -68,6 +68,23 @@ class ImageTests(unittest.TestCase):
             p.render_page(entry(images=[{"src": "/img/r/nope.jpg", "alt": "x"}]))
 
 
+class CarouselTests(unittest.TestCase):
+    EXTRA = {"summer": [{"src": "/img/r/petalpop-2.jpg", "alt": "A bridge in fog.", "width": 1200, "height": 800}],
+             "notyet": [{"src": "/img/r/petalpop-3.jpg", "alt": "x", "width": 1200, "height": 800}]}
+
+    def test_the_app_sample_leads_then_the_scene_then_the_extras(self):
+        e = {x["id"]: x for x in p.catalogue_entries(CATALOGUE, extra=self.EXTRA, scenes={"summer"})}["summer"]
+        self.assertEqual([i["src"] for i in e["images"]],
+                         ["/img/recipes/samples/summer.jpg", "/img/recipes/scene/summer-1080.jpg", "/img/r/petalpop-2.jpg"])
+
+    def test_a_recipe_with_one_sample_keeps_the_single_photo(self):
+        e = {x["id"]: x for x in p.catalogue_entries(CATALOGUE, extra={}, scenes=set())}["amber"]
+        self.assertEqual(len(e["images"]), 1)
+
+    def test_samples_for_a_recipe_not_on_the_site_yet_are_listed(self):
+        self.assertEqual(p.unplaced(self.EXTRA, CATALOGUE, []), ["notyet"])
+
+
 class OutputTests(unittest.TestCase):
     def _qr(self, pages):
         f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)

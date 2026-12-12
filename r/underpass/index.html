@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/underpass.jpg" width="800" height="533" alt="A sample photo on the Underpass 400 recipe.">
+  <div class="carousel" aria-label="Two sample photos on Underpass 400; swipe for more">
+    <img src="/img/recipes/samples/underpass.jpg" width="800" height="533" alt="A sample photo on the Underpass 400 recipe.">
+    <img src="/img/recipes/scene/underpass-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Underpass 400." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Olive Neg</p>
   <h1>Underpass 400</h1>
   <p class="line">Olive Neg aimed at a person under strip lights after dark — a subway passage, a stairwell, a late corridor. Walls, tiles and the floor go green, the dark parts stay green with them, and the face turns yellow and olive-gold with a small shine where the light catches it, standing warm against the room. A brown jacket keeps its richness, blacks stay deep, and the brightest light eases into a pale cream instead of a hard white. The picture opens soft and a little flat under a light, fine grain, with a faint glow on the lights and corners that darken like the edge of a film frame.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-underpass&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">One person under ceiling light at night — a passage, a stair, a bus stop, a late room. It wants a face in the frame and no other strong colour; in daylight it only turns everything olive.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

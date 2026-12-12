@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/shoebox.jpg" width="800" height="533" alt="A sample photo on the Shoebox 400 recipe.">
+  <div class="carousel" aria-label="Two sample photos on Shoebox 400; swipe for more">
+    <img src="/img/recipes/samples/shoebox.jpg" width="800" height="533" alt="A sample photo on the Shoebox 400 recipe.">
+    <img src="/img/recipes/scene/shoebox-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Shoebox 400." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Diary Neg</p>
   <h1>Shoebox 400</h1>
   <p class="line">Diary Neg as a roll left too long in a drawer. Colour thins to a dusty, faded echo of itself, a white sky sinks to a warm pinkish grey and pale walls take on a faint lilac, while the darks stay dark. The brightest parts sag instead of shining, so the whole picture sits dim and flat unless it is given plenty of light. Detail goes soft, and a light, soft-edged grain lies over everything, with a soft glow around bright edges and corners gently darkened. Nothing looks new; it looks found.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-shoebox&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Bright days and ordinary streets you want to look years old. Give it much more light than the camera asks for; in dim light it turns muddy.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

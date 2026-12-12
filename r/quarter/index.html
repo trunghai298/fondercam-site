@@ -45,7 +45,11 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
 <body>
 <main>
   <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
-  <img class="photo" src="/img/recipes/samples/quarter.jpg" width="800" height="533" alt="A sample photo on the Old Quarter 200 recipe.">
+  <div class="carousel" aria-label="Two sample photos on Old Quarter 200; swipe for more">
+    <img src="/img/recipes/samples/quarter.jpg" width="800" height="533" alt="A sample photo on the Old Quarter 200 recipe.">
+    <img src="/img/recipes/scene/quarter-1080.jpg" width="1080" height="720" alt="The same city view as every recipe on the recipes page, through Old Quarter 200." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="kicker">Recipe · Harbour Cool</p>
   <h1>Old Quarter 200</h1>
   <p class="line">Old streets in the middle of the day. Yellow walls go to mustard, greens toward moss, reds fade back toward brick, and the blacks are lifted so the humidity in the air stays in the picture. The whole frame is warmed a touch without being turned orange.</p>
@@ -53,5 +57,9 @@ h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-seri
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-quarter&amp;mt=8">Get Fonder on the App Store</a>
   <p class="note">Aged walls, shutters and tile under daylight. On a modern street there is nothing here for it to age.</p>
 </main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
 </body>
 </html>

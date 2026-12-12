@@ -21,6 +21,10 @@ from build_home import BuildError, jpeg_size
 
 ROOT = Path(__file__).resolve().parent.parent
 QR_PAGES = ROOT / "recipes/data/qr-pages.json"
+# Extra photos for a recipe's carousel, after the app's own sample: the graded scenes of its daily
+# post and the sample sets made for it. The app keeps one sample per recipe; these live only here.
+SAMPLES = ROOT / "recipes/data/samples.json"
+SCENES = ROOT / "img/recipes/scene"
 AASA = ROOT / ".well-known/apple-app-site-association"
 APP_ID = "SC4MJK8235.com.trunghai.Fonder"
 STORE = "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=qr-{id}&mt=8"
@@ -134,13 +138,37 @@ def render_page(entry):
     return "\n".join(out)
 
 
-def catalogue_entries(catalogue):
-    return [{"id": r["id"], "name": r["name"], "kicker": f"Recipe · {r['film']['name']}",
-             "line": r["description"], "note": r.get("guidance") or "",
-             "images": [{"src": f"/img/recipes/samples/{r['id']}.jpg",
-                         "alt": f"A sample photo on the {r['name']} recipe."}],
-             "payload": None, "opensIn": None}
-            for r in catalogue["recipes"]]
+def load_samples(path=SAMPLES):
+    return json.loads(Path(path).read_text(encoding="utf-8"))["samples"] if Path(path).exists() else {}
+
+
+def scene_ids():
+    """Recipes the /recipes page's same-scene strip has a render for."""
+    return {f.name[:-len("-1080.jpg")] for f in SCENES.glob("*-1080.jpg")}
+
+
+def catalogue_entries(catalogue, extra=None, scenes=None):
+    """One page per catalogue recipe. Its carousel: the app's own sample, then the same city
+    scene through it (when the /recipes strip has one), then its extra photos."""
+    extra = load_samples() if extra is None else extra
+    scenes = scene_ids() if scenes is None else scenes
+    entries = []
+    for r in catalogue["recipes"]:
+        images = [{"src": f"/img/recipes/samples/{r['id']}.jpg", "alt": f"A sample photo on the {r['name']} recipe."}]
+        if r["id"] in scenes:
+            images.append({"src": f"/img/recipes/scene/{r['id']}-1080.jpg",
+                           "alt": f"The same city view as every recipe on the recipes page, through {r['name']}."})
+        images += extra.get(r["id"], [])
+        entries.append({"id": r["id"], "name": r["name"], "kicker": f"Recipe · {r['film']['name']}",
+                        "line": r["description"], "note": r.get("guidance") or "",
+                        "images": images, "payload": None, "opensIn": None})
+    return entries
+
+
+def unplaced(extra, catalogue, qr):
+    """Ids in samples.json with no page to go on yet (a recipe the catalogue snapshot predates)."""
+    ids = {r["id"] for r in catalogue["recipes"]} | {e["id"] for e in qr}
+    return sorted(k for k in extra if k not in ids)
 
 
 def qr_entries(path=QR_PAGES):
