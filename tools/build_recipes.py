@@ -25,6 +25,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import build_recipe_pages
 from build_home import (FORBIDDEN as HOME_FORBIDDEN, APP_BANNER_HEAD, BuildError, app_banner_html,
                         banner_strings, jpeg_size, load_occasions)
 
@@ -972,6 +973,11 @@ def main(argv):
             page = render_page(data, dims, occasions, lang, make_tr(lang, vi),
                                make_label_tr(lang, vi), cat_vi)
             check_page(page)
+            pages[out] = page
+        # The /r/<id> pages behind recipe links and QRs, and the file that lets them open the app.
+        for out, page in build_recipe_pages.outputs(data).items():
+            if out.suffix == ".html":
+                check_page(page)
             pages[out] = page
         if "--check" in argv:
             check_images()

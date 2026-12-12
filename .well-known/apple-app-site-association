@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "SC4MJK8235.com.trunghai.Fonder"
+        ],
+        "components": [
+          {
+            "/": "/r/*"
+          }
+        ]
+      }
+    ]
+  }
+}

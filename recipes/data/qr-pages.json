@@ -1,0 +1,4 @@
+{
+  "note": "Hand-written /r pages: QR-first recipes the shipped app does not have yet (payload = the r of their fonder://recipe link), and drops. Wins over a catalogue recipe with the same id. opensIn: the version that ships it, shown as coming soon until then; null once it is out.",
+  "pages": []
+}
