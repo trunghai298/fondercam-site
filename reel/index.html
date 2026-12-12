@@ -69,10 +69,10 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 system-ui,-apple-system,sans-serif;text-transform:lowercase}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,sans-serif;text-transform:lowercase}
 input[type=text]{text-transform:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 max(16px,2.5vw) 48px}
-nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 nav b{color:var(--ink);font-weight:500}
 header{padding:clamp(28px,6vw,88px) 0 clamp(24px,4vw,48px)}
 h1{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
@@ -84,13 +84,13 @@ header p{margin:20px 0 0;color:var(--mute);max-width:52ch}
 canvas#cv{width:100%;height:100%;display:block}
 .transport{display:flex;align-items:center;gap:12px;margin:12px auto 0;width:min(100%,calc((100svh - 150px)*9/16))}
 .transport input{flex:1;accent-color:var(--ink)}
-.mono{font:400 11px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-transform:none}
+.mono{font:400 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-transform:none}
 button,.btn{font:inherit;text-transform:lowercase;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--ink)}
 button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:disabled,input:disabled,.btn:has(input:disabled){opacity:.4;cursor:default}
 section{border-top:1px solid var(--line);padding:18px 0 22px}
-section>h2{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
+section>h2{font:400 32px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
 section>.hint{color:var(--mute);margin:0 0 14px}
 section>.samplenote{margin:10px 0 0}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:12px}
@@ -99,7 +99,7 @@ section>.samplenote{margin:10px 0 0}
 .thumb .n{position:absolute;left:5px;top:4px;color:#fff;mix-blend-mode:difference}
 .thumb .acts{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;opacity:0;transition:opacity .15s}
 .thumb:hover .acts{opacity:1}
-.thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
 .field>span{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
@@ -116,6 +116,7 @@ input[type=file]{display:none}
 .export progress::-webkit-progress-value{background:var(--ink)}
 .export progress::-moz-progress-bar{background:var(--ink)}
 #msg{color:var(--mute)}
+@media (max-width:374px){#msg:not(:empty){flex:0 0 100%}}  /* its own row, so the countdown never jumps between rows */
 a{color:inherit}
 /* the maker's handle stands out wherever it appears */
 a.ig{color:#e1306c;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(225,48,108,.35)}
