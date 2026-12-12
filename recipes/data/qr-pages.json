@@ -98,6 +98,40 @@
       "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBTdHVjY28gU3VuIDQwMApGcm9tOiBGb25kZXIKU2hhcmVkOiAyMDI2LTEyLTExClNvdXJjZTogc3R1Y2Nvc3VuCgpCYXNlOiBTdHVjY28gU3VuIDQwMApEeW5hbWljIFJhbmdlOiAxMDAKSGlnaGxpZ2h0OiAtMQpTaGFkb3c6IDAKQ29sb3I6ICszCkNvbG9yIENocm9tZTogT2ZmCkNvbG9yIENocm9tZSBCbHVlOiBTdHJvbmcKV0I6IEF1dG8gNTIwMEsgUjAgQjAKQ2xhcml0eTogKzEKU2hhcnBuZXNzOiArMgpHcmFpbjogMjUgLyBTbWFsbApIYWxhdGlvbjogMApWaWduZXR0ZTogMApDaGFyYWN0ZXI6IERheSBUcmlwIE5lZwpEcmlmdDogMApCbGVlZDogNQpDb21wcmVzczogNQpIU0wgUmVkOiBIdWUgKzE1IC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzEwCkhTTCBPcmFuZ2U6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzE1CkhTTCBZZWxsb3c6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMTAgLyBMdW1pbmFuY2UgKzUKSFNMIEdyZWVuOiBIdWUgMCAvIFNhdHVyYXRpb24gKzEwIC8gTHVtaW5hbmNlIDAKSFNMIEFxdWE6IEh1ZSAwIC8gU2F0dXJhdGlvbiArODAgLyBMdW1pbmFuY2UgMApIU0wgQmx1ZTogSHVlIC04MCAvIFNhdHVyYXRpb24gKzM1IC8gTHVtaW5hbmNlIDAKQ3VydmU6IDAsNSAvIDY0LDU2IC8gMTI4LDEyMiAvIDIxNywyMTIgLyAyNTUsMjQyCkN1cnZlIFJlZDogMCw4IC8gMjU1LDI0NQpDdXJ2ZSBHcmVlbjogMCwzIC8gMjU1LDI0OQpDdXJ2ZSBCbHVlOiAwLDMgLyAyNTUsMjU1",
       "note": "From Fonder 2.0, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Day Trip Neg film: keeping it and shooting with it needs Fonder's one-time unlock.",
       "opensIn": "2.0"
+    },
+    {
+      "id": "harbour-chrome",
+      "name": "Harbour Chrome",
+      "kicker": "Recipe · Harbour Cool",
+      "line": "Water and sky come back as the hardest things in the frame: the sky deepening toward the top, cyans with an edge on them, whites left where they fell and the shadows given up without argument. Where Ha Noi Chrome reads this film flat at DR400, this reads it as a slide — DR200 with highlights +1 and shadows +2, saturation +2, both chrome controls strong so the saturated ends gain density instead of clipping, and the film's chroma ceiling opened from compress 6 to 4 so the boosted cyans have somewhere to go. Blue is held back two points at 5200 K instead of five. Clarity +2, sharpness +1, vignette 20.",
+      "note": "Sun on water, and daylight hard enough to survive being made harder. It has nothing to give a white overcast sky — that is what Ha Noi Chrome is for.",
+      "images": [
+        {
+          "src": "/img/r/harbour-chrome-1.jpg",
+          "alt": "A sample photo on the Harbour Chrome recipe."
+        }
+      ],
+      "payload": null,
+      "opensIn": null
+    },
+    {
+      "id": "pastel-push",
+      "name": "Pastel Push",
+      "kicker": "Recipe · Pastel Day",
+      "line": "The same chalk-pale palette taken two stops further: contrast where Pastel 100 has none, grain over the whole frame, and blacks that finally close under it. Highlights +2 and shadows +3 on DR100 against that recipe's -2 and -2, saturation +3 so the little colour this film leaves standing comes back up without changing which bands it drained, drift +2 to strengthen the pink it lays across the highlights, and the chroma ceiling opened from compress 6 to 4. The grain is the recipe's own, weak and large, and halation 30 puts a bloom on the bright end. White balance is untouched at 5700 K: the palette is the point.",
+      "note": "Flat light you want to make something of. Not for a gentle portrait — this is a large grain and it lands on skin.",
+      "images": [
+        {
+          "src": "/img/r/pastel-push-1.jpg",
+          "alt": "A sample photo on the Pastel Push recipe."
+        },
+        {
+          "src": "/img/r/pastel-push-2.jpg",
+          "alt": "A sample photo on the Pastel Push recipe."
+        }
+      ],
+      "payload": null,
+      "opensIn": null
     }
   ]
 }
