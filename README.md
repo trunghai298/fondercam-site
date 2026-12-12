@@ -63,7 +63,8 @@ browser (canvas + MediaRecorder; photos never leave the device). It is a copy of
 year-reel-prototype repo with the site's parts added: the self-hosted fonts (Instrument Serif, JetBrains
 Mono, plus the bars' Be Vietnam Pro and Bricolage Grotesque), the App Store bar's head and bar,
 `/home/consent.js` with the banner, and a Fonder card under the save button (`ct=reel-page`). The sample
-photos are `img/reel/*.jpg` (1280 px, no metadata), listed in the page's `window.SAMPLES`. Edit the
+photos are in `img/reel/` (1280 px, no metadata); the page uses the 15 listed in its `window.SAMPLES`, which are
+generated images, and says so under the photo buttons. Edit the
 prototype, then carry the change across by hand; `--check` holds the page's consent and App Store parts
 like every other page.
 
