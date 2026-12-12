@@ -69,10 +69,10 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 system-ui,-apple-system,sans-serif;text-transform:lowercase}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,sans-serif;text-transform:lowercase}
 input[type=text]{text-transform:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 max(16px,2.5vw) 48px}
-nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 nav b{color:var(--ink);font-weight:500}
 header{padding:clamp(28px,6vw,88px) 0 clamp(24px,4vw,48px)}
 h1{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
@@ -84,13 +84,13 @@ header p{margin:20px 0 0;color:var(--mute);max-width:52ch}
 canvas#cv{width:100%;height:100%;display:block}
 .transport{display:flex;align-items:center;gap:12px;margin:12px auto 0;width:min(100%,calc((100svh - 150px)*9/16))}
 .transport input{flex:1;accent-color:var(--ink)}
-.mono{font:400 11px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-transform:none}
+.mono{font:400 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-transform:none}
 button,.btn{font:inherit;text-transform:lowercase;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--ink)}
 button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:disabled,input:disabled,.btn:has(input:disabled){opacity:.4;cursor:default}
 section{border-top:1px solid var(--line);padding:18px 0 22px}
-section>h2{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
+section>h2{font:400 32px/1 "Instrument Serif",Georgia,serif;margin:0 0 4px}
 section>.hint{color:var(--mute);margin:0 0 14px}
 section>.samplenote{margin:10px 0 0}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:12px}
@@ -99,7 +99,7 @@ section>.samplenote{margin:10px 0 0}
 .thumb .n{position:absolute;left:5px;top:4px;color:#fff;mix-blend-mode:difference}
 .thumb .acts{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;opacity:0;transition:opacity .15s}
 .thumb:hover .acts{opacity:1}
-.thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
 .field>span{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
@@ -111,7 +111,12 @@ section>.samplenote{margin:10px 0 0}
 input[type=text]{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink)}
 input[type=file]{display:none}
 .export{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.export progress{flex:0 0 100%;height:4px;border:0;appearance:none;-webkit-appearance:none;background:var(--line);color:var(--ink)}
+.export progress::-webkit-progress-bar{background:var(--line)}
+.export progress::-webkit-progress-value{background:var(--ink)}
+.export progress::-moz-progress-bar{background:var(--ink)}
 #msg{color:var(--mute)}
+@media (max-width:374px){#msg:not(:empty){flex:0 0 100%}}  /* its own row, so the countdown never jumps between rows */
 a{color:inherit}
 /* the maker's handle stands out wherever it appears */
 a.ig{color:#e1306c;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(225,48,108,.35)}
@@ -121,18 +126,12 @@ a.ig:hover{border-bottom-color:#e1306c}
 @media (max-width:820px){.app{grid-template-columns:1fr}.stage{position:static}.grid2{grid-template-columns:1fr}}
 /* The site's bars keep their own case; the page around them is lowercase. */
 .app-banner,.consent-bar,.consent-bar button{text-transform:none}
-/* Fonder, under the save button: the film camera app this site is for. */
-.fonder{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;text-transform:none}
-.fonder:hover{background:var(--soft)}
-.fonder img{flex:none;width:40px;height:40px;border-radius:22.5%}
-.fonder span{flex:1;display:grid;gap:2px}
-.fonder b{font:400 20px/1.1 "Instrument Serif",Georgia,serif}
-.fonder small{color:var(--mute);font-size:12px}
-.fonder i{flex:none;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
-/* While a video records, this takes the Fonder link's place: leaving the tab would spoil the recording. */
-.wait{margin:12px 0 0;padding:14px;border:1px solid var(--ink);border-radius:14px}
-.wait .mono{display:block;margin-bottom:8px}
-.wait p{margin:0 0 12px;text-transform:none}
+/* Fonder's line under the save button. It stands in for the site's App Store bar on this page. */
+html.show-app-banner .app-banner{display:none}
+.fonder{display:flex;align-items:center;gap:10px;margin:16px 0 0;color:var(--mute);text-decoration:none;text-transform:none}
+.fonder img{flex:none;width:32px;height:32px;border-radius:22.5%}
+.fonder b{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fonder[inert]{opacity:.5}
 </style>
 <script defer src="/home/consent.js"></script>
 </head>
@@ -240,14 +239,10 @@ a.ig:hover{border-bottom-color:#e1306c}
           <button id="make" class="solid" type="button">make video</button>
           <a id="save" class="btn" hidden download>save video</a>
           <span id="msg"></span>
+          <progress id="progress" max="1" value="0" aria-label="video progress" hidden></progress>
         </div>
-        <div class="wait" id="wait" hidden>
-          <span class="mono">while you wait</span>
-          <p id="waitText">Like the film look? Fonder is a film camera for iPhone, free to try.</p>
-          <div class="row" id="waitAsk"><button class="solid" id="waitYes" type="button">show me after</button><button id="waitNo" type="button">no thanks</button></div>
-        </div>
+        <a class="fonder" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=reel-page&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="32" height="32" alt=""><span>this free page is sponsored by <b>Fonder</b>, a film camera app for iPhone.</span></a>
         <p class="tagme">posting it? tag <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a> in your post so i can see what you made ♡</p>
-        <a class="fonder" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=reel-page&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="40" height="40" alt=""><span><b>Fonder</b><small>Like the film look? Fonder is a film camera for iPhone.</small></span><i>Get the app</i></a>
       </section>
     </div>
   </div>
@@ -777,7 +772,7 @@ function startMusic(fromT, dest) {
 }
 function stopMusic() { if (musicNode) { try { musicNode.stop(); } catch (e) {} musicNode = null; } }
 
-function play(fromT = cursor, onEnd) {
+function play(fromT = cursor, onEnd, onTick) {
   if (!photos.length) return;
   if (fromT >= timeline.total - 0.05) fromT = 0;
   playing = true; $('play').textContent = 'pause';
@@ -786,7 +781,7 @@ function play(fromT = cursor, onEnd) {
   const tick = () => {
     cursor = (performance.now() - startedAt) / 1000;
     if (cursor >= timeline.total) { cursor = timeline.total; draw(cursor); pause(); onEnd && onEnd(); return; }
-    draw(cursor); rafId = requestAnimationFrame(tick);
+    draw(cursor); onTick && onTick(cursor); rafId = requestAnimationFrame(tick);
   };
   tick();
 }
@@ -966,28 +961,18 @@ function pickMime(withAudio) {
   const list = ['video/mp4;codecs=avc1.640028' + (withAudio ? ',mp4a.40.2' : ''), 'video/mp4', 'video/webm;codecs=vp9' + (withAudio ? ',opus' : ''), 'video/webm'];
   return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 }
-// While a video records, the Fonder link gives way to a question that keeps the visitor on the page.
-// "show me after" puts the link right under the save button once the video is done, "no thanks" hides
-// it, and no answer leaves it where it was. It asks until it gets an answer, then not again this visit.
-const fonderLink = document.querySelector('a.fonder');
-let fonderAnswer = null;               // null, 'yes' or 'no'
-function askWhileRecording() { fonderLink.hidden = true; $('wait').hidden = fonderAnswer !== null; }
-function endWait() { $('wait').hidden = true; fonderLink.hidden = fonderAnswer === 'no'; }
-function answerWait(answer) {
-  fonderAnswer = answer;
-  track('fonder_interest', { answer });
-  if (answer === 'no') { $('wait').hidden = true; return; }
-  $('waitAsk').hidden = true;
-  $('waitText').textContent = 'Got it. The link will be here when your video is done.';
-  document.querySelector('.export').after(fonderLink);
-}
-$('waitYes').onclick = () => answerWait('yes');
-$('waitNo').onclick = () => answerWait('no');
-
 // A recording ends when playback reaches the end, so whatever stops playback would leave it running
 // for good. These controls do, so they are off while a video records.
 function lockPlayback(locked) {
   for (const id of ['play', 'scrub', 'clearPhotos', 'genMusic', 'noMusic', 'music']) $(id).disabled = locked;
+  document.querySelector('a.fonder').inert = locked;  // opening the App Store would stop the recording
+}
+
+// How far the recording is. It runs in real time, so the time left is exact.
+function showProgress(t) {
+  $('progress').value = t / timeline.total;
+  const text = `${Math.ceil(timeline.total - t)} s left. keep this tab in front`;
+  if ($('msg').textContent !== text) $('msg').textContent = text;
 }
 
 $('make').onclick = async () => {
@@ -1011,7 +996,7 @@ $('make').onclick = async () => {
     const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
     a.href = URL.createObjectURL(blob);
     a.download = `tile-by-tile.${type.includes('mp4') ? 'mp4' : 'webm'}`;
-    a.hidden = false; $('make').disabled = false; lockPlayback(false); endWait();
+    a.hidden = false; $('make').disabled = false; $('progress').hidden = true; lockPlayback(false);
     $('msg').textContent = `done · ${(blob.size / 1e6).toFixed(1)} mb · ${type.split(';')[0]}`;
     recDest = null;
     if (!blob.size) return;
@@ -1025,9 +1010,8 @@ $('make').onclick = async () => {
   };
   rec.start(500);
   track('video_make', { effect: S.effect, photos: photos.length, seconds: Math.round(timeline.total), sound: soundMode });
-  $('msg').textContent = 'recording… keep this tab in front';
-  askWhileRecording();
-  play(0, () => setTimeout(() => rec.stop(), 200));
+  $('progress').hidden = false;
+  play(0, () => setTimeout(() => rec.stop(), 200), showProgress);
 };
 
 // ---------- controls ----------
@@ -1059,8 +1043,7 @@ $('useSamples').onclick = () => { useSamples(); track('samples_use'); };
 $('save').addEventListener('click', () => track('video_save', { effect: S.effect }));
 document.querySelector('nav a.ig').addEventListener('click', () => track('instagram_click', { from: 'nav' }));
 document.querySelector('.tagme a.ig').addEventListener('click', () => track('instagram_click', { from: 'save' }));
-fonderLink.addEventListener('click', () => track('fonder_click', { from: fonderAnswer === 'yes' ? 'wait' : 'save' }));
-document.querySelector('.app-banner-link').addEventListener('click', () => track('fonder_click', { from: 'banner' }));
+document.querySelector('a.fonder').addEventListener('click', () => track('fonder_click', { from: 'save' }));
 $('clearPhotos').onclick = () => { pause(); cursor = 0; setPhotos([]); };
 $('music').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
