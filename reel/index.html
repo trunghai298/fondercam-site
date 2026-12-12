@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>tile by tile · a year reel, made in your browser · Fonder</title>
-<meta name="description" content="Turn your photos into a 9:16 reel, tile by tile, right in your browser. Your photos stay on your device.">
+<title>still moving · turn your photos into a reel, free · Fonder</title>
+<meta name="description" content="Turn your photos into a 9:16 reel, free, right in your browser. Pick an effect, add your photos and save the video. Your photos stay on your device.">
+<meta property="og:title" content="still moving · turn your photos into a reel">
+<meta property="og:description" content="Pick an effect, add your photos and save a 9:16 video. Free, in your browser, and your photos stay on your device.">
+<meta property="og:image" content="https://fondercam.online/img/reel/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://fondercam.online/reel/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="apple-itunes-app" content="app-id=6836679617">
@@ -73,10 +80,11 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-sy
 input[type=text]{text-transform:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 max(16px,2.5vw) 48px}
 nav{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
-nav b{color:var(--ink);font-weight:500}
+nav b{color:var(--ink);font-weight:500;white-space:nowrap}
+nav.top>span{min-width:auto}  /* the name keeps its full width on a phone */
 header{padding:clamp(28px,6vw,88px) 0 clamp(24px,4vw,48px)}
 h1{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
-h1 i{color:var(--mute)}
+h1 i{color:var(--mute);white-space:nowrap}
 header p{margin:20px 0 0;color:var(--mute);max-width:52ch}
 .app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,56px);align-items:start}
 .stage{position:sticky;top:16px}
@@ -153,10 +161,10 @@ html.show-app-banner .app-banner{display:none}
 <body>
 <aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
 <div class="wrap">
-  <nav class="top"><span><b>tile by tile</b><span id="madeNav" hidden></span></span><span>photos stay on this device · made by <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a></span></nav>
+  <nav class="top"><span><b>still moving</b><span id="madeNav" hidden></span></span><span>photos stay on this device · made by <a class="ig" href="https://www.instagram.com/_xxvii.tr.hai" target="_blank" rel="noopener">@_xxvii.tr.hai</a></span></nav>
   <header>
-    <h1>the year, <i>tile by tile.</i></h1>
-    <p>one photo at a time on a sheet of graph paper. each new photo breaks in square by square, with a little glitch, like a stop-motion. preview it here, then save a 9:16 video.</p>
+    <h1>your photos, <i>still moving.</i></h1>
+    <p>your photos on a sheet of graph paper, each one turning into the next. pick an effect, preview it here, then save a 9:16 video.</p>
   </header>
 
   <div class="app">
@@ -1040,7 +1048,7 @@ $('make').onclick = async () => {
     const blob = new Blob(chunks, { type });
     const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
     a.href = URL.createObjectURL(blob);
-    a.download = `tile-by-tile.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+    a.download = `still-moving.${type.includes('mp4') ? 'mp4' : 'webm'}`;
     a.hidden = false; $('make').disabled = false; $('progress').hidden = true; lockPlayback(false);
     $('msg').textContent = `done · ${(blob.size / 1e6).toFixed(1)} mb · ${type.split(';')[0]}`;
     recDest = null;

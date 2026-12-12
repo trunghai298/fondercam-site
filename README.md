@@ -58,7 +58,7 @@ edit the sources below, then rebuild.
 
 ## Reel maker
 
-`/reel/index.html` (English only) is "tile by tile", a page that turns photos into a 9:16 reel in the
+`/reel/index.html` (English only) is "still moving", a page that turns photos into a 9:16 reel in the
 browser (canvas + MediaRecorder; photos never leave the device). It is a copy of `index.html` from the
 year-reel-prototype repo with the site's parts added: the self-hosted fonts (Instrument Serif, JetBrains
 Mono, plus the bars' Be Vietnam Pro and Bricolage Grotesque), the App Store bar's head and bar,
