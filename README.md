@@ -71,6 +71,10 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
+- **Effects:** "tile by tile", "pull back" and "contact sheet". The contact sheet counts everything in beats
+  (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
+  music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
+  so the reel loops.
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
   agreement. It is picked by default and starts 53 s in; the card links to Spotify and his Instagram.
 
