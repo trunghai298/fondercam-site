@@ -427,12 +427,27 @@ let photos = [];   // {img, url, name, box: canvas|null}
 function loadImage(src) {
   return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 }
-async function setPhotos(list) {
-  photos = list; invalidateBoxes(); renderThumbs(); rebuild();
+// A phone photo is 12 to 48 megapixels, and a set of them at full size fills a phone's memory: the browser
+// then reloads the page and the photos are gone. The reel is 1080 x 1920, so a copy that covers it is enough.
+async function loadPhoto(file) {
+  const url = URL.createObjectURL(file), img = await loadImage(url);
+  const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.min(H / Math.min(iw, ih), 4096 / Math.max(iw, ih));
+  if (s >= 1) return { img, url, name: file.name, box: null };
+  const c = document.createElement('canvas'); c.width = Math.round(iw * s); c.height = Math.round(ih * s);
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+  c.width = c.height = 0; img.src = ''; URL.revokeObjectURL(url);   // give the memory back now, not at the next clean-up
+  const small = URL.createObjectURL(blob);
+  return { img: await loadImage(small), url: small, name: file.name, box: null };
 }
-async function useSamples() {
+let touched = false;                 // photos were added or cleared, so late samples must not replace them
+async function setPhotos(list) {
+  touched = true; photos = list; invalidateBoxes(); renderThumbs(); rebuild();
+}
+async function useSamples(atStart) {
   const imgs = await Promise.all((window.SAMPLES || []).map(s => loadImage(s.src).then(img => ({ img, url: s.src, name: s.name, box: null }))));
-  setPhotos(imgs);
+  if (!atStart || !touched) setPhotos(imgs);
 }
 
 // ---------- geometry ----------
@@ -451,25 +466,41 @@ function gridDims() {
 }
 function invalidateBoxes() { photos.forEach(p => { p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
-// Pull back needs the photo at its own resolution (it is zoomed ~9x), with grain baked in
-// at that resolution so the grain blows up into the soft, mottled texture of the reference.
+// Pull back zooms ~9x into a photo, so it needs a large copy, with grain baked in at that size so the
+// grain blows up into the soft, mottled texture of the reference. Only two photos are ever drawn large
+// at once, plus the next one made ahead, so only the last few copies are kept.
+const HI_WIDTH = 1920, HI_KEPT = 4;
+let hiUse = 0;
 function hiBoxFor(p) {
+  p.hiUsed = ++hiUse;
   if (p.hi) return p.hi;
   const iw = p.img.naturalWidth, ih = p.img.naturalHeight;
   let w = iw, h = Math.round(iw / S.aspect);
   if (h > ih) { h = ih; w = Math.round(ih * S.aspect); }
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const c = document.createElement('canvas'); c.width = Math.min(w, HI_WIDTH); c.height = Math.round(h * c.width / w);
   const g = c.getContext('2d');
-  g.drawImage(p.img, (iw - w) / 2, (ih - h) / 2, w, h, 0, 0, w, h);
-  if (S.grain > 0) addGrain(g, w, h, S.grain);
-  return (p.hi = c);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(p.img, (iw - w) / 2, (ih - h) / 2, w, h, 0, 0, c.width, c.height);
+  if (S.grain > 0) addGrain(g, c.width, c.height, S.grain);
+  p.hi = c;
+  const held = photos.filter(q => q.hi);
+  if (held.length > HI_KEPT) held.sort((m, n) => m.hiUsed - n.hiUsed).slice(0, held.length - HI_KEPT).forEach(q => { q.hi = null; });
+  return c;
 }
 // Monochrome grain in two sizes (fine + clumped), strongest in the midtones, like film.
+// The noise is worked out once for a 512 px tile and repeated; per pixel it would hold up the cut.
+const GRAIN_TILE = 512;
+let grainNoise = null;
 function addGrain(g, w, h, amount) {
+  if (!grainNoise) {
+    grainNoise = new Float32Array(GRAIN_TILE * GRAIN_TILE);
+    for (let y = 0, k = 0; y < GRAIN_TILE; y++) for (let x = 0; x < GRAIN_TILE; x++, k++)
+      grainNoise[k] = 0.55 * hash(x, y, 71, 1) + 0.45 * hash(x >> 1, y >> 1, 72, 2) - 0.5;
+  }
   const img = g.getImageData(0, 0, w, h), d = img.data;
-  const amp = 70 * amount;
+  const amp = 70 * amount, mask = GRAIN_TILE - 1;
   for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j += 4) {
-    const n = 0.55 * hash(x, y, 71, 1) + 0.45 * hash(x >> 1, y >> 1, 72, 2) - 0.5;
+    const n = grainNoise[(y & mask) * GRAIN_TILE + (x & mask)];
     const lum = (d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) / 255;
     const v = n * amp * (0.35 + 2.6 * lum * (1 - lum));
     d[j] += v; d[j + 1] += v; d[j + 2] += v;
@@ -668,6 +699,9 @@ function drawZoom(seg, t) {
   ctx.imageSmoothingQuality = 'high';
   drawNested(seg.i, v.x, v.y, v.w, v.h, 0, v.ease, 1);
   ctx.restore();
+  // Get the next photo ready while this one sits still, so the cut does not wait for it.
+  const next = photos[seg.i + 1];
+  if (playing && next && t >= seg.t1 - Math.max(S.zSettle, 0.15)) { hiBoxFor(next); anchorFor(next); }
 }
 // Photo i drawn into a screen rect, with the photo before it hanging at its anchor, all the way down.
 // Only the visible part is copied, so a 9x zoom stays cheap; each print is drawn from its own photo, so it stays sharp.
@@ -675,7 +709,7 @@ function drawZoom(seg, t) {
 // prints further down already finished their own pull back, so they stay at the faded level.
 function drawNested(i, x, y, w, h, depth, ease, alpha) {
   ctx.globalAlpha = alpha;
-  const r = photoRect(), box = hiBoxFor(photos[i]);
+  const r = photoRect(), box = w <= r.w / 3 ? thumbFor(photos[i]) : hiBoxFor(photos[i]);
   const u0 = Math.max(0, (r.x - x) / w), v0 = Math.max(0, (r.y - y) / h);
   const u1 = Math.min(1, (r.x + r.w - x) / w), v1 = Math.min(1, (r.y + r.h - y) / h);
   if (u1 <= u0 || v1 <= v0) return;
@@ -1070,6 +1104,7 @@ function play(fromT = cursor, onEnd, onTick) {
   if (fromT >= timeline.total - 0.05) fromT = 0;
   stopPreview();
   playing = true; $('play').textContent = 'pause';
+  draw(fromT);                       // anything slow about the first frame happens before the clock starts
   startedAt = performance.now() - fromT * 1000;
   startMusic(fromT, recDest);
   const tick = () => {
@@ -1343,8 +1378,17 @@ function renderThumbs() {
 }
 $('addPhotos').onchange = async e => {
   const files = [...e.target.files].sort((a, b) => a.lastModified - b.lastModified);
-  const added = await Promise.all(files.map(f => { const url = URL.createObjectURL(f); return loadImage(url).then(img => ({ img, url, name: f.name, box: null })); }));
+  if (files.length) touched = true;  // samples still loading stay out of your set
+  // One at a time, so only one full-size photo is open at once, and one bad file does not lose the rest.
+  const added = [];
+  for (const [k, f] of files.entries()) {
+    $('msg').textContent = `adding photo ${k + 1} of ${files.length}`;
+    try { added.push(await loadPhoto(f)); } catch (err) { /* counted below */ }
+  }
+  const missed = files.length - added.length;
+  $('msg').textContent = missed ? `could not read ${missed} of ${files.length} photos. try them as jpg.` : '';
   e.target.value = '';
+  if (!added.length) return;
   setPhotos(photos.concat(added));
   track('photos_add', { count: added.length, total: photos.length });
 };
@@ -1466,7 +1510,7 @@ function syncOutputs() {
 }
 
 syncOutputs();
-useSamples();
+useSamples(true);
 document.fonts.ready.then(() => { if (!playing) draw(cursor); });
 counterCall('GET').then(r => { if (r) showMade(r.count); });
 </script>
