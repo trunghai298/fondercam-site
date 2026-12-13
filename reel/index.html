@@ -181,12 +181,12 @@ html.show-app-banner .app-banner{display:none}
       <section>
         <h2>effect</h2>
         <p class="hint">how one photo becomes the next.</p>
-        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button></div>
+        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button></div>
       </section>
 
       <section>
         <h2>photos</h2>
-        <p class="hint">in the order they play. landscape photos look best. hover a photo to move or remove it.</p>
+        <p class="hint">in the order they play. <span id="shapeTip">landscape</span> photos look best. hover a photo to move or remove it.</p>
         <div class="thumbs" id="thumbs"></div>
         <div class="row">
           <label class="btn">+ add photos<input id="addPhotos" type="file" accept="image/*" multiple></label>
@@ -211,6 +211,18 @@ html.show-app-banner .app-banner{display:none}
         <div class="row" style="margin-top:14px"><button id="resetSpots" type="button">find spots again</button></div>
       </section>
 
+      <section id="sheetBox" hidden>
+        <h2>the contact sheet</h2>
+        <p class="hint">opens on nine of your photos, rings one in red pencil and dives into it. after that every change lands on the beat, and the end pulls back out to the same nine, so the reel loops.</p>
+        <div class="field" style="margin-bottom:14px"><span>how photos change</span><div class="seg" data-key="sMove"><button data-v="mixed">mixed</button><button data-v="slide">slide</button><button data-v="flip">flip</button><button data-v="checker">checker</button><button data-v="flash">cut</button><button data-v="pick">pick</button></div></div>
+        <div class="grid2">
+          <div class="field"><span>photo shape</span><div class="seg" data-key="sAspect"><button data-v="0.5625">full screen</button><button data-v="0.8">4:5</button><button data-v="1">1:1</button><button data-v="1.3333">4:3</button></div></div>
+          <div class="field"><span>white flashes</span><div class="seg" data-key="sFlash"><button data-v="1">on</button><button data-v="0">off</button></div></div>
+          <label class="field"><span>beats a minute <b id="bpmOut"></b></span><input type="range" data-key="bpm" min="60" max="180" step="1"></label>
+          <label class="field"><span>beats on each photo <b id="sHoldOut"></b></span><input type="range" data-key="sHold" min="1" max="6" step="1"></label>
+        </div>
+      </section>
+
       <section id="tilesBox">
         <h2>the break</h2>
         <p class="hint">each new photo grows in as clumps of tiles, a few steps at a time, with streaks flashing between steps.</p>
@@ -230,7 +242,7 @@ html.show-app-banner .app-banner{display:none}
         <h2>look</h2>
         <div class="grid2">
           <div class="field"><span>background</span><div class="seg" data-key="bg"><button data-v="#000000">black</button><button data-v="#e8e2d4">bone</button><button data-v="#ffffff">white</button></div></div>
-          <div class="field"><span>photo shape</span><div class="seg" data-key="aspect"><button data-v="1.3333">4:3</button><button data-v="1.5">3:2</button><button data-v="1">1:1</button><button data-v="0.8">4:5</button></div></div>
+          <div class="field notSheet"><span>photo shape</span><div class="seg" data-key="aspect"><button data-v="1.3333">4:3</button><button data-v="1.5">3:2</button><button data-v="1">1:1</button><button data-v="0.8">4:5</button></div></div>
           <div class="field tilesOnly"><span>graph paper</span><div class="seg" data-key="gridLines"><button data-v="1">on</button><button data-v="0">off</button></div></div>
           <label class="field"><span>photo width <b id="scaleOut"></b></span><input type="range" data-key="scale" min="0.6" max="1" step="0.02"></label>
         </div>
@@ -400,6 +412,8 @@ const S = {
   pattern: 'mixed',
   cols: 12, glitch: 0, steps: 8, stepHold: 0.18, clump: 0.85, strays: 0.06,
   bg: '#000000', aspect: 1.3333, gridLines: 1, scale: 1,
+  // contact sheet: the tempo is the featured track's, measured from its start point
+  sMove: 'mixed', sAspect: 0.5625, sFlash: 1, bpm: 126.7, sHold: 1,
   hold: 0.6, jitter: 0.5, endHold: 1.5, musicStart: 0,
   caption: '', capPos: 'below', seed: 7,
 };
@@ -424,9 +438,10 @@ async function useSamples() {
 // ---------- geometry ----------
 function photoRect() {
   const w = Math.round(W * S.scale);
-  const h = Math.round(w / S.aspect);
+  const h = Math.round(w / (S.effect === 'sheet' ? S.sAspect : S.aspect));
   const x = Math.round((W - w) / 2);
-  const y = Math.round(H * 0.46 - h / 2);   // a touch above centre, like the reference reel
+  // A touch above centre, like the reference reel, but a full-screen photo stays on the screen.
+  const y = Math.max(0, Math.min(H - h, Math.round(H * 0.46 - h / 2)));
   return { x, y, w, h };
 }
 function gridDims() {
@@ -434,7 +449,7 @@ function gridDims() {
   const cell = r.w / S.cols;
   return { r, cell, cols: S.cols, rows: Math.ceil(r.h / cell) };
 }
-function invalidateBoxes() { photos.forEach(p => { p.box = null; p.hi = null; }); patternCache.clear(); }
+function invalidateBoxes() { photos.forEach(p => { p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
 // Pull back needs the photo at its own resolution (it is zoomed ~9x), with grain baked in
 // at that resolution so the grain blows up into the soft, mottled texture of the reference.
@@ -593,6 +608,7 @@ function rebuild() {
     const len = S.zSeg + (i === photos.length - 1 ? S.endHold : 0);
     segs.push({ type: 'zoom', i, t0: t, t1: t + len }); t += len;
   });
+  else if (S.effect === 'sheet') t = sheetSegs(segs);
   else photos.forEach((p, i) => {
     const wob = 1 + S.jitter * (hash(i, S.seed, 3, 3) * 2 - 1);
     const hold = Math.max(0.05, S.hold * wob) + (i === photos.length - 1 ? S.endHold : 0);
@@ -611,6 +627,7 @@ function drawFrame(t) {
   if (!photos.length) { drawEmpty(); return; }
   const seg = timeline.segs.find(s => t < s.t1) || timeline.segs[timeline.segs.length - 1];
   if (seg.type === 'zoom') { drawZoom(seg, t); drawCaption(); return; }
+  if (S.effect === 'sheet') { drawSheetSeg(seg, t); drawCaption(); return; }
   const { r } = gridDims();
   if (seg.type === 'hold') {
     ctx.drawImage(boxFor(photos[seg.i]), r.x, r.y);
@@ -669,6 +686,228 @@ function drawNested(i, x, y, w, h, depth, ease, alpha) {
   const a = anchorFor(photos[i]), iw = w * S.zInset, ih = h * S.zInset;
   const fade = depth === 0 ? S.zFade * ease : S.zFade;
   drawNested(i - 1, x + a.x * w - iw / 2, y + a.y * h - ih / 2, iw, ih, depth + 1, ease, alpha * (1 - fade));
+}
+
+// ---------- contact sheet ----------
+// Everything is counted in beats, so with the featured track each change lands on its beat.
+//   open   – nine photos; a red pencil ring picks the first one and the view dives into it
+//   hold   – one photo, drifting slowly under a 3 x 3 grid
+//   slide  – the three columns change one after another, pushed up or down
+//   flip   – the nine frames turn over in a diagonal wave
+//   checker – the corners and the centre change on one beat, the rest on the next
+//   flash  – a straight cut with a white flash and a small punch in
+//   pick   – the photo breaks into nine, the pencil rings the next one, and the view dives in
+//   close  – pulls back out to the nine photos of the opening, so the reel loops
+const SHEET_MIX = ['slide', 'flash', 'flash', 'flip', 'checker', 'flash', 'flash', 'pick'];
+const MOVE_BEATS = { slide: 2, flip: 2, checker: 2, flash: 0, pick: 4 };
+const DRIFT = 0.035;                 // how much a photo grows or shrinks per second on screen
+const PENCIL = '#ff3d1f';
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const easeOut = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * clamp01(x));
+const easeDive = x => { x = clamp01(x); return x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4; };
+const easePop = x => { x = clamp01(x) - 1; return 1 + 2.4 * x ** 3 + 1.4 * x ** 2; };   // lands with a small overshoot
+const beatLen = () => 60 / S.bpm;
+
+// The nine photos the reel opens and closes on: spread over the whole set, the first in the middle.
+function openingNine() {
+  const n = photos.length;
+  const c = Array.from({ length: 9 }, (_, k) => n > 9 ? Math.round(k * (n - 1) / 8) : k % n);
+  [c[0], c[4]] = [c[4], c[0]];
+  return c;
+}
+let lives = [];                      // when each photo is on screen, [from, to], for its drift
+function sheetSegs(segs) {
+  const n = photos.length, b = beatLen(); let t = 0;
+  lives = photos.map(() => [0, 0]);
+  if (!n) return 0;
+  const add = (type, beats, more) => { segs.push({ type, t0: t, t1: t + beats * b, ...more }); t += beats * b; };
+  const nine = openingNine();
+  add('open', 4, { i: 0, cells: nine, target: 4 });
+  lives[0][0] = t - b;
+  let came = 'pick';
+  for (let i = 0; i < n; i++) {
+    add('hold', S.sHold + (came === 'pick' ? 1 : 0), { i, came });
+    if (i === n - 1) break;
+    const kind = S.sMove === 'mixed' ? SHEET_MIX[i % SHEET_MIX.length] : S.sMove;
+    if (kind === 'pick') {
+      // The next photo sits in a different frame each time; the ones after it fill the rest.
+      const target = [2, 6, 4, 0, 8, 5, 3][Math.floor(i / 2) % 7];
+      const cells = Array.from({ length: 9 }, (_, k) => (i + 1 + (k - target + 9) % 9) % n);
+      add('move', MOVE_BEATS.pick, { i, kind, cells, target });
+    } else if (MOVE_BEATS[kind]) add('move', MOVE_BEATS[kind], { i, kind });
+    lives[i][1] = t;
+    lives[i + 1][0] = kind === 'pick' ? t - b : t - MOVE_BEATS[kind] * b;
+    came = kind;
+  }
+  const target = nine.lastIndexOf(n - 1);
+  add('close', 1.5, { i: n - 1, cells: nine, target });
+  lives[n - 1][1] = t;
+  segs[segs.length - 1].t1 = t += S.endHold;
+  return t;
+}
+
+// A full-screen copy of a photo is 8 MB, and a phone runs out of room with a big set. So the sheets are
+// drawn from copies a third of the size, and only the last few full-size ones are kept.
+const BOXES_KEPT = 6;
+let boxUse = 0;
+function sheetBox(p) {
+  const box = boxFor(p); p.used = ++boxUse;
+  const held = photos.filter(q => q.box);
+  if (held.length > BOXES_KEPT) held.sort((m, n) => m.used - n.used).slice(0, held.length - BOXES_KEPT).forEach(q => { q.box = null; });
+  return box;
+}
+function thumbFor(p) {
+  if (p.thumb) return p.thumb;
+  const r = photoRect(), c = document.createElement('canvas'), iw = p.img.naturalWidth, ih = p.img.naturalHeight;
+  c.width = Math.round(r.w / 3); c.height = Math.round(r.h / 3);
+  const g = c.getContext('2d'), s = Math.max(c.width / iw, c.height / ih);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(p.img, (c.width - iw * s) / 2, (c.height - ih * s) / 2, iw * s, ih * s);
+  return (p.thumb = c);
+}
+
+// Part (u0,v0)-(u1,v1) of photo i, at its drift for time t, drawn into a rect.
+function blit(i, t, u0, v0, u1, v1, x, y, w, h, punch = 1, small = false) {
+  const box = small ? thumbFor(photos[i]) : sheetBox(photos[i]), [a, b] = lives[i];
+  const at = Math.min(Math.max(t, a), b);
+  const z = (1 + DRIFT * (i % 2 ? b - at : at - a)) * punch;
+  const m = u => (0.5 + (u - 0.5) / z);
+  ctx.drawImage(box, m(u0) * box.width, m(v0) * box.height, (u1 - u0) / z * box.width, (v1 - v0) / z * box.height, x, y, w, h);
+}
+// Frame c of the 3 x 3 grid, on whole pixels so neighbours never show a seam.
+function frameRect(c) {
+  const r = photoRect(), cx = c % 3, cy = Math.floor(c / 3);
+  const x0 = Math.round(r.w * cx / 3), x1 = Math.round(r.w * (cx + 1) / 3), y0 = Math.round(r.h * cy / 3), y1 = Math.round(r.h * (cy + 1) / 3);
+  return { x: r.x + x0, y: r.y + y0, w: x1 - x0, h: y1 - y0, u0: x0 / r.w, u1: x1 / r.w, v0: y0 / r.h, v1: y1 / r.h, cx, cy };
+}
+function drawSlice(i, t, c, f = frameRect(c)) { blit(i, t, f.u0, f.v0, f.u1, f.v1, f.x, f.y, f.w, f.h); }
+function drawFull(i, t, punch) { const r = photoRect(); blit(i, t, 0, 0, 1, 1, r.x, r.y, r.w, r.h, punch); }
+function flashOver(x, y, w, h, age) {
+  if (!S.sFlash || age < 0 || age > 0.4) return;
+  ctx.fillStyle = `rgba(255,252,244,${(0.92 * Math.exp(-age / 0.075)).toFixed(3)})`;
+  ctx.fillRect(x, y, w, h);
+}
+function drawThirds(alpha = 1) {
+  const r = photoRect();
+  ctx.globalAlpha = alpha; ctx.fillStyle = S.bg;
+  for (const k of [1, 2]) {
+    ctx.fillRect(r.x + Math.round(r.w * k / 3) - 2, r.y, 4, r.h);
+    ctx.fillRect(r.x, r.y + Math.round(r.h * k / 3) - 2, r.w, 4);
+  }
+  ctx.globalAlpha = 1;
+}
+// One frame of the sheet: a whole photo with a gutter round it. pop < 1 while it lands.
+function drawFrameOf(i, t, c, gutter, pop, dim, small = true) {
+  const f = frameRect(c), k = pop, w = (f.w - gutter) * k, h = (f.h - gutter) * k;
+  ctx.save(); ctx.beginPath(); ctx.rect(f.x, f.y, f.w, f.h); ctx.clip();
+  ctx.fillStyle = S.bg; ctx.fillRect(f.x, f.y, f.w, f.h);
+  blit(i, t, 0, 0, 1, 1, f.x + (f.w - w) / 2, f.y + (f.h - h) / 2, w, h, 1, small);
+  if (dim) { ctx.globalAlpha = dim; ctx.fillRect(f.x, f.y, f.w, f.h); }
+  ctx.restore();
+}
+// A grease-pencil ring just inside frame c, drawn by hand: it wobbles and overshoots its start.
+function drawPencil(c, p, seed, alpha) {
+  if (p <= 0 || alpha <= 0) return;
+  const f = frameRect(c), rx = f.w * 0.45, ry = f.h * 0.45, n = 90, end = Math.ceil(n * p);
+  const sq = v => Math.sign(v) * Math.pow(Math.abs(v), 0.72);
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = PENCIL; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(7, f.w * 0.026);
+  ctx.beginPath();
+  for (let k = 0; k <= end; k++) {
+    const q = k / n, a = -2.3 + q * (Math.PI * 2 + 0.55);
+    const wob = 1 + 0.022 * Math.sin(a * 2 + seed) + 0.014 * Math.sin(a * 5 + seed * 2) - 0.05 * q;
+    const x = f.x + f.w / 2 + sq(Math.cos(a)) * rx * wob, y = f.y + f.h / 2 + sq(Math.sin(a)) * ry * wob;
+    k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke(); ctx.restore();
+}
+// The sheet with the view e of the way into frame `target` (0: all nine, 1: that photo fills the screen).
+function drawNine(cells, target, t, e, ring, seed) {
+  const r = photoRect(), f = frameRect(target);
+  const s = Math.pow(3, e), part = (1 - 1 / s) / (2 / 3);          // zooms about one fixed point, at an even rate
+  ctx.save();
+  ctx.translate(r.x, r.y); ctx.scale(s, s);
+  ctx.translate(-r.x - (f.x - r.x) * part, -r.y - (f.y - r.y) * part);
+  const gutter = 14 * (1 - e), dim = 0.55 * clamp01(ring * 2 - 1);
+  for (let c = 0; c < 9; c++) if (c !== target) drawFrameOf(cells[c], t, c, gutter, 1, dim);
+  drawFrameOf(cells[target], t, target, gutter, 1, 0, e < 0.02);
+  drawPencil(target, ring, seed, 1 - clamp01(e * 1.6 - 0.5));
+  ctx.restore();
+}
+
+function drawSheetSeg(seg, t) {
+  const r = photoRect(), b = beatLen(), q = (t - seg.t0) / b;       // q: beats into this part
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.imageSmoothingQuality = 'medium';
+  // Have the next full-size photo ready before its beat, so making it never delays a cut.
+  const next = seg.type === 'open' ? 0 : seg.i + 1;
+  if (next < photos.length) sheetBox(photos[next]);
+  if (seg.type === 'open') {
+    drawNine(seg.cells, seg.target, t, easeDive(q - 3), clamp01((q - 1) / 1.1), 1);
+    drawThirds(clamp01((q - 3.8) * 5));
+  } else if (seg.type === 'close') {
+    drawNine(seg.cells, seg.target, t, 1 - easeDive(q / 1.5), 0, 1);
+    drawThirds(1 - clamp01(q * 4));
+  } else if (seg.type === 'hold') {
+    const cut = seg.came === 'flash', age = t - seg.t0;
+    drawFull(seg.i, t, cut ? 1 + 0.12 * Math.exp(-age / 0.09) : 1);
+    if (cut) flashOver(r.x, r.y, r.w, r.h, age);
+    drawThirds();
+  } else if (seg.kind === 'slide') {
+    for (let c = 0; c < 3; c++) {
+      const f = frameRect(c), p = easeOut((q - c * 0.5) / 0.9), dir = c % 2 ? 1 : -1;
+      const off = Math.round(p * r.h);
+      ctx.save(); ctx.beginPath(); ctx.rect(f.x, r.y, f.w, r.h); ctx.clip();
+      if (off < r.h) blit(seg.i, t, f.u0, 0, f.u1, 1, f.x, r.y - dir * off, f.w, r.h);
+      if (off > 0) blit(seg.i + 1, t, f.u0, 0, f.u1, 1, f.x, r.y + dir * (r.h - off), f.w, r.h);
+      ctx.restore();
+    }
+    drawThirds();
+  } else if (seg.kind === 'flip') {
+    for (let c = 0; c < 9; c++) {
+      const f = frameRect(c), p = clamp01((q - (f.cx + f.cy) * 0.25) / 0.9), turn = p * p * (3 - 2 * p);
+      const k = Math.abs(Math.cos(turn * Math.PI)), w = Math.max(1, f.w * k);
+      ctx.fillStyle = S.bg; ctx.fillRect(f.x, f.y, f.w, f.h);
+      const i = turn < 0.5 ? seg.i : seg.i + 1, x = f.x + (f.w - w) / 2;
+      blit(i, t, f.u0, f.v0, f.u1, f.v1, x, f.y, w, f.h);
+      // Light on the turning side: it darkens going away and catches a glint coming back.
+      if (k < 1) { ctx.fillStyle = turn < 0.5 ? `rgba(0,0,0,${(0.6 * (1 - k)).toFixed(3)})` : `rgba(255,250,238,${(0.55 * (1 - k)).toFixed(3)})`; ctx.fillRect(x, f.y, w, f.h); }
+    }
+    drawThirds();
+  } else if (seg.kind === 'checker') {
+    for (let c = 0; c < 9; c++) {
+      const f = frameRect(c), at = c % 2 ? 1 : 0, age = (q - at) * b;
+      if (age < 0) { drawSlice(seg.i, t, c, f); continue; }
+      drawSlice(seg.i + 1, t, c, f);
+      flashOver(f.x, f.y, f.w, f.h, age);
+    }
+    drawThirds();
+  } else {                                                          // pick
+    if (q >= 1.25) drawNine(seg.cells, seg.target, t, easeDive(q - 3), clamp01((q - 1.4) / 1.1), seg.i);
+    else {
+      drawFull(seg.i, t); drawThirds();
+      for (let c = 0; c < 9; c++) {
+        const k = [4, 1, 5, 7, 3, 0, 2, 8, 6].indexOf(c), age = q - k * 0.1;      // from the middle outwards
+        if (age >= 0) drawFrameOf(seg.cells[c], t, c, 14, 0.7 + 0.3 * easePop(age / 0.45), 0);
+      }
+    }
+    drawThirds(clamp01((q - 3.8) * 5));
+  }
+  ctx.restore();
+}
+// What can be heard in the contact sheet, for the made-for-it score: [time, kind] pairs.
+function sheetSounds() {
+  const b = beatLen(), out = [];
+  for (const s of timeline.segs) {
+    const at = (q, kind) => out.push([s.t0 + q * b, kind]);
+    if (s.type === 'open') { at(1, 'ring'); at(3, 'dive'); at(3.5, 'land'); }
+    else if (s.type === 'close') at(0, 'dive');
+    else if (s.type === 'hold') { if (s.came === 'flash') at(0, 'land'); }
+    else if (s.kind === 'slide') { at(0, 'tick'); at(0.5, 'tick'); at(1, 'land'); }
+    else if (s.kind === 'flip') { for (let k = 0; k < 5; k++) at(0.45 + k * 0.25, k < 4 ? 'tick' : 'land'); }
+    else if (s.kind === 'checker') { at(0, 'tick'); at(1, 'land'); }
+    else { for (let k = 0; k < 9; k++) at(k * 0.1, 'tick'); at(1.4, 'ring'); at(3, 'dive'); at(3.5, 'land'); }
+  }
+  return out;
 }
 
 // Share of tiles showing the new photo after step k. Eases out (about 30 → 55 → 75 → 90%
@@ -759,13 +998,16 @@ function drawGrid() {
 function inkOn(bg) { return bg === '#000000' ? '#f2efe8' : '#151515'; }
 function drawCaption() {
   if (!S.caption.trim()) return;
-  const r = photoRect(), pad = 44;
-  ctx.fillStyle = inkOn(S.bg);
+  const r = photoRect(), pad = 44, over = r.h > H * 0.9;   // a full-screen photo has no room round it
+  ctx.fillStyle = inkOn(over ? '#000000' : S.bg);
   ctx.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
   ctx.textBaseline = 'alphabetic';
   const x = Math.max(pad, r.x + (r.x ? 0 : pad));
-  const y = S.capPos === 'above' ? r.y - 30 : S.capPos === 'below' ? r.y + r.h + 64 : 150;
+  // Over the photo, the caption keeps clear of where Reels and TikTok put their own buttons and text.
+  const y = over ? (S.capPos === 'below' ? H - 440 : 260) : S.capPos === 'above' ? r.y - 30 : S.capPos === 'below' ? r.y + r.h + 64 : 150;
+  if (over) { ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 14; }
   ctx.fillText(S.caption, x, y);
+  ctx.shadowBlur = 0;
 }
 function drawEmpty() {
   ctx.fillStyle = inkOn(S.bg); ctx.font = '400 40px "Instrument Serif", Georgia, serif';
@@ -781,6 +1023,7 @@ let ownBuf = null, ownName = '', genBuf = null;
 // ---------- the featured sound ----------
 // "vintage vuitton" by earfzilla, who agreed to it being offered here and played in people's videos.
 const FEATURED_START = 53;           // seconds into the track where the video's sound begins
+const FEATURED_BEAT = 0.085;         // the first beat after that point: the contact sheet starts right on it
 let featBuf = null;
 // Decoded without the page's AudioContext, which the browser only lets start inside a click.
 const featPromise = fetch('/audio/vintage-vuitton.m4a')
@@ -808,7 +1051,7 @@ function startMusic(fromT, dest) {
   // The score is cut to the timeline, so it starts where the picture is; your own song starts at "your music starts at",
   // the featured track at its own start point.
   const offset = soundMode === 'own' ? (S.musicStart + fromT) % buf.duration
-    : soundMode === 'feat' ? (FEATURED_START + fromT) % buf.duration : fromT;
+    : soundMode === 'feat' ? (FEATURED_START + (S.effect === 'sheet' ? FEATURED_BEAT : 0) + fromT) % buf.duration : fromT;
   if (offset >= buf.duration) return;
   const a = ensureAudio();
   musicNode = a.createBufferSource(); musicNode.buffer = buf;
@@ -892,6 +1135,19 @@ async function renderScore() {
       pad(oc, CHORDS[n % CHORDS.length], n === 0 ? 0 : sg.t0, t1, master, verb);
       if (n > 0) { pluck(oc, CHORDS[n % CHORDS.length][1] + 24, sg.t0, master, verb, 0.1); tick(oc, noise, sg.t0, master, n); }
       whoosh(oc, noise, sg.t0, Math.max(0.3, S.zSeg - S.zSettle), master, verb, n);
+    });
+    dust(oc, noise, total, master);
+    return oc.startRendering();
+  }
+  if (S.effect === 'sheet') {
+    // Contact sheet: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
+    const bar = 4 * beatLen();
+    for (let t = 0, n = 0; t < timeline.total; t += bar, n++) pad(oc, CHORDS[n % CHORDS.length], t, Math.min(t + bar, timeline.total), master, verb);
+    sheetSounds().forEach(([t, kind], n) => {
+      const chord = CHORDS[Math.floor(t / bar + 1e-6) % CHORDS.length];
+      if (kind === 'dive') whoosh(oc, noise, t, beatLen(), master, verb, n);
+      else if (kind === 'ring') flick(oc, noise, t + 0.1, master, verb, n);
+      else { tick(oc, noise, t, master, n); if (kind === 'land') pluck(oc, chord[1] + 24, t, master, verb, 0.11); }
     });
     dust(oc, noise, total, master);
     return oc.startRendering();
@@ -1132,7 +1388,7 @@ function switchSound() { syncOutputs(); track('sound_select', { mode: soundMode 
 $('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await scorePromise; play(cursor); } };
 function firstBreak() { const b = timeline.segs.find(s => s.type === 'break'); return b ? Math.max(0, b.t0 - 0.4) : 0; }
 
-const geometryKeys = new Set(['cols', 'aspect', 'scale', 'grain']);
+const geometryKeys = new Set(['cols', 'aspect', 'sAspect', 'scale', 'grain']);
 
 // Pull back: pause on a photo and click the reel to hang the photo before it there.
 cv.addEventListener('click', e => {
@@ -1156,6 +1412,7 @@ document.querySelectorAll('.seg').forEach(seg => {
     const b = e.target.closest('button'); if (!b) return;
     const v = b.dataset.v; S[key] = isNaN(+v) || key === 'bg' ? v : +v;
     if (geometryKeys.has(key)) invalidateBoxes();
+    if (key === 'effect') { invalidateBoxes(); cursor = 0; }   // each effect has its own photo shape and length
     syncOutputs(); rebuild();
     if (key === 'effect') track('effect_select', { effect: v });
     else if (key === 'pattern') track('pattern_select', { pattern: v });
@@ -1175,8 +1432,10 @@ function syncOutputs() {
   document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(S[seg.dataset.key]) === b.dataset.v))));
   document.querySelectorAll('input[data-key]').forEach(el => { if (el.type === 'range') el.value = S[el.dataset.key]; else if (document.activeElement !== el) el.value = S[el.dataset.key]; });
   const zoom = S.effect === 'zoom';
-  $('zoomBox').hidden = !zoom; $('tilesBox').hidden = zoom;
-  document.querySelectorAll('.tilesOnly').forEach(el => el.hidden = zoom);
+  const sheet = S.effect === 'sheet', tiles = S.effect === 'tiles';
+  $('zoomBox').hidden = !zoom; $('tilesBox').hidden = !tiles; $('sheetBox').hidden = !sheet;
+  document.querySelectorAll('.tilesOnly').forEach(el => el.hidden = !tiles);
+  document.querySelectorAll('.notSheet').forEach(el => el.hidden = sheet);
   cv.style.cursor = zoom ? 'crosshair' : '';
   $('zSegOut').textContent = S.zSeg.toFixed(1) + ' s';
   $('zFpsOut').textContent = S.zFps + ' / s';
@@ -1185,6 +1444,9 @@ function syncOutputs() {
   $('zSettleOut').textContent = S.zSettle.toFixed(2) + ' s';
   $('grainOut').textContent = Math.round(S.grain * 100) + '%';
   $('zFadeOut').textContent = Math.round(S.zFade * 100) + '%';
+  $('shapeTip').textContent = sheet && S.sAspect < 1 ? 'portrait' : 'landscape';
+  $('bpmOut').textContent = Math.round(S.bpm);
+  $('sHoldOut').textContent = S.sHold;
   $('stepsOut').textContent = S.steps;
   $('stepHoldOut').textContent = S.stepHold.toFixed(2) + ' s';
   $('clumpOut').textContent = Math.round(S.clump * 100) + '%';
