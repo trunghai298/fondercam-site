@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chính sách quyền riêng tư · Fonder</title>
+<meta name="description" content="Ứng dụng máy ảnh màu phim Fonder xử lý thông tin của bạn thế nào: ảnh nằm trên iPhone của bạn, không tài khoản, không phân tích dữ liệu, không theo dõi.">
+<link rel="canonical" href="https://fondercam.online/vi/privacy/">
+<link rel="alternate" hreflang="en" href="https://fondercam.online/privacy/">
+<link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://fondercam.online/privacy/">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<style>
+/* Self-hosted (OFL, /fonts): no request leaves this site before the analytics question is answered. */
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+:root{
+  --ground:#f5f3f0; --surface:#ebe7e2; --text:#1c1a18; --muted:#6b6560; --rule:rgba(28,26,24,.14);
+  --accent:#9a6a2c; --accent-soft:rgba(154,106,44,.12);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Be Vietnam Pro",ui-sans-serif,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#1c1a18; --surface:#2d2b2b; --text:#f3f2f2; --muted:#bab6b6; --rule:rgba(255,255,255,.14);
+    --accent:#e1ad66; --accent-soft:rgba(225,173,102,.12);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#1c1a18; --surface:#2d2b2b; --text:#f3f2f2; --muted:#bab6b6; --rule:rgba(255,255,255,.14);
+  --accent:#e1ad66; --accent-soft:rgba(225,173,102,.12);
+}
+html,body{background:var(--ground);color:var(--text)}
+body{font:400 16px/1.65 var(--body);padding-inline:16px;padding-block:48px 72px;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin-inline:auto}
+header{display:grid;gap:10px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.eyebrow{font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(34px,6vw,48px)/1.05 var(--display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);margin:0}
+.summary{margin:28px 0 8px;padding:20px 22px;background:var(--accent-soft);border-radius:6px}
+.summary h2{margin:0 0 8px;font:600 18px/1.3 var(--display)}
+.summary ul{margin:0;padding-left:20px}
+.summary li{margin:4px 0}
+section{padding-top:30px}
+h2{font:600 22px/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+h3{font:600 16px/1.3 var(--body);margin:18px 0 4px}
+p,li{max-width:66ch}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);padding:1px 5px;border-radius:3px}
+.todo{background:#ffe9a8;color:#1c1a18;padding:1px 6px;border-radius:3px;font-weight:500}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+nav.top{max-width:680px;margin:0 auto 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+nav.top .brand{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);color:var(--text);text-decoration:none}
+nav.top .brand img{border-radius:7px}
+nav.top span{display:flex;gap:18px}
+nav.top span a{color:var(--muted);text-decoration:none}
+nav.top span a:hover{color:var(--text)}
+/* The App Store bar (/home/app-banner.css) runs edge to edge above the nav, outside the body's margin (8px) and padding. */
+.app-banner{margin:-56px -24px 32px}
+</style>
+<script defer src="/home/consent.js"></script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Tải về trên App Store</b><span>Máy ảnh màu phim cho iPhone</span></span><span class="app-banner-get">Tải về</span></a><button class="app-banner-close" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<nav class="top"><a href="/vi/" class="brand"><img src="/icon.png" alt="" width="28" height="28">Fonder</a><span><a href="/vi/">Trang chủ</a><a href="/privacy/" hreflang="en" lang="en">English</a></span></nav>
+<main>
+  <header>
+    <div class="eyebrow">Fonder · Máy ảnh màu phim cho iPhone</div>
+    <h1>Chính sách quyền riêng tư</h1>
+    <p class="meta">Có hiệu lực từ ngày 14 tháng 12 năm 2026</p>
+  </header>
+
+  <div class="summary" role="note">
+    <h2>Tóm tắt</h2>
+    <ul>
+      <li>Ảnh của bạn nằm trên iPhone của bạn. Fonder không có máy chủ nào nhận ảnh.</li>
+      <li>Ứng dụng không có tài khoản, không cần đăng nhập, không phân tích dữ liệu, không quảng cáo và không theo dõi.</li>
+      <li>Fonder không bao giờ hỏi vị trí của bạn.</li>
+      <li>Việc mua hàng hoàn toàn do Apple xử lý.</li>
+      <li>Trang web này chỉ đếm lượt truy cập bằng Google Analytics khi bạn đồng ý (xem <a href="#website">Trang web</a>).</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>Chúng tôi là ai</h2>
+    <p>Fonder là ứng dụng máy ảnh cho iPhone do một nhà phát triển độc lập, Trung Hai (“chúng tôi”), làm ra. Chính sách này giải thích ứng dụng làm gì với thông tin của bạn. Nếu có câu hỏi, hãy viết thư đến <a href="mailto:support@fondercam.online">support@fondercam.online</a>.</p>
+  </section>
+
+  <section>
+    <h2>Những thông tin Fonder không thu thập</h2>
+    <p>Chúng tôi không thu thập, lưu trên máy chủ, bán hay chia sẻ dữ liệu cá nhân, ngoại trừ những email bạn chủ động gửi cho chúng tôi (xem <a href="#emailing-us">Khi bạn gửi email</a>). Fonder không có tài khoản người dùng, không chứa phần mềm phân tích, quảng cáo hay theo dõi, và không dùng dữ liệu của bạn để theo dõi bạn trên các ứng dụng hay trang web khác.</p>
+  </section>
+
+  <section>
+    <h2>Ảnh và video</h2>
+    <ul>
+      <li><strong>Nơi lưu:</strong> ảnh và video bạn chụp, quay hoặc nhập vào được lưu trên thiết bị của bạn, trong bộ nhớ riêng của Fonder.</li>
+      <li><strong>Lưu vào thư viện:</strong> Fonder thêm ảnh và video đã hoàn thiện vào thư viện Ảnh khi bạn chọn lưu, hoặc tự động thêm nếu mục <em>Tự động lưu vào thư viện</em> trong Cài đặt đang bật. Bạn có thể tắt mục này bất cứ lúc nào.</li>
+      <li><strong>Ảnh gốc:</strong> ảnh gốc (chẳng hạn tệp RAW) được giữ trong một thời gian hoặc một mức dung lượng giới hạn để bạn có thể chỉnh lại, sau đó tự động bị xóa. Ảnh yêu thích và ảnh trong cuộn phim đang chờ tráng vẫn được giữ.</li>
+      <li><strong>Tìm chủ thể:</strong> để tạo ảnh phơi sáng kép hòa trộn, Fonder tìm chủ thể trong ảnh ngay trên thiết bị của bạn. Không có gì được gửi đi để làm việc này.</li>
+      <li><strong>Xóa ứng dụng</strong> sẽ xóa mọi thứ lưu bên trong ứng dụng. Những ảnh đã lưu vào thư viện Ảnh vẫn còn nguyên.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Các quyền ứng dụng xin phép</h2>
+    <h3>Camera</h3>
+    <p>Để chụp ảnh và quay video. Hình ảnh được xử lý trên thiết bị của bạn.</p>
+    <h3>Micrô</h3>
+    <p>Phiên bản này không dùng đến. Chế độ quay video dự kiến có trong một bản phát hành sau sẽ xin quyền này, chỉ để thu âm thanh cho video của bạn, và âm thanh sẽ được ghi vào tệp video trên thiết bị của bạn.</p>
+    <h3>Ảnh</h3>
+    <p>Để lưu ảnh và video đã hoàn thiện, để hiển thị các ảnh gần đây ở màn hình Nhập ảnh cho bạn chọn chỉnh, và để đọc công thức từ ảnh công thức mà bạn chọn. Fonder chỉ mở đúng tấm ảnh bạn chọn.</p>
+    <h3>Thông báo</h3>
+    <p>Chỉ khi bạn bật Thông báo công thức mới, để báo cho bạn khi có công thức mới. Fonder hỏi lúc bạn bật mục này, không bao giờ hỏi khi bạn mở ứng dụng lần đầu.</p>
+    <p>Bạn có thể thay đổi bất kỳ quyền nào trong số này ở ứng dụng Cài đặt của iPhone, mục Fonder.</p>
+  </section>
+
+  <section>
+    <h2>Vị trí</h2>
+    <p>Fonder không xin và không dùng vị trí của bạn. Ảnh bạn <em>nhập</em> vào có thể đã chứa sẵn thông tin vị trí do một máy ảnh hoặc ứng dụng khác ghi lại. Fonder giữ nguyên thông tin đó cùng với ảnh khi bạn lưu hoặc chia sẻ ảnh ở dạng nguyên bản. Kiểu chia sẻ <em>Thẻ</em> và <em>Lớp phủ</em> sẽ xóa thông tin vị trí trước khi chia sẻ.</p>
+  </section>
+
+  <section>
+    <h2>Chia sẻ</h2>
+    <p>Khi bạn chia sẻ ảnh hoặc video, Fonder tạo tệp trên thiết bị của bạn rồi chuyển đến nơi bạn chọn qua bảng chia sẻ của iPhone. Những gì diễn ra sau đó tuân theo chính sách quyền riêng tư của ứng dụng hoặc dịch vụ ấy. Công thức được chia sẻ dưới dạng một tấm ảnh có chứa mã. Fonder tạo ảnh này trên thiết bị của bạn rồi chuyển đến nơi bạn chọn qua bảng chia sẻ của iPhone, hoặc hiện mã trên màn hình để điện thoại khác quét. Công thức được chia sẻ chỉ chứa các thông số của nó, và chỉ kèm tên của bạn nếu bạn tự thêm vào.</p>
+  </section>
+
+  <section>
+    <h2>Công thức mới</h2>
+    <p>Để hiển thị những công thức phát hành sau khi bạn cài ứng dụng, Fonder tải một danh sách công thức nhỏ từ một địa chỉ web công khai (<code>trunghai298.github.io</code>, do GitHub lưu trữ). Việc này diễn ra khi bạn mở Thư viện, nhiều nhất sáu tiếng một lần, và thỉnh thoảng chạy trong nền khi iOS cho phép nếu bạn bật Thông báo công thức mới. Yêu cầu tải không kèm tài khoản, mã định danh, cookie hay dữ liệu cá nhân. Như với mọi trang web, bên lưu trữ có thể thấy địa chỉ mạng của thiết bị gửi yêu cầu; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">tuyên bố về quyền riêng tư của GitHub</a>.</p>
+    <p>Nếu bạn bật Thông báo công thức mới, Fonder so danh sách đó với những công thức ứng dụng đã biết và hiện thông báo trên iPhone khi có công thức mới. Thông báo được tạo ngay trên thiết bị của bạn. Không có máy chủ nào gửi thông báo, và không có mã thiết bị hay mã định danh nào khác được tạo ra hoặc chia sẻ. Bạn có thể tắt thông báo trong Cài đặt của Fonder hoặc trong ứng dụng Cài đặt của iPhone.</p>
+  </section>
+
+  <section>
+    <h2>Cập nhật ứng dụng</h2>
+    <p>Nhiều nhất mỗi ngày một lần, Fonder hỏi danh mục App Store công khai của Apple (<code>itunes.apple.com</code>) xem phiên bản Fonder hiện hành là bản nào, để báo cho bạn khi có bản cập nhật. Yêu cầu này không kèm tài khoản, mã định danh, cookie hay dữ liệu cá nhân, chỉ có mã số App Store của Fonder. Như với mọi trang web, Apple có thể thấy địa chỉ mạng của thiết bị gửi yêu cầu.</p>
+  </section>
+
+  <section id="emailing-us">
+    <h2>Khi bạn gửi email</h2>
+    <p>Nếu bạn gửi email cho chúng tôi, kể cả từ trong ứng dụng, chúng tôi nhận được địa chỉ email và nội dung thư của bạn, và chỉ dùng chúng để trả lời. Chúng không bao giờ bị đưa vào danh sách gửi thư hay dùng để tiếp thị. Thư gửi đến support@fondercam.online được ImprovMX chuyển đến một hộp thư do Google lưu trữ. Mục Đề xuất tính năng và Báo lỗi trong ứng dụng sẽ mở một email trong ứng dụng email của bạn, với phiên bản Fonder, đời iPhone và phiên bản iOS (và các sự kiện gần đây của máy ảnh, nếu là báo lỗi) đã được điền sẵn. Bạn thấy toàn bộ nội dung này và có thể sửa hoặc xóa trước khi gửi. Fonder không bao giờ tự gửi gì cả. Chúng tôi sẽ xóa email của bạn nếu bạn yêu cầu.</p>
+  </section>
+
+  <section>
+    <h2>Mua hàng</h2>
+    <p>Gói mở khóa trả phí của Fonder (“Mở khóa tất cả”) được mua qua App Store của Apple. Apple xử lý việc thanh toán; chúng tôi không bao giờ thấy thông tin thanh toán của bạn. Ứng dụng chỉ kiểm tra với Apple xem giao dịch mua có đang hiệu lực trên thiết bị của bạn hay không.</p>
+  </section>
+
+  <section id="website">
+    <h2>Trang web</h2>
+    <p>Mọi điều ở trên nói về ứng dụng Fonder, vốn không thu thập gì. Phần này chỉ nói về trang web fondercam.online.</p>
+    <ul>
+      <li><strong>Đếm lượt truy cập, chỉ khi bạn đồng ý:</strong> trang web dùng Google Analytics để đếm lượt truy cập, và chỉ sau khi bạn chọn <em>Đồng ý</em> (<em>OK</em> trên các trang tiếng Anh) ở thanh cuối trang. Trước lúc đó, và nếu bạn chọn <em>Không</em> (<em>No thanks</em>), trang web không tải Google Analytics hay gửi bất cứ gì cho Google.</li>
+      <li><strong>Google nhận được gì</strong> khi bạn đã đồng ý: địa chỉ mạng (IP) của thiết bị, bạn xem những trang nào và khi nào, bạn đến trang web bằng cách nào, bạn cuộn đến những phần nào của trang chủ và dùng những liên kết nào ở đó, cùng thông tin cơ bản về trình duyệt và thiết bị của bạn, như loại, ngôn ngữ và kích thước màn hình. Chúng tôi yêu cầu Google rút ngắn địa chỉ IP.</li>
+      <li><strong>Lưu trong bao lâu:</strong> Google xóa dữ liệu chi tiết về các lượt truy cập của bạn sau 14 tháng. Nếu bạn quay lại, thời hạn này có thể được tính lại cho mã ngẫu nhiên mà Google dùng để nhận ra trình duyệt của bạn. Các số liệu tổng không cho biết bạn là ai, chẳng hạn một trang có bao nhiêu lượt xem, có thể được lưu lâu hơn.</li>
+      <li><strong>Trang làm reel</strong> (<a href="/reel/">fondercam.online/reel/</a>) dựng video ngay trong trình duyệt của bạn: ảnh, chữ và nhạc của bạn không bao giờ rời khỏi thiết bị. Khi một video hoàn tất, trang báo máy chủ của chúng tôi cộng thêm một vào tổng số reel đã làm, và không gửi gì khác. Như với mọi trang web, máy chủ thấy địa chỉ mạng (IP) của bạn; máy chủ giữ địa chỉ này trong bộ nhớ tạm vài giây, chỉ để không đếm một video hai lần, và không bao giờ lưu lại. Khi bạn đã đồng ý cho phân tích, trang cũng báo cho Google biết bạn chọn hiệu ứng và cài đặt nào, và bạn tạo hay lưu video lúc nào, nhưng không bao giờ gửi ảnh hay chữ của bạn.</li>
+      <li><strong>Lựa chọn của bạn được lưu trong trình duyệt</strong>, chỉ trên thiết bị này. Để thay đổi, hãy xóa dữ liệu của trang web này trong trình duyệt và thanh hỏi sẽ hiện lại.</li>
+      <li>Google xử lý thông tin này theo <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">chính sách quyền riêng tư của Google</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Trẻ em</h2>
+    <p>Fonder không hướng đến trẻ em dưới 13 tuổi và không cố ý thu thập thông tin của bất kỳ ai, kể cả trẻ em.</p>
+  </section>
+
+  <section>
+    <h2>Quyền của bạn</h2>
+    <p>Ngoài những email bạn đã gửi, chúng tôi không giữ dữ liệu cá nhân nào về bạn, nên phía chúng tôi không còn gì khác để truy cập, chỉnh sửa hay xóa. Hãy viết thư cho chúng tôi và chúng tôi sẽ xóa email của bạn. Mọi thứ Fonder lưu đều nằm trên thiết bị của bạn, và bạn có thể xóa chúng bằng cách xóa ảnh trong ứng dụng hoặc xóa ứng dụng.</p>
+  </section>
+
+  <section>
+    <h2>Thay đổi đối với chính sách này</h2>
+    <p>Nếu ứng dụng bắt đầu xử lý thông tin theo cách khác, chúng tôi sẽ cập nhật trang này và đổi ngày hiệu lực ở trên trước khi phát hành phiên bản đó.</p>
+  </section>
+
+  <footer>Chính sách quyền riêng tư của Fonder · Có hiệu lực từ ngày 14 tháng 12 năm 2026 · Liên hệ: <a href="mailto:support@fondercam.online">support@fondercam.online</a></footer>
+</main>
+
+<div class="consent-bar" hidden>
+  <p>Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?</p>
+  <button class="consent-yes" type="button">Đồng ý</button>
+  <button class="consent-no" type="button">Không</button>
+</div>
+</body>
+</html>

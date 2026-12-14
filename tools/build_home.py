@@ -329,6 +329,7 @@ def render_page(template, strings, cfg, lang):
         "alt_lang": "vi" if lang == "en" else "en",
         "recipes_href": "/recipes/" if lang == "en" else "/vi/recipes/",
         "diary_href": "/diary/" if lang == "en" else "/vi/diary/",
+        "privacy_href": "/privacy/" if lang == "en" else "/vi/privacy/",
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),
         "fan_html": fan_html(strings),
@@ -397,8 +398,8 @@ def check_images(root, budget=3_200_000, long_edge=1600):
 
 
 CONSENT_PAGES = ["index.html", "vi/index.html", "diary/index.html", "vi/diary/index.html",
-                 "recipes/index.html", "vi/recipes/index.html", "privacy/index.html", "terms/index.html",
-                 "support/index.html", "vi/support/index.html", "reel/index.html"]
+                 "recipes/index.html", "vi/recipes/index.html", "privacy/index.html", "vi/privacy/index.html",
+                 "terms/index.html", "support/index.html", "vi/support/index.html", "reel/index.html"]
 
 
 def check_consent(root, cfg):

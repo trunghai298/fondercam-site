@@ -1,8 +1,9 @@
 # fondercam.online
 
 Static site for the Fonder iPhone app, served by GitHub Pages:
-landing page, development diary (`/diary/`), privacy policy (`/privacy/`), terms of use (`/terms/`)
-and support (`/support/`, `/vi/support/`; hand-written, like the two legal pages).
+landing page, development diary (`/diary/`), privacy policy (`/privacy/`, `/vi/privacy/`), terms of use (`/terms/`)
+and support (`/support/`, `/vi/support/`; hand-written, like the legal pages). The privacy policy is
+written in both languages, and `tests/test_privacy.py` keeps their sections, links and date in step.
 
 The diary is generated from `diary/entries/*.json` by `python3 tools/build_diary.py`;
 see `diary/README.md`.
@@ -100,7 +101,7 @@ only Apple's banner, never both. The reel maker hides the site's bar and has a
 - **Source:** `APP_BANNER_HEAD` (the meta, a small head script that decides before first paint, and the
   stylesheet link) and `app_banner_html()` in `tools/build_home.py`. The look is `home/app-banner.css`, and the
   copy is the `banner_*` keys of `home/strings.*.json`. The home, diary and recipes builders insert both
-  parts. The hand-written pages (privacy, terms, support in both languages, and the reel maker) carry copies, which
+  parts. The hand-written pages (privacy and support in both languages, terms, and the reel maker) carry copies, which
   `build_home.py --check` holds to the source.
 - **Tests:** `python3 tools/shots.py --app-banner` runs `tests/app_banner.html`: the decision for each
   browser, and the bar's link, position and close on a real page.

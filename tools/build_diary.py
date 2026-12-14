@@ -199,12 +199,12 @@ PAGE_EN = {
 CHROME = {
     "en": {"nav_diary": "Diary", "nav_privacy": "Privacy", "nav_terms": "Terms",
            "toggle_label": "Tiếng Việt", "toggle_href": "/vi/diary/", "toggle_lang": "vi",
-           "home_href": "/",
+           "home_href": "/", "privacy_href": "/privacy/",
            "consent_text": "This site uses Google Analytics to count visits. OK?",
            "consent_ok": "OK", "consent_no": "No thanks"},
     "vi": {"nav_diary": "Nhật ký", "nav_privacy": "Quyền riêng tư", "nav_terms": "Điều khoản",
            "toggle_label": "English", "toggle_href": "/diary/", "toggle_lang": "en",
-           "home_href": "/vi/",
+           "home_href": "/vi/", "privacy_href": "/vi/privacy/",
            "consent_text": "Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?",
            "consent_ok": "Đồng ý", "consent_no": "Không"},
 }
@@ -300,7 +300,7 @@ def render(chapters, entries, lang, vi):
 </main>
 <footer class="site-footer">
   <p>{html.escape(p("page.footer"))}</p>
-  <nav><a href="{self_href}">{html.escape(ch["nav_diary"])}</a><a href="/privacy/">{html.escape(ch["nav_privacy"])}</a><a href="/terms/">{html.escape(ch["nav_terms"])}</a></nav>
+  <nav><a href="{self_href}">{html.escape(ch["nav_diary"])}</a><a href="{ch["privacy_href"]}">{html.escape(ch["nav_privacy"])}</a><a href="/terms/">{html.escape(ch["nav_terms"])}</a></nav>
 </footer>
 <div class="consent-bar" hidden>
   <p>{html.escape(ch["consent_text"])}</p>
