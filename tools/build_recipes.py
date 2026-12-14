@@ -847,9 +847,9 @@ def check_occasions(data, occasions):
 # Chrome that never came from the translation export: the language toggle and the two
 # legal labels, following the homepage's own strings for each language.
 PAGE_CHROME = {
-    "en": {"home": "/", "self": "/recipes/", "diary": "/diary/", "toggle_href": "/vi/recipes/",
+    "en": {"home": "/", "self": "/recipes/", "diary": "/diary/", "toggle_href": "/vi/recipes/", "privacy_href": "/privacy/",
            "toggle_label": "Ti\u1ebfng Vi\u1ec7t", "toggle_lang": "vi", "privacy": "Privacy", "terms": "Terms"},
-    "vi": {"home": "/vi/", "self": "/vi/recipes/", "diary": "/vi/diary/", "toggle_href": "/recipes/",
+    "vi": {"home": "/vi/", "self": "/vi/recipes/", "diary": "/vi/diary/", "toggle_href": "/recipes/", "privacy_href": "/vi/privacy/",
            "toggle_label": "English", "toggle_lang": "en", "privacy": "Quy\u1ec1n ri\u00eang t\u01b0",
            "terms": "\u0110i\u1ec1u kho\u1ea3n"},
 }
@@ -893,7 +893,7 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 </main>
 <footer class="site-footer">
   <p>{esc(tr("footer.line", "Made in H\u00e0 N\u1ed9i by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner's own frames."))}</p>
-  <nav><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="/privacy/">{esc(ch["privacy"])}</a><a href="/terms/">{esc(ch["terms"])}</a></nav>
+  <nav><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{ch["privacy_href"]}">{esc(ch["privacy"])}</a><a href="/terms/">{esc(ch["terms"])}</a></nav>
 </footer>
 <div class="consent-bar" hidden>
   <p>{esc(tr("consent.text", "This site uses Google Analytics to count visits. OK?"))}</p>

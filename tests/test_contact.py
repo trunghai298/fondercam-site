@@ -4,7 +4,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CONTACT = "support@fondercam.online"
 # The pages that give Fonder's contact address: each names it in its text and its footer.
-CONTACT_PAGES = ["support/index.html", "vi/support/index.html", "privacy/index.html", "terms/index.html"]
+CONTACT_PAGES = ["support/index.html", "vi/support/index.html", "privacy/index.html", "vi/privacy/index.html",
+                 "terms/index.html"]
 
 
 def tracked_pages():
