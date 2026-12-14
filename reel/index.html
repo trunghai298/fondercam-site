@@ -108,6 +108,14 @@ section>.samplenote{margin:10px 0 0}
 .thumb .acts{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;opacity:0;transition:opacity .15s}
 .thumb:hover .acts{opacity:1}
 .thumb .acts button{border:0;border-radius:0;padding:2px 7px;background:rgba(0,0,0,.55);color:#fff;font-size:14px}
+/* a touch screen cannot hover: the buttons stay in view there, big enough for a finger */
+.ontouch{display:none}
+@media (hover:none){
+  .thumb .acts{opacity:1;gap:1px}
+  .thumb .acts button{flex:1;min-height:34px;padding:0}
+  .onhover{display:none}
+  .ontouch{display:inline}
+}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
 .field>span{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
@@ -155,6 +163,21 @@ html.show-app-banner .app-banner{display:none}
 .fonder img{flex:none;width:32px;height:32px;border-radius:22.5%}
 .fonder b{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .fonder[inert]{opacity:.5}
+/* a small padlock on play and make video until piece by piece is opened */
+.locked::before{content:"";display:inline-block;width:.8em;height:1em;margin-right:.5em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--lock) center/contain no-repeat;mask:var(--lock) center/contain no-repeat;--lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M1 9h14v10H1z'/%3E%3Cpath d='M4 9V6a4 4 0 0 1 8 0v3' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+/* piece by piece: Fonder's card, which opens the effect, and the view where you tap what to cut */
+.seg .new{margin-left:7px;padding:1px 6px;background:#e1306c;color:#fff;font:500 11px/1.4 system-ui,-apple-system,sans-serif}
+.gate{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin:4px 0 20px;padding:18px;background:var(--soft);text-transform:none}
+.gate img{width:64px;height:64px;border-radius:22.5%;grid-row:span 2}
+.gate h3{font:400 27px/1.08 "Instrument Serif",Georgia,serif;margin:0;align-self:end;text-wrap:balance}
+.gate p{margin:0;color:var(--mute);align-self:start}
+.gate a{grid-column:1/-1;margin-top:10px;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;text-align:center}
+.gate a:focus-visible{outline:3px solid #e1306c;outline-offset:3px}
+.cutview{margin:0 0 18px}
+.cutview canvas{display:block;width:100%;max-height:70vh;object-fit:contain;background:var(--soft);cursor:crosshair;touch-action:manipulation}
+.cutview .row{margin-top:10px}
+.cutview .row .mono{min-width:8ch;text-align:center}
+#cutMsg,#cutLimit{color:var(--mute);margin:8px 0 0;min-height:1.5em}
 </style>
 <script defer src="/home/consent.js"></script>
 </head>
@@ -181,12 +204,12 @@ html.show-app-banner .app-banner{display:none}
       <section>
         <h2>effect</h2>
         <p class="hint">how one photo becomes the next.</p>
-        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button></div>
+        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button><button data-v="pieces">piece by piece<span class="new">new</span></button></div>
       </section>
 
       <section>
         <h2>photos</h2>
-        <p class="hint">in the order they play. <span id="shapeTip">landscape</span> photos look best. hover a photo to move or remove it.</p>
+        <p class="hint">in the order they play. <span id="shapeTip">landscape</span> photos look best. <span class="onhover">hover a photo to move or remove it.</span><span class="ontouch">use the buttons on a photo to move or remove it.</span></p>
         <div class="thumbs" id="thumbs"></div>
         <div class="row">
           <label class="btn">+ add photos<input id="addPhotos" type="file" accept="image/*" multiple></label>
@@ -220,6 +243,31 @@ html.show-app-banner .app-banner{display:none}
           <div class="field"><span>white flashes</span><div class="seg" data-key="sFlash"><button data-v="1">on</button><button data-v="0">off</button></div></div>
           <label class="field"><span>beats a minute <b id="bpmOut"></b></span><input type="range" data-key="bpm" min="60" max="180" step="1"></label>
           <label class="field"><span>beats on each photo <b id="sHoldOut"></b></span><input type="range" data-key="sHold" min="1" max="6" step="1"></label>
+        </div>
+      </section>
+
+      <section id="piecesBox" hidden>
+        <h2>piece by piece</h2>
+        <p class="hint">the things in your photo pop in one at a time, on the beat, then the rest of the photo lands around them.</p>
+        <div class="gate" id="gate">
+          <img src="/icon.png?v=2" width="64" height="64" alt="">
+          <h3>take a look at Fonder to open this one</h3>
+          <p>Every effect here is free, thanks to Fonder, a film camera app for iPhone. Visit its App Store page, then come back to play it and make videos with your own photos.</p>
+          <a id="gateLink" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=reel-pieces&amp;mt=8" target="_blank" rel="noopener">See Fonder on the App Store</a>
+        </div>
+        <div class="cutview" id="cutView" hidden>
+          <canvas id="cutCv" width="960" height="720" role="img" aria-label="your photo, with its pieces in full color"></canvas>
+          <div class="row"><button id="cutPrev" type="button" aria-label="photo before">←</button><span class="mono" id="cutNo"></span><button id="cutNext" type="button" aria-label="next photo">→</button><button id="cutAgain" type="button">find again</button><button id="cutNone" type="button">clear pieces</button></div>
+          <p id="cutMsg" role="status"></p>
+          <p id="cutLimit" hidden>cutting takes time, so this effect uses your first six photos. move or take out photos above to choose which.</p>
+        </div>
+        <p class="hint" id="cutSamples" hidden>piece by piece is open. these are six sample photos, already cut. add your own above.</p>
+        <div class="field" style="margin-bottom:14px"><span>how photos arrive</span><div class="seg" data-key="pMove"><button data-v="mixed">mixed</button><button data-v="pop">on black</button><button data-v="over">over the last photo</button><button data-v="strips">strips</button><button data-v="bricks">bricks</button></div></div>
+        <div class="grid2">
+          <div class="field"><span>photo shape</span><div class="seg" data-key="pAspect"><button data-v="0.5625">full screen</button><button data-v="0.8">4:5</button><button data-v="1">1:1</button><button data-v="1.3333">4:3</button></div></div>
+          <div class="field"><span>white flashes</span><div class="seg" data-key="sFlash"><button data-v="1">on</button><button data-v="0">off</button></div></div>
+          <label class="field"><span>beats a minute <b id="pBpmOut"></b></span><input type="range" data-key="bpm" min="60" max="180" step="1"></label>
+          <label class="field"><span>beats on each full photo <b id="pHoldOut"></b></span><input type="range" data-key="pHold" min="1" max="6" step="1"></label>
         </div>
       </section>
 
@@ -414,6 +462,8 @@ const S = {
   bg: '#000000', aspect: 1.3333, gridLines: 1, scale: 1,
   // contact sheet: the tempo is the featured track's, measured from its start point
   sMove: 'mixed', sAspect: 0.5625, sFlash: 1, bpm: 126.7, sHold: 1,
+  // piece by piece: same tempo; a landscape photo like the samples until most of your own are portrait
+  pMove: 'mixed', pAspect: 1.3333, pHold: 2,
   hold: 0.6, jitter: 0.5, endHold: 1.5, musicStart: 0,
   caption: '', capPos: 'below', seed: 7,
 };
@@ -443,6 +493,7 @@ async function loadPhoto(file) {
 }
 async function setPhotos(list) {
   sampleRun = null; photos = list; invalidateBoxes(); renderThumbs(); rebuild();
+  ownPhotosChanged();
 }
 
 // The samples load side by side, and each one shows as soon as it is here, in its own place in the order.
@@ -452,7 +503,7 @@ function useSamples() {
   const list = window.SAMPLES || [];
   const run = sampleRun = { left: list.length, ready: [], first: true, waitedFor: false };
   list.forEach((s, order) => loadImage(s.src)
-    .then(img => { run.ready.push({ img, url: s.src, name: s.name, box: null, order }); }, () => { /* the others still show */ })
+    .then(img => { run.ready.push({ img, url: s.src, name: s.name, box: null, order, sample: true }); }, () => { /* the others still show */ })
     .then(() => { run.left--; showSamples(); }));
 }
 function showSamples() {
@@ -476,7 +527,7 @@ function showSamples() {
 // ---------- geometry ----------
 function photoRect() {
   const w = Math.round(W * S.scale);
-  const h = Math.round(w / (S.effect === 'sheet' ? S.sAspect : S.aspect));
+  const h = Math.round(w / (S.effect === 'sheet' ? S.sAspect : S.effect === 'pieces' ? S.pAspect : S.aspect));
   const x = Math.round((W - w) / 2);
   // A touch above centre, like the reference reel, but a full-screen photo stays on the screen.
   const y = Math.max(0, Math.min(H - h, Math.round(H * 0.46 - h / 2)));
@@ -487,7 +538,7 @@ function gridDims() {
   const cell = r.w / S.cols;
   return { r, cell, cols: S.cols, rows: Math.ceil(r.h / cell) };
 }
-function invalidateBoxes() { photos.forEach(p => { p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
+function invalidateBoxes() { photos.concat(teaser).forEach(p => { p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
 // Pull back zooms ~9x into a photo, so it needs a large copy, with grain baked in at that size so the
 // grain blows up into the soft, mottled texture of the reference. Only two photos are ever drawn large
@@ -663,6 +714,7 @@ function rebuild() {
     segs.push({ type: 'zoom', i, t0: t, t1: t + len }); t += len;
   });
   else if (S.effect === 'sheet') t = sheetSegs(segs);
+  else if (S.effect === 'pieces') t = pieceSegs(segs);
   else photos.forEach((p, i) => {
     const wob = 1 + S.jitter * (hash(i, S.seed, 3, 3) * 2 - 1);
     const hold = Math.max(0.05, S.hold * wob) + (i === photos.length - 1 ? S.endHold : 0);
@@ -678,6 +730,7 @@ function rebuild() {
 // ---------- drawing ----------
 function drawFrame(t) {
   ctx.fillStyle = S.bg; ctx.fillRect(0, 0, W, H);
+  if (S.effect === 'pieces') { if (timeline.segs.length) drawPieceSeg(t); else if (piecePhotos() === teaser) return; else drawEmpty(); drawCaption(); return; }
   if (!photos.length) { drawEmpty(); return; }
   const seg = timeline.segs.find(s => t < s.t1) || timeline.segs[timeline.segs.length - 1];
   if (seg.type === 'zoom') { drawZoom(seg, t); drawCaption(); return; }
@@ -967,6 +1020,139 @@ function sheetSounds() {
   return out;
 }
 
+// ---------- piece by piece ----------
+// Measured from the fourth reference: a photo builds itself out of its own objects, on twos like stop motion,
+// and each one lands burnt out and settles. Everything is counted in beats. A photo arrives in one of four ways:
+//   pop    – its pieces land one at a time on the empty background, then the whole photo is there
+//   strips – it comes in eight uneven strips over the last photo, fades, and lights up piece by piece
+//   over   – its pieces land pale on the last photo, take their colour back, and then their own background lands
+//   bricks – it spreads from the middle in staggered bricks
+// "mixed" goes round the first three; a photo with no pieces (a wood, a sky) comes in bricks or plain strips.
+const PIECE_MIX = ['pop', 'strips', 'over'];
+const STRIP_AT = [0, 0.5, 1, 2, 2.5, 3, 3.25, 3.5];
+const BRICK_COLS = 6, BRICK_ROWS = 9;
+// The samples this effect plays, cut beforehand (img/reel/pieces): the teaser, and what "use samples" gives here.
+let teaser = [], teaserReady = null;
+function loadTeaser() {
+  return teaserReady ||= fetch('/img/reel/pieces/pieces.json').then(r => r.json())
+    .then(list => Promise.all(list.map(async d => {
+      const [img, ...cuts] = await Promise.all([loadImage(`/img/reel/${d.name}.jpg`), ...d.pieces.map(p => loadImage(`/img/reel/pieces/${d.name}-${p.key}.webp`))]);
+      return { img, name: d.name, box: null, sample: true, pieces: d.pieces.map((p, i) => ({ ...p, cut: cuts[i] })) };
+    })))
+    .then(list => { teaser = list; if (S.effect === 'pieces' && !playing) rebuild(); })
+    .catch(() => { teaserReady = null; });                  // tried again next time
+}
+let opened = false;                  // has this visitor looked at Fonder yet? The card in "piece by piece" asks once
+try { opened = localStorage.getItem('still-moving-pieces') === 'open'; } catch (e) { /* blocked: it asks again next visit */ }
+const locked = () => S.effect === 'pieces' && !opened;   // no playing and no video until then, just the still
+const onlySamples = () => photos.length > 0 && photos.every(p => p.sample);
+// Cutting is slow work, above all on a phone, so this effect plays the first six of your photos. The others play all.
+const PIECE_PHOTOS = 6;
+const piecePhotos = () => !opened || onlySamples() ? teaser : photos.slice(0, PIECE_PHOTOS);
+
+// Where a piece sits on screen: the photo covers its box, and the piece keeps its place in the photo.
+function pieceRect(p, c) {
+  const r = photoRect(), iw = p.img.naturalWidth, ih = p.img.naturalHeight, s = Math.max(r.w / iw, r.h / ih);
+  return { x: r.x + (r.w - iw * s) / 2 + c.x * iw * s, y: r.y + (r.h - ih * s) / 2 + c.y * ih * s, w: c.w * iw * s, h: c.h * ih * s };
+}
+// The pieces that the crop leaves in view, in reading order: top to bottom in three bands, left to right.
+function piecesInView(p) {
+  const r = photoRect(), band = f => Math.floor((f.y + f.h / 2 - r.y) / r.h * 3);
+  return (p.pieces || []).map(c => ({ c, f: pieceRect(p, c) })).filter(({ f }) => {
+    const w = Math.min(f.x + f.w, r.x + r.w) - Math.max(f.x, r.x), h = Math.min(f.y + f.h, r.y + r.h) - Math.max(f.y, r.y);
+    return w > 0 && h > 0 && w * h > 0.35 * f.w * f.h;
+  }).sort((a, b) => band(a.f) - band(b.f) || a.f.x - b.f.x).map(o => o.c);
+}
+function pieceSegs(segs) {
+  const b = beatLen(), list = piecePhotos(), steps = (from, n, gap) => Array.from({ length: n }, (_, k) => from + k * gap); let t = 0;
+  let cut = 0, plain = 0;                                   // how many photos with and without pieces so far
+  list.forEach((p, i) => {
+    const parts = piecesInView(p), n = parts.length;
+    let kind = S.pMove === 'mixed' && n ? PIECE_MIX[cut++ % 3] : S.pMove;
+    if (!n && kind !== 'strips' && kind !== 'bricks') kind = plain++ % 2 ? 'strips' : 'bricks';
+    const seg = { type: 'piece', kind, p, parts, prev: list[i - 1] || null, t0: t }, gap = n > 4 ? 0.25 : 0.5;
+    if (kind === 'pop') { seg.at = steps(i ? 0.5 : 1, n, gap); seg.full = Math.ceil(seg.at[n - 1] + 0.75); }
+    else if (kind === 'over') {
+      seg.at = steps(0, n, gap); const c = Math.ceil(seg.at[n - 1] + 0.75);
+      seg.back = steps(c, n, gap / 2).reverse(); seg.full = Math.ceil(c + (n - 1) * gap / 2 + 0.5);
+    } else if (kind === 'strips') {
+      seg.at = STRIP_AT; seg.full = 5;
+      if (n) { seg.fade = 5; seg.lit = steps(5.5, Math.min(n, 6), 0.5); seg.full = Math.ceil(seg.lit[seg.lit.length - 1] + 0.5); }
+    } else { seg.at = steps(0, 4, 0.25); seg.full = 1; }
+    t = seg.t1 = t + (seg.full + S.pHold) * b + (i === list.length - 1 ? S.endHold : 0);
+    segs.push(seg);
+  });
+  if (list.length) { segs.push({ type: 'shut', p: list[list.length - 1], t0: t, t1: t + 1.5 * b }); t += 1.5 * b; }
+  return t;
+}
+// A piece in one of its looks: 'full', 'hot' (burnt out) or 'pale'. The looks are painted on a spare canvas.
+let spare = null;
+function putPiece(p, c, look = 'full', alpha = 1) {
+  const f = pieceRect(p, c), w = Math.max(1, Math.round(f.w)), h = Math.max(1, Math.round(f.h));
+  ctx.globalAlpha = alpha;
+  if (look === 'full') ctx.drawImage(c.cut, f.x, f.y, f.w, f.h);
+  else {
+    spare ||= document.createElement('canvas');
+    if (spare.width < w || spare.height < h) { spare.width = Math.max(spare.width, w); spare.height = Math.max(spare.height, h); }
+    const g = spare.getContext('2d');
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w + 1, h + 1); g.drawImage(c.cut, 0, 0, w, h);
+    if (look === 'hot') { g.globalCompositeOperation = 'lighter'; g.drawImage(c.cut, 0, 0, w, h); }
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = look === 'hot' ? 'rgba(255,250,240,.5)' : 'rgba(196,196,202,.6)'; g.fillRect(0, 0, w, h);
+    ctx.drawImage(spare, 0, 0, w, h, f.x, f.y, f.w, f.h);
+  }
+  ctx.globalAlpha = 1;
+}
+// Burnt out for two drawings of film, half-way for two more, then settled.
+const burn = age => !S.sFlash || age < 0 || age >= 4 / 24 ? 0 : age < 2 / 24 ? 1 : 0.4;
+function drawPieceSeg(t) {
+  // The reel opens on an empty screen. Standing at the start, it shows the first photo's pieces instead.
+  if (!playing && t === 0 && timeline.segs[0].parts) t = Math.max(0, timeline.segs[0].full * beatLen() - 0.01);
+  const seg = timeline.segs.find(s => t < s.t1) || timeline.segs[timeline.segs.length - 1];
+  const r = photoRect(), b = beatLen(), q = (t - seg.t0) / b + 1e-4, whole = p => ctx.drawImage(sheetBox(p), r.x, r.y);
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  if (seg.type === 'shut') {                                // a window closing on the last photo, then nothing: the loop
+    const k = 1 - 0.9 * Math.pow(clamp01(q), 0.8), w = r.w * k, h = r.h * k;
+    if (q < 1) { ctx.beginPath(); ctx.rect(W / 2 - w / 2, r.y + (r.h - h) * 0.6, w, h); ctx.clip(); whole(seg.p); }
+  } else if (q >= seg.full) whole(seg.p);
+  else if (seg.kind === 'pop') seg.parts.forEach((c, k) => {
+    if (q < seg.at[k]) return;
+    putPiece(seg.p, c); const a = burn((q - seg.at[k]) * b); if (a) putPiece(seg.p, c, 'hot', a);
+  });
+  else if (seg.kind === 'over') {
+    if (seg.prev) whole(seg.prev);
+    seg.parts.forEach((c, k) => { if (q >= seg.at[k]) putPiece(seg.p, c, q >= seg.back[k] ? 'full' : 'pale'); });
+  } else if (seg.fade && q >= seg.fade) {
+    whole(seg.p); ctx.fillStyle = 'rgba(196,196,202,.6)'; ctx.fillRect(r.x, r.y, r.w, r.h);
+    const now = seg.lit.filter(at => q >= at).length - 1;   // the biggest thing lights up first
+    if (now >= 0) putPiece(seg.p, seg.parts.slice().sort((m, n) => n.w * n.h - m.w * m.h)[now]);
+  } else {
+    if (seg.prev) whole(seg.prev);
+    const tile = (x0, y0, x1, y1, at) => {                  // part of the photo, 0 to 1, landing at beat `at`
+      if (q < at) return;
+      const x = Math.round(Math.max(0, x0) * r.w), y = Math.round(y0 * r.h), w = Math.round(Math.min(1, x1) * r.w) - x, h = Math.round(y1 * r.h) - y;
+      if (w <= 0) return;
+      ctx.drawImage(sheetBox(seg.p), x, y, w, h, r.x + x, r.y + y, w, h);
+      const a = burn((q - at) * b); if (a) { ctx.fillStyle = `rgba(255,250,240,${0.62 * a})`; ctx.fillRect(r.x + x, r.y + y, w, h); }
+    };
+    if (seg.kind === 'strips') seg.at.forEach((at, k) => tile(k / 8, 0, (k + 1) / 8, 1, at));
+    else for (let y = 0; y < BRICK_ROWS; y++) for (let x = 0; x <= BRICK_COLS; x++) {
+      const x0 = (x - (y % 2 ? 0.5 : 0)) / BRICK_COLS, far = Math.hypot(x0 + 0.5 / BRICK_COLS - 0.5, (y + 0.5) / BRICK_ROWS - 0.5) / 0.7;
+      tile(x0, y / BRICK_ROWS, x0 + 1 / BRICK_COLS, (y + 1) / BRICK_ROWS, seg.at[Math.min(3, Math.floor(far * 4))]);
+    }
+  }
+  ctx.restore();
+}
+// What can be heard, for the made-for-it score: [time, kind] pairs, like the contact sheet's.
+function pieceSounds() {
+  const b = beatLen(), out = [];
+  for (const s of timeline.segs) {
+    if (s.type === 'shut') { out.push([s.t0, 'dive']); continue; }
+    for (const at of [...s.at, ...(s.back || []).slice().reverse(), ...(s.lit || [])]) out.push([s.t0 + at * b, 'tick']);
+    out.push([s.t0 + s.full * b, 'land']);
+  }
+  return out;
+}
+
 // Share of tiles showing the new photo after step k. Eases out (about 30 → 55 → 75 → 90%
 // with 4 steps), like the reference: big jumps first, the last few tiles last.
 function coverage(k) {
@@ -1074,6 +1260,7 @@ function drawEmpty() {
 // ---------- playback ----------
 let playing = false, cursor = 0, startedAt = 0, rafId = 0;
 let actx = null, musicNode = null;
+let soundPicked = false;              // until someone picks a sound, each effect brings its own: see defaultSound()
 let soundMode = 'feat';              // 'feat' (the featured track), 'gen' (the made-for-it score), 'own' or 'none'
 let ownBuf = null, ownName = '', genBuf = null;
 
@@ -1090,6 +1277,7 @@ const featPromise = fetch('/audio/vintage-vuitton.m4a')
   .catch(() => { $('featured').hidden = true; if (soundMode === 'feat') { soundMode = 'gen'; syncOutputs(); } });
 // Waits until the chosen sound can play: the track has to load, the score has to render.
 async function soundReady() {
+  if (S.effect === 'pieces' && piecePhotos() === teaser) await loadTeaser();   // its timing is the sound's timing
   if (soundMode === 'feat') await featPromise;
   if (soundMode === 'gen') for (let score; score !== scorePromise;) { score = scorePromise; await score; }  // photos still loading replace it
 }
@@ -1111,7 +1299,7 @@ function startMusic(fromT, dest) {
   // The score is cut to the timeline, so it starts where the picture is; your own song starts at "your music starts at",
   // the featured track at its own start point.
   const offset = soundMode === 'own' ? (S.musicStart + fromT) % buf.duration
-    : soundMode === 'feat' ? (FEATURED_START + (S.effect === 'sheet' ? FEATURED_BEAT : 0) + fromT) % buf.duration : fromT;
+    : soundMode === 'feat' ? (FEATURED_START + (S.effect === 'sheet' || S.effect === 'pieces' ? FEATURED_BEAT : 0) + fromT) % buf.duration : fromT;
   if (offset >= buf.duration) return;
   const a = ensureAudio();
   musicNode = a.createBufferSource(); musicNode.buffer = buf;
@@ -1126,7 +1314,7 @@ function startMusic(fromT, dest) {
 function stopMusic() { if (musicNode) { try { musicNode.stop(); } catch (e) {} musicNode = null; } }
 
 function play(fromT = cursor, onEnd, onTick) {
-  if (!photos.length) return;
+  if (!timeline.segs.length || locked()) return;
   if (fromT >= timeline.total - 0.05) fromT = 0;
   stopPreview();
   playing = true; $('play').textContent = 'pause';
@@ -1142,7 +1330,7 @@ function play(fromT = cursor, onEnd, onTick) {
 }
 function pause() {
   playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play';
-  queueMicrotask(showSamples);       // once whatever paused it is done, unless that started it again
+  queueMicrotask(() => { showSamples(); showNewPieces(); });       // once whatever paused it is done, unless that started it again
 }
 // Plays from the start once the new reel's sound is ready, so picture and music begin together.
 // Only the latest request plays, and not if playback was started some other way meanwhile.
@@ -1156,8 +1344,15 @@ function playFromStartWhenReady() {
   });
 }
 
+// Play and make video both lead to Fonder's card while piece by piece is locked.
+function showGate() {
+  $('msg').textContent = 'take a look at Fonder first, and piece by piece is yours to use.';
+  $('gate').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $('gateLink').focus({ preventScroll: true });
+}
 $('play').onclick = async () => {
   pendingRestart = null;             // the button wins over a pending restart
+  if (locked()) return showGate();
   if (playing) return pause();
   ensureAudio().resume();            // inside the click, so the browser lets it play
   await soundReady();
@@ -1186,7 +1381,7 @@ function scheduleScore() {
   scorePromise = new Promise(res => {
     dropScore = res;
     genTimer = setTimeout(async () => {
-      const buf = photos.length ? await renderScore() : null;
+      const buf = timeline.segs.length ? await renderScore() : null;
       if (v === genVersion) genBuf = buf;
       res(buf);
     }, 150);
@@ -1216,11 +1411,11 @@ async function renderScore() {
     dust(oc, noise, total, master);
     return oc.startRendering();
   }
-  if (S.effect === 'sheet') {
-    // Contact sheet: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
+  if (S.effect === 'sheet' || S.effect === 'pieces') {
+    // Contact sheet and piece by piece: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
     const bar = 4 * beatLen();
     for (let t = 0, n = 0; t < timeline.total; t += bar, n++) pad(oc, CHORDS[n % CHORDS.length], t, Math.min(t + bar, timeline.total), master, verb);
-    sheetSounds().forEach(([t, kind], n) => {
+    (S.effect === 'sheet' ? sheetSounds() : pieceSounds()).forEach(([t, kind], n) => {
       const chord = CHORDS[Math.floor(t / bar + 1e-6) % CHORDS.length];
       if (kind === 'dive') whoosh(oc, noise, t, beatLen(), master, verb, n);
       else if (kind === 'ring') flick(oc, noise, t + 0.1, master, verb, n);
@@ -1352,6 +1547,7 @@ function lockPlayback(locked) {
   document.querySelectorAll('[data-key=effect] button').forEach(b => b.disabled = locked);
   $('featured').inert = locked;        // its links leave the page, and its preview would play over the recording
   if (locked) stopPreview();
+  $('cutView').inert = locked;
   document.querySelector('a.fonder').inert = locked;  // opening the App Store would stop the recording
 }
 
@@ -1364,6 +1560,8 @@ function showProgress(t) {
 
 $('make').onclick = async () => {
   pendingRestart = null;             // a pending restart must not play over the recording
+  if (locked()) return showGate();
+  if (S.effect === 'pieces' && cutting) { $('msg').textContent = 'still finding the things in your photos. try again in a moment.'; return; }
   if (sampleRun) { pause(); showSamples(); }
   if (sampleRun) {
     sampleRun.waitedFor = true;
@@ -1403,7 +1601,7 @@ $('make').onclick = async () => {
     });
   };
   rec.start(500);
-  track('video_make', { effect: S.effect, photos: photos.length, seconds: Math.round(timeline.total), sound: soundMode });
+  track('video_make', { effect: S.effect, photos: (S.effect === 'pieces' ? piecePhotos() : photos).length, seconds: Math.round(timeline.total), sound: soundMode });
   $('progress').hidden = false;
   play(0, () => setTimeout(() => rec.stop(), 200), showProgress);
 };
@@ -1421,7 +1619,7 @@ function renderThumbs() {
       if (a === 'x') list.splice(i, 1);
       if (a === 'l' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
       if (a === 'r' && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
-      patternCache.clear(); photos = list; renderThumbs(); rebuild();
+      patternCache.clear(); photos = list; renderThumbs(); rebuild(); ownPhotosChanged();
     };
     box.appendChild(d);
   });
@@ -1455,7 +1653,7 @@ $('music').onchange = async e => {
   e.target.value = ''; switchSound();
 };
 $('genMusic').onclick = () => { soundMode = 'gen'; switchSound(); };
-const pickFeatured = () => { if (soundMode !== 'feat') { soundMode = 'feat'; switchSound(); } };
+const pickFeatured = () => { soundPicked = true; if (soundMode !== 'feat') { soundMode = 'feat'; switchSound(); } };
 $('featured').onclick = e => { if (!e.target.closest('a, button')) pickFeatured(); };
 $('featured').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); pickFeatured(); } };
 $('featArtist').onclick = () => track('featured_artist_click');
@@ -1478,11 +1676,15 @@ $('featPreview').onclick = async () => {
   track('featured_preview');
 };
 $('noMusic').onclick = () => { soundMode = 'none'; switchSound(); };
-function switchSound() { syncOutputs(); track('sound_select', { mode: soundMode }); if (playing) { pause(); play(); } }
+// Piece by piece starts with the made-for-it score, whose ticks land on every piece. The others start with the featured track.
+function defaultSound() {
+  if (!soundPicked) soundMode = S.effect === 'pieces' || $('featured').hidden ? 'gen' : 'feat';
+}
+function switchSound() { soundPicked = true; syncOutputs(); track('sound_select', { mode: soundMode }); if (playing) { pause(); play(); } }
 $('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await soundReady(); play(cursor); } };
 function firstBreak() { const b = timeline.segs.find(s => s.type === 'break'); return b ? Math.max(0, b.t0 - 0.4) : 0; }
 
-const geometryKeys = new Set(['cols', 'aspect', 'sAspect', 'scale', 'grain']);
+const geometryKeys = new Set(['cols', 'aspect', 'sAspect', 'pAspect', 'scale', 'grain']);
 
 // Pull back: pause on a photo and click the reel to hang the photo before it there.
 cv.addEventListener('click', e => {
@@ -1509,9 +1711,11 @@ document.querySelectorAll('.seg').forEach(seg => {
     // A new effect is a different reel, with its own photo shape and length: stop the old one (picture and
     // music) and go back to the start.
     const restart = key === 'effect' && (playing || pendingRestart);
-    if (key === 'effect') { pause(); invalidateBoxes(); cursor = 0; }
+    if (key === 'effect') { pause(); invalidateBoxes(); cursor = 0; $('msg').textContent = ''; defaultSound(); }
+    if (key === 'pAspect') shapePicked = true;
     syncOutputs(); rebuild();
     if (restart) playFromStartWhenReady();
+    if (key === 'effect' && v === 'pieces') { loadTeaser(); ownPhotosChanged(); if (!opened) track('gate_show'); }
     if (key === 'effect') track('effect_select', { effect: v });
     else if (key === 'pattern') track('pattern_select', { pattern: v });
     else track('setting_change', { setting: key, value: String(v) });
@@ -1526,14 +1730,117 @@ document.querySelectorAll('[data-key]').forEach(el => {
     syncOutputs(); rebuild();
   });
 });
+// ---------- piece by piece: opening it, and cutting your own photos ----------
+// One look at Fonder's App Store page opens the effect for good on this device. It opens on the tap itself:
+// nothing here can see, or asks, whether the app was installed.
+$('gateLink').addEventListener('click', () => {
+  track('fonder_click', { from: 'pieces' });
+  opened = true;
+  try { localStorage.setItem('still-moving-pieces', 'open'); } catch (e) { /* blocked: open until the page closes */ }
+  // After the browser has followed the link, or the card would be gone from under the tap.
+  setTimeout(() => { pause(); cursor = 0; $('msg').textContent = ''; syncOutputs(); rebuild(); ownPhotosChanged(); }, 400);
+});
+
+let cutter = null, cutting = false, newPieces = false, shapePicked = false;
+let cutAt = 0, openPhoto = null;     // the photo in the cutting view; the last one opened for cutting, {p, o}
+const getCutter = () => cutter ||= import('./cut.js').catch(e => { cutter = null; throw e; });
+async function openForCutting(p) {
+  if (openPhoto && openPhoto.p === p) return openPhoto.o;
+  const o = await (await getCutter()).open(p.img);
+  openPhoto = { p, o }; return o;
+}
+// Pieces found while a reel plays go in once it stops, so the reel never changes under way.
+function showNewPieces() {
+  if (!newPieces || playing) return;
+  newPieces = false; if (S.effect === 'pieces') rebuild();
+}
+function ownPhotosChanged() {
+  if (S.effect !== 'pieces') return;
+  syncOutputs();
+  const own = opened && photos.length > 0 && !onlySamples();
+  $('cutView').hidden = !own;
+  if (!own) return;
+  const list = piecePhotos();
+  $('cutLimit').hidden = photos.length <= PIECE_PHOTOS;
+  if (!shapePicked) {
+    const tall = list.filter(p => p.img.naturalHeight > p.img.naturalWidth).length > list.length / 2, shape = tall ? 0.5625 : 1.3333;
+    if (S.pAspect !== shape) { S.pAspect = shape; invalidateBoxes(); syncOutputs(); rebuild(); }
+  }
+  cutAt = Math.min(cutAt, list.length - 1); drawCut(); findPieces();
+}
+// Looks through every photo not looked at yet, one at a time, and not while a reel plays or records.
+async function findPieces() {
+  if (cutting) return;
+  cutting = true;
+  try {
+    for (let p; S.effect === 'pieces' && (p = piecePhotos().find(q => !q.pieces));) {
+      $('cutMsg').textContent = cutter ? `finding the things in photo ${photos.indexOf(p) + 1} of ${piecePhotos().length}` : 'getting the cutting tool, about 10 mb, just this once';
+      const { breathe } = await getCutter(), o = await openForCutting(p);
+      $('cutMsg').textContent = `finding the things in photo ${photos.indexOf(p) + 1} of ${piecePhotos().length}`;
+      p.pieces = await o.find(async () => { while (playing) await new Promise(r => setTimeout(r, 200)); await breathe(); });
+      newPieces = true; showNewPieces();
+      if (photos[cutAt] === p) drawCut();
+    }
+    track('pieces_cut', { photos: piecePhotos().length, pieces: piecePhotos().reduce((n, p) => n + (p.pieces || []).length, 0) });
+    cutHint();
+  } catch (e) { $('cutMsg').textContent = 'the cutting tool did not load. check the connection, then tap "find again".'; }
+  cutting = false;
+}
+function cutHint() {
+  const p = photos[cutAt]; if (!p || !p.pieces) return;
+  const n = p.pieces.length;
+  $('cutMsg').textContent = (n ? `${n} piece${n === 1 ? '' : 's'}. ` : 'nothing stood out here. ') + 'tap a thing to cut it out, or tap a piece to leave it out.';
+}
+// The whole photo, faded, with its pieces in full colour and outlined.
+function drawCut() {
+  const p = photos[cutAt], c = $('cutCv'), g = c.getContext('2d'); if (!p) return;
+  const s = 960 / Math.max(p.img.naturalWidth, p.img.naturalHeight);
+  c.width = Math.round(p.img.naturalWidth * s); c.height = Math.round(p.img.naturalHeight * s);
+  g.drawImage(p.img, 0, 0, c.width, c.height);
+  $('cutNo').textContent = `${cutAt + 1} / ${piecePhotos().length}`;
+  if (!p.pieces) return;
+  g.fillStyle = 'rgba(244,242,236,.72)'; g.fillRect(0, 0, c.width, c.height);
+  g.shadowColor = '#e1306c'; g.shadowBlur = 7;
+  for (const q of p.pieces) for (let k = 0; k < 2; k++) g.drawImage(q.cut, q.x * c.width, q.y * c.height, q.w * c.width, q.h * c.height);
+  g.shadowBlur = 0;
+}
+function piecesEdited() { drawCut(); pause(); cursor = 0; rebuild(); cutHint(); }
+$('cutCv').addEventListener('click', async e => {
+  const p = photos[cutAt]; if (!p || !p.pieces || cutting) return;
+  const b = e.currentTarget.getBoundingClientRect(), c = $('cutCv'), s = Math.min(b.width / c.width, b.height / c.height);
+  const x = (e.clientX - b.left - (b.width - c.width * s) / 2) / (c.width * s), y = (e.clientY - b.top - (b.height - c.height * s) / 2) / (c.height * s);
+  if (x < 0 || y < 0 || x >= 1 || y >= 1) return;
+  cutting = true; $('cutMsg').textContent = 'cutting';
+  try {
+    const o = await openForCutting(p), hit = o.at(x, y, p.pieces);
+    if (hit >= 0) { p.pieces.splice(hit, 1); piecesEdited(); }
+    else {
+      await new Promise(r => setTimeout(r, 20));                // let "cutting" show first
+      const piece = o.tap(x, y, p.pieces);
+      if (piece) { p.pieces.push(piece); piecesEdited(); track('piece_tap'); }
+      else $('cutMsg').textContent = 'could not find the edges of that one. try its middle.';
+    }
+  } catch (err) { $('cutMsg').textContent = 'the cutting tool did not load. check the connection and try again.'; }
+  cutting = false; if (piecePhotos().some(q => !q.pieces)) findPieces();
+});
+const cutGo = d => { const n = piecePhotos().length; cutAt = (cutAt + d + n) % n; drawCut(); if (!cutting) cutHint(); };
+$('cutPrev').onclick = () => cutGo(-1);
+$('cutNext').onclick = () => cutGo(1);
+$('cutAgain').onclick = () => { if (!cutting && photos[cutAt]) { photos[cutAt].pieces = null; drawCut(); findPieces(); } };
+$('cutNone').onclick = () => { if (!cutting && photos[cutAt]) { photos[cutAt].pieces = []; piecesEdited(); } };
+
 function syncOutputs() {
   document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(S[seg.dataset.key]) === b.dataset.v))));
   document.querySelectorAll('input[data-key]').forEach(el => { if (el.type === 'range') el.value = S[el.dataset.key]; else if (document.activeElement !== el) el.value = S[el.dataset.key]; });
   const zoom = S.effect === 'zoom';
   const sheet = S.effect === 'sheet', tiles = S.effect === 'tiles';
+  const pieces = S.effect === 'pieces';
+  for (const id of ['play', 'make']) $(id).classList.toggle('locked', locked());
+  $('scrub').disabled = locked();
+  $('piecesBox').hidden = !pieces; $('gate').hidden = opened; $('cutSamples').hidden = !opened || !onlySamples();
   $('zoomBox').hidden = !zoom; $('tilesBox').hidden = !tiles; $('sheetBox').hidden = !sheet;
   document.querySelectorAll('.tilesOnly').forEach(el => el.hidden = !tiles);
-  document.querySelectorAll('.notSheet').forEach(el => el.hidden = sheet);
+  document.querySelectorAll('.notSheet').forEach(el => el.hidden = sheet || pieces);
   cv.style.cursor = zoom ? 'crosshair' : '';
   $('zSegOut').textContent = S.zSeg.toFixed(1) + ' s';
   $('zFpsOut').textContent = S.zFps + ' / s';
@@ -1542,8 +1849,9 @@ function syncOutputs() {
   $('zSettleOut').textContent = S.zSettle.toFixed(2) + ' s';
   $('grainOut').textContent = Math.round(S.grain * 100) + '%';
   $('zFadeOut').textContent = Math.round(S.zFade * 100) + '%';
-  $('shapeTip').textContent = sheet && S.sAspect < 1 ? 'portrait' : 'landscape';
-  $('bpmOut').textContent = Math.round(S.bpm);
+  $('shapeTip').textContent = (sheet && S.sAspect < 1) || (pieces && S.pAspect < 1) ? 'portrait' : 'landscape';
+  $('bpmOut').textContent = $('pBpmOut').textContent = Math.round(S.bpm);
+  $('pHoldOut').textContent = S.pHold;
   $('sHoldOut').textContent = S.sHold;
   $('stepsOut').textContent = S.steps;
   $('stepHoldOut').textContent = S.stepHold.toFixed(2) + ' s';

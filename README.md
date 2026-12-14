@@ -72,12 +72,18 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
-- **Effects:** "tile by tile", "pull back" and "contact sheet". The contact sheet counts everything in beats
+- **Effects:** "tile by tile", "pull back", "contact sheet" and "piece by piece". The contact sheet counts everything in beats
   (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
   music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
   so the reel loops.
+- **Piece by piece:** the things in each photo are cut out and land one at a time. It starts on six samples
+  cut beforehand (`img/reel/pieces/`). "play" and "make video" are locked until one tap on the Fonder card
+  (`ct=reel-pieces`), which opens it at once and is remembered in `localStorage` (`still-moving-pieces`); it never checks for an install.
+  Your own photos are cut on the device by `reel/cut.js` with MediaPipe 0.10.35 and its small `magic_touch` model
+  (`vendor/mediapipe/`, Apache-2.0, 17 MB, about 10 MB to download). That loads only once someone opens the effect
+  with their own photos. Newer MediaPipe versions need a 30 MB model. It uses the first six photos (`PIECE_PHOTOS`).
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
-  agreement. It is picked by default and starts 53 s in; the card links to Spotify and his Instagram.
+  agreement. It is picked by default, except in piece by piece, which starts with "made for it". It starts 53 s in; the card links to Spotify and his Instagram.
 
 ## The 30-day challenge
 
