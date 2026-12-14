@@ -72,10 +72,13 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
-- **Effects:** "tile by tile", "pull back", "contact sheet" and "piece by piece". The contact sheet counts everything in beats
+- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece" and "through the window". The contact sheet counts everything in beats
   (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
   music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
   so the reel loops.
+- **Through the window:** the next photo shows through a window in this one, and the view dives into it. A tap finds
+  the window (`windowAt` in `reel/cut.js`, the same model as piece by piece); dragging its dots sets the shape by hand.
+  The sample windows are in `SAMPLE_WINDOWS`. Touch screens get a note that it works best on a computer.
 - **Piece by piece:** the things in each photo are cut out and land one at a time. It starts on six samples
   cut beforehand (`img/reel/pieces/`). "play" and "make video" are locked until one tap on the Fonder card
   (`ct=reel-pieces`), which opens it at once and is remembered in `localStorage` (`still-moving-pieces`); it never checks for an install.
@@ -122,5 +125,5 @@ stores the choice in `localStorage` (`fonder-analytics`) and makes no request to
 page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click` and `scene_pick` through the same
 gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
 `reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,
-`reel_spot_place`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
+`reel_spot_place`, `reel_window_tap`, `reel_window_corner`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
 `reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
