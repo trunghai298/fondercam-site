@@ -1115,15 +1115,27 @@ function play(fromT = cursor, onEnd, onTick) {
   tick();
 }
 function pause() { playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play'; }
+// Plays from the start once the new reel's sound is ready, so picture and music begin together.
+// Only the latest request plays, and not if playback was started some other way meanwhile.
+let pendingRestart = null;
+function playFromStartWhenReady() {
+  const request = pendingRestart = {};
+  soundReady().then(() => {
+    if (pendingRestart !== request) return;
+    pendingRestart = null;
+    if (!playing) play(0);
+  });
+}
 
 $('play').onclick = async () => {
+  pendingRestart = null;             // the button wins over a pending restart
   if (playing) return pause();
   ensureAudio().resume();            // inside the click, so the browser lets it play
   await soundReady();
   play();
   track('preview_play', { effect: S.effect });
 };
-$('scrub').oninput = e => { pause(); cursor = e.target.value / 1000 * timeline.total; draw(cursor); };
+$('scrub').oninput = e => { pendingRestart = null; pause(); cursor = e.target.value / 1000 * timeline.total; draw(cursor); };
 
 // ---------- the made-for-it score ----------
 // An original soundtrack rendered offline from the timeline, so every sound lands on the picture:
@@ -1307,6 +1319,7 @@ function pickMime(withAudio) {
 // for good. These controls do, so they are off while a video records.
 function lockPlayback(locked) {
   for (const id of ['play', 'scrub', 'clearPhotos', 'genMusic', 'noMusic', 'music']) $(id).disabled = locked;
+  document.querySelectorAll('[data-key=effect] button').forEach(b => b.disabled = locked);
   $('featured').inert = locked;        // its links leave the page, and its preview would play over the recording
   if (locked) stopPreview();
   document.querySelector('a.fonder').inert = locked;  // opening the App Store would stop the recording
@@ -1320,6 +1333,7 @@ function showProgress(t) {
 }
 
 $('make').onclick = async () => {
+  pendingRestart = null;             // a pending restart must not play over the recording
   if (!photos.length) { $('msg').textContent = 'add some photos first.'; return; }
   if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'this browser cannot record video. try chrome or safari.'; return; }
   // Start the audio right inside the click, before any await, or the browser keeps it suspended.
@@ -1456,8 +1470,12 @@ document.querySelectorAll('.seg').forEach(seg => {
     const b = e.target.closest('button'); if (!b) return;
     const v = b.dataset.v; S[key] = isNaN(+v) || key === 'bg' ? v : +v;
     if (geometryKeys.has(key)) invalidateBoxes();
-    if (key === 'effect') { invalidateBoxes(); cursor = 0; }   // each effect has its own photo shape and length
+    // A new effect is a different reel, with its own photo shape and length: stop the old one (picture and
+    // music) and go back to the start.
+    const restart = key === 'effect' && (playing || pendingRestart);
+    if (key === 'effect') { pause(); invalidateBoxes(); cursor = 0; }
     syncOutputs(); rebuild();
+    if (restart) playFromStartWhenReady();
     if (key === 'effect') track('effect_select', { effect: v });
     else if (key === 'pattern') track('pattern_select', { pattern: v });
     else track('setting_change', { setting: key, value: String(v) });
