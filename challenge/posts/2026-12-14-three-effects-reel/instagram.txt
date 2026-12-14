@@ -1,0 +1,9 @@
+I built a free page that turns your photos into a reel, and this is all three effects running on a phone.
+
+Contact sheet circles your first photo in red pencil and dives in. Tile by tile swaps one photo for the next in little squares. Pull back keeps zooming out, so each photo ends up inside the next one.
+
+Then make it yours. You can change the tile pattern, how long each photo stays, the photo shape, the background and the caption, or add your own song.
+
+fondercam.online/reel. It runs in your browser and your photos stay on your device.
+
+#2026recap #photorecap #photodump #reelsideas
