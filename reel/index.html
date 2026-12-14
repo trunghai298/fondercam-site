@@ -441,13 +441,36 @@ async function loadPhoto(file) {
   const small = URL.createObjectURL(blob);
   return { img: await loadImage(small), url: small, name: file.name, box: null };
 }
-let touched = false;                 // photos were added or cleared, so late samples must not replace them
 async function setPhotos(list) {
-  touched = true; photos = list; invalidateBoxes(); renderThumbs(); rebuild();
+  sampleRun = null; photos = list; invalidateBoxes(); renderThumbs(); rebuild();
 }
-async function useSamples(atStart) {
-  const imgs = await Promise.all((window.SAMPLES || []).map(s => loadImage(s.src).then(img => ({ img, url: s.src, name: s.name, box: null }))));
-  if (!atStart || !touched) setPhotos(imgs);
+
+// The samples load side by side, and each one shows as soon as it is here, in its own place in the order.
+// While a reel plays, new ones wait until it stops, so the reel never changes under way.
+let sampleRun = null;                // the samples still loading; null once they are all in, or you picked your own photos
+function useSamples() {
+  const list = window.SAMPLES || [];
+  const run = sampleRun = { left: list.length, ready: [], first: true, waitedFor: false };
+  list.forEach((s, order) => loadImage(s.src)
+    .then(img => { run.ready.push({ img, url: s.src, name: s.name, box: null, order }); }, () => { /* the others still show */ })
+    .then(() => { run.left--; showSamples(); }));
+}
+function showSamples() {
+  const run = sampleRun;
+  if (!run || playing) return;
+  if (run.ready.length) {
+    if (run.first) { run.first = false; photos = []; cursor = 0; }  // whatever was there stays until the first one is in
+    const atEnd = cursor > 0 && cursor >= timeline.total;
+    for (const p of run.ready.splice(0)) {
+      const next = photos.findIndex(q => q.order > p.order);
+      photos.splice(next < 0 ? photos.length : next, 0, p);
+    }
+    patternCache.clear(); renderThumbs(); rebuild();
+    if (atEnd) { cursor = timeline.total; draw(cursor); }           // a reel that played out stays at its end
+  }
+  if (run.left) return;
+  sampleRun = null;
+  if (run.waitedFor) $('msg').textContent = '';
 }
 
 // ---------- geometry ----------
@@ -1066,7 +1089,10 @@ const featPromise = fetch('/audio/vintage-vuitton.m4a')
   .then(buf => { featBuf = buf; })
   .catch(() => { $('featured').hidden = true; if (soundMode === 'feat') { soundMode = 'gen'; syncOutputs(); } });
 // Waits until the chosen sound can play: the track has to load, the score has to render.
-async function soundReady() { if (soundMode === 'feat') await featPromise; if (soundMode === 'gen') await scorePromise; }
+async function soundReady() {
+  if (soundMode === 'feat') await featPromise;
+  if (soundMode === 'gen') for (let score; score !== scorePromise;) { score = scorePromise; await score; }  // photos still loading replace it
+}
 function currentMusic() {
   if (soundMode === 'feat') return featBuf;
   return soundMode === 'gen' ? genBuf : soundMode === 'own' ? ownBuf : null;
@@ -1114,7 +1140,10 @@ function play(fromT = cursor, onEnd, onTick) {
   };
   tick();
 }
-function pause() { playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play'; }
+function pause() {
+  playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play';
+  queueMicrotask(showSamples);       // once whatever paused it is done, unless that started it again
+}
 // Plays from the start once the new reel's sound is ready, so picture and music begin together.
 // Only the latest request plays, and not if playback was started some other way meanwhile.
 let pendingRestart = null;
@@ -1149,12 +1178,13 @@ const CHORDS = [            // MIDI notes, a slow dreamy loop: Dmaj9, Bm9, Gmaj9
   [33, 45, 52, 54, 59, 61],
 ];
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-let genTimer = 0, genVersion = 0, scorePromise = Promise.resolve(null);
+let genTimer = 0, genVersion = 0, scorePromise = Promise.resolve(null), dropScore = () => {};
 
 function scheduleScore() {
-  clearTimeout(genTimer);
+  clearTimeout(genTimer); dropScore();   // whoever waits for the old score goes on to the new one
   const v = ++genVersion;
   scorePromise = new Promise(res => {
+    dropScore = res;
     genTimer = setTimeout(async () => {
       const buf = photos.length ? await renderScore() : null;
       if (v === genVersion) genBuf = buf;
@@ -1318,7 +1348,7 @@ function pickMime(withAudio) {
 // A recording ends when playback reaches the end, so whatever stops playback would leave it running
 // for good. These controls do, so they are off while a video records.
 function lockPlayback(locked) {
-  for (const id of ['play', 'scrub', 'clearPhotos', 'genMusic', 'noMusic', 'music']) $(id).disabled = locked;
+  for (const id of ['play', 'scrub', 'clearPhotos', 'useSamples', 'genMusic', 'noMusic', 'music']) $(id).disabled = locked;
   document.querySelectorAll('[data-key=effect] button').forEach(b => b.disabled = locked);
   $('featured').inert = locked;        // its links leave the page, and its preview would play over the recording
   if (locked) stopPreview();
@@ -1334,6 +1364,12 @@ function showProgress(t) {
 
 $('make').onclick = async () => {
   pendingRestart = null;             // a pending restart must not play over the recording
+  if (sampleRun) { pause(); showSamples(); }
+  if (sampleRun) {
+    sampleRun.waitedFor = true;
+    $('msg').textContent = 'the sample photos are still loading. try again in a moment.';
+    return;
+  }
   if (!photos.length) { $('msg').textContent = 'add some photos first.'; return; }
   if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'this browser cannot record video. try chrome or safari.'; return; }
   // Start the audio right inside the click, before any await, or the browser keeps it suspended.
@@ -1392,7 +1428,7 @@ function renderThumbs() {
 }
 $('addPhotos').onchange = async e => {
   const files = [...e.target.files].sort((a, b) => a.lastModified - b.lastModified);
-  if (files.length) touched = true;  // samples still loading stay out of your set
+  if (files.length) sampleRun = null;  // samples still loading stay out of your set
   // One at a time, so only one full-size photo is open at once, and one bad file does not lose the rest.
   const added = [];
   for (const [k, f] of files.entries()) {
@@ -1406,7 +1442,7 @@ $('addPhotos').onchange = async e => {
   setPhotos(photos.concat(added));
   track('photos_add', { count: added.length, total: photos.length });
 };
-$('useSamples').onclick = () => { useSamples(); track('samples_use'); };
+$('useSamples').onclick = () => { pause(); useSamples(); track('samples_use'); };
 $('save').addEventListener('click', () => track('video_save', { effect: S.effect }));
 document.querySelector('nav a.ig').addEventListener('click', () => track('instagram_click', { from: 'nav' }));
 document.querySelector('.tagme a.ig').addEventListener('click', () => track('instagram_click', { from: 'save' }));
@@ -1443,7 +1479,7 @@ $('featPreview').onclick = async () => {
 };
 $('noMusic').onclick = () => { soundMode = 'none'; switchSound(); };
 function switchSound() { syncOutputs(); track('sound_select', { mode: soundMode }); if (playing) { pause(); play(); } }
-$('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await scorePromise; play(cursor); } };
+$('reseed').onclick = async () => { S.seed = (S.seed * 48271 + 11) % 99991; patternCache.clear(); rebuild(); syncOutputs(); if (!playing) { ensureAudio(); cursor = firstBreak(); draw(cursor); await soundReady(); play(cursor); } };
 function firstBreak() { const b = timeline.segs.find(s => s.type === 'break'); return b ? Math.max(0, b.t0 - 0.4) : 0; }
 
 const geometryKeys = new Set(['cols', 'aspect', 'sAspect', 'scale', 'grain']);
@@ -1528,7 +1564,7 @@ function syncOutputs() {
 }
 
 syncOutputs();
-useSamples(true);
+useSamples();
 document.fonts.ready.then(() => { if (!playing) draw(cursor); });
 counterCall('GET').then(r => { if (r) showMade(r.count); });
 </script>
