@@ -224,3 +224,73 @@ export async function open(img) {
     at: (x, y, pieces) => pieces.findIndex(p => owns(p, Math.floor(x * w), Math.floor(y * h)) > 0.5),
   };
 }
+
+// ---------- through the window ----------
+// The corners of the smallest four-sided shape that still reaches the far ends of a blob: top left, top right,
+// bottom right, bottom left. And the blob's convex outline, to tell a clean pane from a ragged patch.
+function corners(b, w) {
+  const ends = [];
+  for (let y = b.y0; y < b.y1; y++) {
+    let l = -1, r = -1;
+    for (let x = b.x0; x < b.x1; x++) if (b.on[y * w + x]) { if (l < 0) l = x; r = x; }
+    if (l >= 0) ends.push([l, y], [r + 1, y], [l, y + 1], [r + 1, y + 1]);
+  }
+  const far = f => ends.reduce((p, q) => f(q) > f(p) ? q : p);
+  ends.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const half = list => list.reduce((h, p) => {
+    while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop();
+    h.push(p); return h;
+  }, []);
+  const hull = [...half(ends).slice(0, -1), ...half(ends.slice().reverse()).slice(0, -1)];
+  const area = hull.reduce((s, p, i) => { const q = hull[(i + 1) % hull.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  const u = p => p[0] / (b.x1 - b.x0), v = p => p[1] / (b.y1 - b.y0);   // as if it were square, so a wide or tall one keeps its corners
+  return { quad: [far(p => -u(p) - v(p)), far(p => u(p) - v(p)), far(p => u(p) + v(p)), far(p => v(p) - u(p))], area };
+}
+
+// The window, door or other opening at a point (0 to 1). Asked about the whole photo, the tool answers with the
+// whole bus; asked about a close crop around the point, it answers with the window. So it looks a few times, from
+// near to far, and keeps the clearest answer. Gives back the opening's four corners and, when its outline is
+// clean, its exact shape as a mask, all 0 to 1 in the photo. Null when no look finds an edge.
+export async function windowAt(img, x, y) {
+  const seg = await ready(), iw = img.naturalWidth, ih = img.naturalHeight, short = Math.min(iw, ih);
+  let best = null;
+  for (const size of [0.28, 0.42, 0.65, 1]) {
+    const cw = Math.min(iw, short * size), cx = Math.min(Math.max(x * iw - cw / 2, 0), iw - cw), cy = Math.min(Math.max(y * ih - cw / 2, 0), ih - cw);
+    const N = 640, pic = canvas(N, N), g = pic.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingQuality = 'high'; g.drawImage(img, cx, cy, cw, cw, 0, 0, N, N);
+    const px = Math.min(N - 1, Math.floor((x * iw - cx) / cw * N)), py = Math.min(N - 1, Math.floor((y * ih - cy) / cw * N));
+    const m = look(seg, pic, (px + 0.5) / N, (py + 0.5) / N), b = blobAt(m, N, N, px, py);
+    await breathe();
+    if (!b || b.n < 0.03 * N * N) continue;
+    // Holes in the glass are filled, such as a reflection the tool left out.
+    const holes = islands(k => !b.on[k], N, N, b.x0, b.y0, b.x1, b.y1);
+    const fill = holes.parts.map(o => o.x0 > b.x0 && o.y0 > b.y0 && o.x1 < b.x1 && o.y1 < b.y1 && o.n < 0.05 * b.n);
+    for (let k = 0; k < N * N; k++) if (holes.label[k] && fill[holes.label[k] - 1]) { b.on[k] = 1; b.n++; }
+    const { quad, area } = corners(b, N), solid = b.n / area, o = objectness(b, m, N, N, g.getImageData(0, 0, N, N).data);
+    // How much of its outline is the edge of the crop, where there is more photo beyond it.
+    const E = 2, cutOff = ((b.x0 < E && cx > 1) + (b.y0 < E && cy > 1) + (b.x1 > N - E && cx + cw < iw - 1) + (b.y1 > N - E && cy + cw < ih - 1));
+    const score = solid + 0.35 * o.edge + 0.25 * o.crisp - 0.45 * cutOff - 0.9 * Math.max(0, b.n / (N * N) * cw * cw / (iw * ih) - 0.2);
+    if (best && best.score >= score) continue;
+    best = { score, solid, on: b.on, N, cx, cy, cw, box: [b.x0, b.y0, b.x1, b.y1], quad };
+  }
+  if (!best) return null;
+  const { on, N, cx, cy, cw, box } = best, at = ([px, py]) => ({ x: (cx + px / N * cw) / iw, y: (cy + py / N * cw) / ih });
+  let mask = null;
+  if (best.solid > 0.93) {
+    // The outline is smoothed a little: an average over a few pixels, then a short ramp.
+    const R = 3, X0 = Math.max(0, box[0] - R), Y0 = Math.max(0, box[1] - R), X1 = Math.min(N, box[2] + R), Y1 = Math.min(N, box[3] + R), w = X1 - X0, h = Y1 - Y0;
+    const c = canvas(w, h), g = c.getContext('2d'), id = g.createImageData(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let s = 0, n = 0;
+      for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) {
+        if (u * u + v * v > R * R + 1) continue;
+        const xx = Math.min(N - 1, Math.max(0, i + X0 + u)), yy = Math.min(N - 1, Math.max(0, j + Y0 + v)); s += on[yy * N + xx]; n++;
+      }
+      id.data[(j * w + i) * 4 + 3] = 255 * ramp(s / n, 0.38, 0.62);
+    }
+    g.putImageData(id, 0, 0);
+    const a = at([X0, Y0]), z = at([X1, Y1]);
+    mask = { c, x: a.x, y: a.y, w: z.x - a.x, h: z.y - a.y };
+  }
+  return { quad: best.quad.map(at), mask };
+}
