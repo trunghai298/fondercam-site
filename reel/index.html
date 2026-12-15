@@ -559,12 +559,17 @@ function gridDims() {
   const cell = r.w / S.cols;
   return { r, cell, cols: S.cols, rows: Math.ceil(r.h / cell) };
 }
-function invalidateBoxes() { photos.concat(teaser).forEach(p => { p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
+// iPhone Safari caps the memory all of a page's canvases can hold, and it frees a dropped canvas late,
+// so a copy that is no longer needed is emptied right away. Past the cap a new canvas has no context.
+function freeCanvas(c) { if (c && c.getContext) c.width = c.height = 0; }
+function invalidateBoxes() { photos.concat(teaser).forEach(p => { freeCanvas(p.box); freeCanvas(p.hi); freeCanvas(p.thumb); p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
 // Pull back zooms ~9x into a photo, so it needs a large copy, with grain baked in at that size so the
 // grain blows up into the soft, mottled texture of the reference. Only two photos are ever drawn large
 // at once, plus the next one made ahead, so only the last few copies are kept.
-const HI_WIDTH = 1920, HI_KEPT = 4;
+// On an iPhone or iPad the copies are smaller, to stay under Safari's canvas memory cap.
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const HI_WIDTH = IOS ? 1280 : 1920, HI_KEPT = 4;
 let hiUse = 0;
 function hiBoxFor(p) {
   p.hiUsed = ++hiUse;
@@ -581,7 +586,7 @@ function hiBoxFor(p) {
   if (S.grain > 0 && !through) addGrain(g, c.width, c.height, S.grain);
   p.hi = c;
   const held = photos.filter(q => q.hi);
-  if (held.length > HI_KEPT) held.sort((m, n) => m.hiUsed - n.hiUsed).slice(0, held.length - HI_KEPT).forEach(q => { q.hi = null; });
+  if (held.length > HI_KEPT) held.sort((m, n) => m.hiUsed - n.hiUsed).slice(0, held.length - HI_KEPT).forEach(q => { freeCanvas(q.hi); q.hi = null; });
   return c;
 }
 // Monochrome grain in two sizes (fine + clumped), strongest in the midtones, like film.
@@ -994,7 +999,7 @@ let boxUse = 0;
 function sheetBox(p) {
   const box = boxFor(p); p.used = ++boxUse;
   const held = photos.filter(q => q.box);
-  if (held.length > BOXES_KEPT) held.sort((m, n) => m.used - n.used).slice(0, held.length - BOXES_KEPT).forEach(q => { q.box = null; });
+  if (held.length > BOXES_KEPT) held.sort((m, n) => m.used - n.used).slice(0, held.length - BOXES_KEPT).forEach(q => { freeCanvas(q.box); q.box = null; });
   return box;
 }
 function thumbFor(p) {
@@ -1444,21 +1449,31 @@ function startMusic(fromT, dest) {
 }
 function stopMusic() { if (musicNode) { try { musicNode.stop(); } catch (e) {} musicNode = null; } }
 
-function play(fromT = cursor, onEnd, onTick) {
+// A frame that fails to draw would stop the loop and leave playback, and any recording, stuck for good,
+// so a failure stops playback and says so. onFail replaces the message, the recording uses it.
+function play(fromT = cursor, onEnd, onTick, onFail) {
   if (!timeline.segs.length || locked()) return;
   if (fromT >= timeline.total - 0.05) fromT = 0;
   stopPreview();
   playing = true; $('play').textContent = 'pause';
-  draw(fromT);                       // anything slow about the first frame happens before the clock starts
+  const fail = err => {
+    console.error('reel frame failed', err);
+    pause();
+    if (onFail) onFail(err); else $('msg').textContent = DRAW_FAILED;
+  };
+  try { draw(fromT); } catch (err) { return fail(err); }  // anything slow about the first frame happens before the clock starts
   startedAt = performance.now() - fromT * 1000;
   startMusic(fromT, recDest);
   const tick = () => {
-    cursor = (performance.now() - startedAt) / 1000;
-    if (cursor >= timeline.total) { cursor = timeline.total; draw(cursor); pause(); onEnd && onEnd(); return; }
-    draw(cursor); onTick && onTick(cursor); rafId = requestAnimationFrame(tick);
+    try {
+      cursor = (performance.now() - startedAt) / 1000;
+      if (cursor >= timeline.total) { cursor = timeline.total; draw(cursor); pause(); onEnd && onEnd(); return; }
+      draw(cursor); onTick && onTick(cursor); rafId = requestAnimationFrame(tick);
+    } catch (err) { fail(err); }
   };
   tick();
 }
+const DRAW_FAILED = 'this browser could not draw the reel, most likely out of memory. try fewer photos, or a computer.';
 function pause() {
   playing = false; cancelAnimationFrame(rafId); stopMusic(); $('play').textContent = 'play';
   queueMicrotask(() => { showSamples(); showNewPieces(); });       // once whatever paused it is done, unless that started it again
@@ -1723,8 +1738,14 @@ $('make').onclick = async () => {
   const mime = pickMime(!!music);
   const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 10e6 } : { videoBitsPerSecond: 10e6 });
   const chunks = [];
+  let failed = false;
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = () => {
+    if (failed) {                    // a frame failed: nothing to save
+      $('make').disabled = false; $('progress').hidden = true; lockPlayback(false); recDest = null;
+      $('msg').textContent = DRAW_FAILED;
+      return;
+    }
     const type = rec.mimeType || mime || 'video/webm';
     const blob = new Blob(chunks, { type });
     const a = $('save'); if (a.href) URL.revokeObjectURL(a.href);
@@ -1745,7 +1766,7 @@ $('make').onclick = async () => {
   rec.start(500);
   track('video_make', { effect: S.effect, photos: (S.effect === 'pieces' ? piecePhotos() : photos).length, seconds: Math.round(timeline.total), sound: soundMode });
   $('progress').hidden = false;
-  play(0, () => setTimeout(() => rec.stop(), 200), showProgress);
+  play(0, () => setTimeout(() => rec.stop(), 200), showProgress, () => { failed = true; if (rec.state !== 'inactive') rec.stop(); });
 };
 
 // ---------- controls ----------
@@ -2013,7 +2034,7 @@ function drawWindowEditor() {
 }
 // A new window moves the crop, so the photo is drawn again, and the reel shows the start of its dive.
 function windowEdited(p) {
-  p.hi = null; pause(); rebuild(); drawWindowEditor(); windowHint();
+  freeCanvas(p.hi); p.hi = null; pause(); rebuild(); drawWindowEditor(); windowHint();
   const seg = timeline.segs[winAt];
   if (seg && seg.dive < seg.t1) { cursor = seg.dive + 0.3 * S.wDive; draw(cursor); }
 }
