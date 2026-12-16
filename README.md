@@ -57,6 +57,17 @@ edit the sources below, then rebuild.
   current, without the app repo. Real stock and simulation names are refused here as on the
   homepage.
 
+## Recipe and film pages, sitemap, robots
+
+`python3 tools/build_pages.py` writes one page per shipped recipe (`/recipes/<id>/`) and per film
+(`/films/<id>/`), each in English and Vietnamese (`/vi/...`), plus `sitemap.xml` and
+`robots.txt`. It uses the same snapshot as the recipes page, so run it after every
+`build_recipes.py --sync`. `--check` fails when any of them is stale, or when a page is left
+for a recipe that no longer ships (a plain build deletes that page). The labels written only for
+these pages live in `recipes/data/pages.vi.csv` (English, Vietnamese, review status). The
+sitemap lists the hand-made pages from `STATIC_PAGES` in the script; the noindex campaign pages
+under `/r/` stay out.
+
 ## Reel maker
 
 `/reel/index.html` (English only) is "still moving", a page that turns photos into a 9:16 reel in the

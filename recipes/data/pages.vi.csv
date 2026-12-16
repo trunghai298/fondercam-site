@@ -1,0 +1,20 @@
+key,en,vi,status
+page.recipe.title,{name} — a film recipe for iPhone · Fonder,{name} — công thức phim cho iPhone · Fonder,draft
+page.recipe.meta,"{name}, a film recipe in Fonder on {film}: {text}","{name}, công thức phim trong Fonder trên {film}: {text}",draft
+page.recipe.kind,A Fonder recipe,Một công thức của Fonder,draft
+page.recipe.film,Built on the film,Dựng trên màu phim,draft
+page.recipe.when,Try it when,Dùng khi,draft
+page.recipe.compare_title,"One frame, without and with {name}","Cùng một khung hình, không có và có {name}",draft
+page.recipe.compare_lead,"The same shutter press, straight off the phone and developed with {name}. Drag to compare.","Cùng một lần bấm máy, ảnh gốc từ điện thoại và ảnh rửa với {name}. Kéo để so sánh.",draft
+page.recipe.same_film,Other recipes on {film},Các công thức khác trên {film},draft
+page.recipe.sample_note,The sample image is an illustration developed with {name}.,Ảnh mẫu là ảnh minh họa được rửa với {name}.,draft
+page.film.title,{film} — a film look for iPhone · Fonder,{film} — màu phim cho iPhone · Fonder,draft
+page.film.meta,"{film}, a film in Fonder for iPhone: {text}","{film}, một màu phim trong Fonder cho iPhone: {text}",draft
+page.film.kind,A film in Fonder,Một màu phim trong Fonder,draft
+page.film.palette,"Its palette line: six memory colours run through this film's own maths, the way the app draws it.","Dải màu của nó: sáu màu ký ức chạy qua công thức riêng của màu phim này, đúng như ứng dụng vẽ.",draft
+page.film.recipes,Recipes on {film},Các công thức trên {film},draft
+page.cta.title,Load it in Fonder,Mở nó trong Fonder,draft
+page.cta.recipe,"Fonder is a film camera app for iPhone, free to download. {name} is one of its recipes.","Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí. {name} là một trong các công thức của ứng dụng.",draft
+page.cta.film,"Fonder is a film camera app for iPhone, free to download. {film} is one of its films.","Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí. {film} là một trong các màu phim của ứng dụng.",draft
+page.all_recipes,See every recipe,Xem tất cả công thức,draft
+page.crumbs,Breadcrumb,Đường dẫn,draft

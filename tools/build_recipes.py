@@ -603,7 +603,7 @@ def catalogue_section(data, dims, occasions, tr, lang, cat_vi=None):
         <img src="/img/recipes/samples/{esc(r['id'])}.jpg" width="{w}" height="{h}"
           alt="{esc(alt)}" loading="lazy" decoding="async">
         <div class="card-body">
-          {occ_line}<h3>{esc(r['name'])}</h3>
+          {occ_line}<h3><a href="{"/vi" if lang == "vi" else ""}/recipes/{esc(r['id'])}/">{esc(r['name'])}</a></h3>
           <p class="card-film">{esc(r['film']['name'])}{swatches_html(r['film']['palette'])}</p>
           <p class="card-desc">{esc(desc)}</p>
           <p class="card-grain"><b>{esc(amount)}</b> — {esc(word)}</p>
@@ -879,7 +879,7 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/recipes/recipes.css?v=3">
+<link rel="stylesheet" href="/recipes/recipes.css?v=4">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>
 </head>

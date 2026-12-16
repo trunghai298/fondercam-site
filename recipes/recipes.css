@@ -115,3 +115,6 @@
   .chapter .wrap{padding:56px 0 48px}
   .settings,.cards{grid-template-columns:1fr}
 }
+/* Each card's name opens that recipe's own page (tools/build_pages.py). */
+.recipe-card h3 a{color:inherit;text-decoration:none}
+.recipe-card h3 a:hover{text-decoration:underline}
