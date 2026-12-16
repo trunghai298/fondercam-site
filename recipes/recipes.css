@@ -118,3 +118,6 @@
 /* Each card's name opens that recipe's own page (tools/build_pages.py). */
 .recipe-card h3 a{color:inherit;text-decoration:none}
 .recipe-card h3 a:hover{text-decoration:underline}
+/* A recipe that is not out yet, and a drop showing another recipe's sample until it has its own. */
+.card-tag{margin:0 0 -2px;justify-self:start;padding:3px 9px;border:1px solid #8a6a3c;border-radius:99px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a6a3c}
+.card-borrowed{margin:0;font-size:12.5px;color:#7a6e60}

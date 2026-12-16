@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 from build_home import APP_BANNER_HEAD, BuildError, app_banner_html, banner_strings, load_occasions
-from build_recipes import (PAGE_CHROME, cfg_filmcam, check_names, check_page, esc, grain_personality, image_dims,
+from build_recipes import (PAGE_CHROME, by_id, cfg_filmcam, check_names, incoming_tag, sample_of, say_date, check_page, esc, grain_personality, image_dims,
                            load_catalogue_vi, load_data, load_vi_strings, make_tr, swatches_html)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -158,8 +158,8 @@ def head(lang, title, description, path_en, path_vi, image, ld):
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/recipes/recipes.css?v=4">
-<link rel="stylesheet" href="/recipes/page.css?v=1">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
+<link rel="stylesheet" href="/recipes/page.css?v=2">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>
 <script type="application/ld+json">
@@ -223,12 +223,14 @@ def cta_html(lang, text):
 
 def card_html(r, lang, dims, occasions, tr, cat_vi):
     """A small linked card for another recipe: its sample, name, film and occasion line."""
-    w, h = dims[f"samples/{r['id']}.jpg"]
+    w, h = dims[f"samples/{sample_of(r)}.jpg"]
     occ = occasions.get(r["id"], {}).get("occasion_vi" if lang == "vi" else "occasion_en", "")
     occ_line = f'<p class="card-occasion">{esc(occ)}</p>' if occ else ""
-    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", r["name"])
+    tag = incoming_tag(r, lang, tr("catalogue.incoming", "Coming soon"), tr("catalogue.incoming_on", "Coming {date}"))
+    occ_line = (f'<p class="card-tag">{esc(tag)}</p>' if tag else "") + occ_line
+    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", r.get("lender_name") or r["name"])
     return f"""<article class="recipe-card">
-        <a class="card-link" href="{prefix(lang)}/recipes/{esc(r['id'])}/"><img src="/img/recipes/samples/{esc(r['id'])}.jpg" width="{w}" height="{h}"
+        <a class="card-link" href="{prefix(lang)}/recipes/{esc(r['id'])}/"><img src="/img/recipes/samples/{esc(sample_of(r))}.jpg" width="{w}" height="{h}"
           sizes="{CARD_SIZES}" alt="{esc(alt)}" loading="lazy" decoding="async"></a>
         <div class="card-body">
           {occ_line}<h3><a href="{prefix(lang)}/recipes/{esc(r['id'])}/">{esc(r['name'])}</a></h3>
@@ -278,9 +280,19 @@ def recipe_page(r, data, films, lang, dims, occasions, tr, pt, cat_vi):
         occ, short = occ_row.get("occasion_en", ""), occ_row.get("simpler_description_en", "")
     title = pt("page.recipe.title", name=name)
     meta = clip(pt("page.recipe.meta", name=name, film=film["name"], text=short or desc))
-    w, h = dims[f"samples/{rid}.jpg"]
+    w, h = dims[f"samples/{sample_of(r)}.jpg"]
     amount, word = grain_personality(r["grain"], tr)
-    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", name)
+    lender = r.get("lender_name")
+    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", lender or name)
+    note = (pt("page.recipe.borrowed_note", name=name, lender=lender) if lender
+            else pt("page.recipe.sample_note", name=name))
+    tag = incoming_tag(r, lang, tr("catalogue.incoming", "Coming soon"), tr("catalogue.incoming_on", "Coming {date}"))
+    kind = pt("page.recipe.kind") + (f" · {tag}" if tag else "")
+    if "incoming" in r:
+        cta = (pt("page.cta.incoming_on", name=name, date=say_date(r["incoming"], lang)) if r["incoming"]
+               else pt("page.cta.incoming", name=name))
+    else:
+        cta = pt("page.cta.recipe", name=name)
     others = [x for x in films[film["id"]]["recipes"] if x["id"] != rid]
     others_html = (f"""
   <section class="chapter page-related" data-chapter="page_related">
@@ -291,16 +303,16 @@ def recipe_page(r, data, films, lang, dims, occasions, tr, pt, cat_vi):
   </section>""" if others else "")
     film_href = f"{prefix(lang)}/films/{film['id']}/"
     ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi)]
-    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{rid}.jpg", ld)}
+    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{sample_of(r)}.jpg", ld)}
 {chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
 <main>
   <section class="chapter page-main" data-chapter="page_recipe">
     <div class="wrap">
       {crumbs_html(lang, tr, pt, name)}
       <article class="feature">
-        <img src="/img/recipes/samples/{esc(rid)}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" decoding="async">
+        <img src="/img/recipes/samples/{esc(sample_of(r))}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" decoding="async">
         <div class="feature-body">
-          <p class="feature-kind">{esc(pt("page.recipe.kind"))}</p>
+          <p class="feature-kind">{esc(kind)}</p>
           <h1>{esc(name)}</h1>
           {f'<p class="feature-occ">{esc(occ)}</p>' if occ else ""}
           <p class="feature-intro">{esc(desc)}</p>
@@ -308,12 +320,12 @@ def recipe_page(r, data, films, lang, dims, occasions, tr, pt, cat_vi):
           <p class="feature-best">{esc(film_line)}</p>
           <p class="feature-when"><b>{esc(amount)}</b> — {esc(word)}</p>
           <p class="feature-when"><b>{esc(pt("page.recipe.when"))}</b> — {esc(guidance)}</p>
-          <p class="note">{esc(pt("page.recipe.sample_note", name=name))}</p>
+          <p class="note">{esc(note)}</p>
           <p class="feature-links"><a href="{PAGE_CHROME[lang]["self"]}#rc4">{esc(pt("page.all_recipes"))}</a></p>
         </div>
       </article>
     </div>
-  </section>{scene_compare(rid, name, dims, tr, pt) if r.get("scene") else ""}{others_html}{cta_html(lang, pt("page.cta.recipe", name=name))}
+  </section>{scene_compare(rid, name, dims, tr, pt) if r.get("scene") else ""}{others_html}{cta_html(lang, cta)}
 </main>{chrome_bottom(lang, tr)}"""
 
 
@@ -326,7 +338,10 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
     title = pt("page.film.title", film=name)
     meta = clip(pt("page.film.meta", film=name, text=line))
     ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi)]
-    first = f["recipes"][0]["id"]
+    first = sample_of(f["recipes"][0])
+    # A film whose every recipe is still coming is itself coming: say so where it is named.
+    coming = all("incoming" in r for r in f["recipes"])
+    kind = pt("page.film.kind") + (f' · {tr("catalogue.incoming", "Coming soon")}' if coming else "")
     return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{first}.jpg", ld)}
 {chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
 <main>
@@ -336,7 +351,7 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
       <div class="film-hero">
         {canister_html(fid, name, pt)}
         <div class="film-text">
-          <p class="kicker">{esc(pt("page.film.kind"))}</p>
+          <p class="kicker">{esc(kind)}</p>
           <h1>{esc(name)}</h1>
           <p class="lead">{esc(line)}</p>
           <p class="film-palette">{swatches_html(f["palette"])}<span>{esc(pt("page.film.palette"))}</span></p>
@@ -388,6 +403,12 @@ def build():
     rows = load_page_strings()
     check_names(json.dumps(rows, ensure_ascii=False), "recipes/data/pages.vi.csv")
     dims = image_dims()
+    names = by_id(data)
+    for r in data["recipes"]:
+        if r.get("borrowed"):
+            r["lender_name"] = names[r["borrowed"]]["name"]
+    # What is out first, what is coming after, here as on /recipes/.
+    data["recipes"].sort(key=lambda r: "incoming" in r)
     films = films_of(data)
     clash = {r["id"] for r in data["recipes"]} & {"data"}
     if clash:

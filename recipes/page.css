@@ -13,5 +13,5 @@
 /* A film page opens on the app's own canister for that film. */
 .film-hero{display:grid;gap:18px 40px;align-items:center}
 .film-text{display:grid;gap:22px;align-content:start}
-.film-canister{width:clamp(132px,34vw,220px);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.film-canister{width:clamp(132px,34vw,220px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 @media (min-width:800px){ .film-hero{grid-template-columns:minmax(0,1fr) auto} .film-canister{order:2} }

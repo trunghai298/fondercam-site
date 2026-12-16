@@ -206,3 +206,6 @@ manifesto.lead,There probably is not one. Pick a film because it fits the day. O
 cta.kicker,Load one and go,Lắp một cuộn rồi đi,Chọn một màu rồi đi thôi
 cta.lead,You can read about a film for ten minutes. Or you can load one and see what happens.,Bạn có thể đọc về một màu phim trong mười phút. Hoặc lắp nó vào và xem điều gì xảy ra.,"Bạn có thể đọc về một màu phim trong mười phút. Hoặc chọn một màu, mang máy ra ngoài và xem điều gì xảy ra."
 cta.button,Load this film,Lắp màu phim này,Dùng màu phim này
+catalogue.incoming,Coming soon,Sắp ra mắt,Sắp ra mắt
+catalogue.incoming_on,Coming {date},Ra mắt {date},Ra mắt {date}
+catalogue.borrowed,"Sample photo from {name}, on the same film","Ảnh mẫu mượn từ {name}, cùng màu phim","Ảnh mẫu mượn từ {name}, cùng màu phim"

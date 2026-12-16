@@ -165,8 +165,8 @@
       "guidance": "Bóng đèn không chụp, hơi nước và biển hiệu về đêm. Cần có nguồn sáng trong khung hình để tạo hiệu ứng quầng sáng."
     },
     "stillair": {
-      "description": "Memoir Chrome với màu xanh dương được rút bớt và một lớp hạt nhẹ phủ lên. Bầu trời quang lắng xuống thành màu xanh xám dịu và đám mây trắng ngả sang màu kem, trong khi gạch và đất nung đậm lại thành màu đỏ trầm, còn kính ngả sang xanh mòng két. Màu sắc đầy đặn hơn một chút so với bản thân cuộn phim, nhưng những vùng sáng nhất bị kìm lại nhiều và bức ảnh nghiêng về phía tối, nên nó cần nhiều ánh sáng hơn mức cảnh vật có vẻ cần. Các đường viền và chi tiết nhỏ được làm mềm, và một lớp hạt nhẹ và mịn phủ lên mọi thứ, kèm một quầng sáng mờ ở các mép sáng và các góc tối đi gần như không đáng kể.",
-      "guidance": "Phố xá nắng đẹp và gạch ấm dưới ánh sáng tốt. Hãy cho nó sáng hơn một chút so với mức máy ảnh đề xuất, nếu không khung hình sẽ tối và xám; vào một ngày u ám nó chỉ trở nên nhạt nhẽo."
+      "description": "Memoir Chrome kiểu cuộn phim ấm áp chụp hằng ngày. Sắc xanh được rút bớt khỏi bầu trời trong để chuyển sang xanh xám dịu, trong khi gạch và đất nung trầm xuống sắc đỏ sẫm còn mặt kính ngả xanh teal. Ảnh sáng thoáng hơn với vùng râm được nâng lên nên nhìn nhẹ nhàng, sắc vàng và cam được làm dịu để tường nắng và gương mặt luôn ấm mà không bị gắt. Đường nét và chi tiết mảnh dịu lại dưới lớp grain mịn, có quầng sáng nhẹ ở viền sáng và hầu như không tối góc.",
+      "guidance": "Phố nắng, tường gạch ấm màu và sắc màu thường nhật khi ánh sáng đẹp. Công thức đã tăng sẵn độ sáng, nên bạn cứ đo sáng theo máy là ổn."
     },
     "ordinaryday": {
       "description": "Diary Neg với màu sắc được đẩy lên và vùng tối được mở ra. Màu xanh lá và màu vàng nổi lên tươi tắn, sống động, màu đỏ vẫn giữ sắc đỏ thẫm, bầu trời xanh vẫn sáng lên và ngả về xanh lục lam, và da giữ được độ ấm. Cả khung hình được đẩy ấm lên một chút, vùng tối được nâng lên nên bóng râm dưới tán cây hiện ra màu xám dịu thay vì màu đen, còn những vùng sáng vẫn sáng và trong. Một lớp hạt nhẹ và mịn phủ lên mọi thứ: một bức ảnh thường ngày trong trẻo, hơi mềm, chỉ kèm một quầng sáng mờ và các góc tối đi rất nhẹ.",
@@ -185,8 +185,8 @@
       "guidance": "Những ngày nắng ngoài trời: đường phố, những bức tường đầy nắng, hoa, bạn bè ngoài trời. Hãy cho nó sáng hơn từ một phần ba đến một khẩu so với mức máy ảnh đề xuất; nếu thiếu sáng, màu sắc trở nên đục và vùng tối chuyển sang màu nâu phẳng lì."
     },
     "folio": {
-      "description": "Lost Summer Neg như một cuộn phim mùa hè thường ngày. Màu sắc trầm và hơi phai: bầu trời xanh trong nhạt đi gần thành màu xám dịu, mái tôn xanh chuyển sang xám xanh mòng két, mặt tiền cửa hàng màu đỏ ngả về đỏ son và bức tường hồng ngả về màu cá hồi, trong khi tường trắng vẫn sạch với chỉ một chút ấm. Các sắc độ mềm và đều, những bức tường sáng được giữ không bị chói và vùng tối được mở ra một chút, còn các đường viền và chi tiết nhỏ được làm mềm, với một lớp hạt nhẹ và mịn phủ lên mọi thứ. Một quầng sáng mờ nằm ở các mép sáng và các góc tối đi nhẹ nhàng.",
-      "guidance": "Những ngày hè thường nhật: đường phố, sinh hoạt, chuyến đi và bạn bè ngoài trời đủ sáng. Dưới nắng gắt giữa trưa và bầu trời sáng, tăng dải tương phản lên DR200 để giữ chi tiết vùng sáng nhất. Phơi sáng theo mức máy ảnh đề xuất hoặc tăng tối đa 2/3 stop; nếu thiếu sáng, màu dễ bị đục."
+      "description": "Lost Summer Neg phiên bản cuộn phim mùa hè hằng ngày, sắc nét và có lực hơn trước. Vùng râm sâu hơn, tường trắng lên sáng rõ, còn màu sắc thì dịu nhẹ: trời trong chuyển xanh teal pha xám dịu, mái nhà và tán lá xanh ngả nhẹ về teal, mặt nước xanh teal sâu hơn, còn sắc cam được ghìm lại để mặt tiền đỏ ngả sang đỏ son mà không bị chói. Đường nét và chi tiết mảnh dịu lại dưới lớp grain thô, có quầng sáng nhẹ ở viền sáng và tối nhẹ bốn góc.",
+      "guidance": "Những ngày hè thường nhật: dạo phố, đi việc vặt, đi chơi và chụp bạn bè ngoài trời khi sáng đẹp. Dưới nắng trưa gắt có trời sáng, hãy nâng dynamic range lên DR200 để giữ vùng sáng. Cứ đo sáng theo máy hoặc tăng sáng tối đa 2/3 stop; tối hơn mức đó màu sẽ dễ bị đục."
     },
     "cityneg": {
       "description": "Lost Summer Neg dành cho đèn flash trên một con phố thiếu sáng. Người được đèn flash chiếu tới nổi lên ấm và ánh vàng, trong khi con phố phía sau tối đi một bậc, và các góc tối dần như khi ánh flash không còn với tới. Màu đỏ vẫn đậm và sâu — vải, đèn lồng, biển hiệu — và hiệu ứng màu xanh mạnh giữ cho áo xanh và biển hiệu xanh đậm lại. Màu đen là đen thật, những vùng sáng nhất được kéo lùi nhiều nên áo trắng vẫn trắng dịu thay vì chói, và các đường viền vẫn sắc. Một lớp hạt nhẹ và mịn phủ lên mọi thứ, chỉ kèm một quầng sáng mờ ở các mép sáng.",
@@ -203,6 +203,150 @@
     "goldenterrace": {
       "description": "Terracotta Chrome dưới nắng trực tiếp, giữ độ sắc nét. Bầu trời và mặt biển lắng xuống thành màu xanh mòng két pha xám, tối hơn trước một chút, còn gạch, ngói và những bức tường màu vàng đất nổi lên đầy đặn và hơi ngả vàng óng trên nền đó. Xanh lá ngả màu ô liu và vẫn tối, màu đỏ vẫn rực rỡ, và bóng râm gần như đen với một chút ấm nâu. Vùng trắng lắng lại ở màu kem dịu và không bao giờ chói. Chi tiết sắc nét, với một lớp hạt nhẹ và mịn phủ khắp khung hình, các góc chỉ tối đi rất nhẹ.",
       "guidance": "Phố cổ, mái nhà, tường và mặt nước dưới nắng trực tiếp, đẹp nhất khi mặt trời xuống thấp. Một cánh cửa hay lớp sơn xanh dương sẽ ngả xám theo bầu trời, khung hình toàn cỏ sẽ ngả màu ô liu rất đậm, và công thức này chưa được tinh chỉnh cho khuôn mặt."
+    },
+    "morningbus": {
+      "description": "Butter Neg cho ban ngày, dành cho người đứng trong bóng râm khi bên ngoài trời nắng gắt — một chỗ ngồi trên xe buýt, một khung cửa, phía trong của ô cửa sổ. Toàn bộ bức ảnh được nâng sáng để khuôn mặt trong bóng râm sáng lên và ngả vàng óng, còn những vùng sáng nhất được giữ lại để ô cửa sổ hay chiếc áo trắng dừng ở màu kem chứ không cháy trắng. Tường và nhựa màu xám chuyển sang màu be ấm, xanh dương dịu đi về phía xám, và vùng tối vẫn đủ tối để giữ khung hình. Ảnh mềm dưới một lớp hạt nhẹ và mịn, với một quầng sáng mờ quanh những rìa sáng nhất. Nếu Midnight Club 100 dùng màu phim này cho khuôn mặt được đèn máy ảnh chiếu sáng vào ban đêm, thì đây là mặt ban ngày của nó.",
+      "guidance": "Người trong bóng râm thoáng hoặc trước một ô cửa sổ sáng vào ngày nắng. Công thức này làm sáng mọi thứ, nên một khung hình vốn đã sáng có thể trông nhạt, và một bức tường trắng sẽ không còn trắng."
+    },
+    "lastexit": {
+      "description": "Olive Neg sau khi trời tối, dành cho những người mặc đồ trắng dưới ánh đèn của một đường hầm, một bãi đỗ xe hay một lối đi ngầm. Toàn bộ bức ảnh được hạ tối, nên tường, mặt đường và các góc tối chìm vào màu xanh chai thẫm và màu đen khép lại, trong khi chiếc áo sơ mi trắng hay chiếc váy cưới vẫn sáng lên giữa nền tối và dừng ở màu kem nhạt. Khuôn mặt vẫn ấm và ngả vàng óng trên nền xanh, lớp sơn vàng và vạch kẻ đường vẫn giữ màu, còn đèn và đèn pha ô tô mang một quầng sáng ấm. Hạt phim mịn nhưng thấy rõ, và các góc tối dần như mép của một khung phim. Nếu Underpass 400 mở căn phòng thành một màu xanh quanh một khuôn mặt, thì công thức này giữ bóng tối sát quanh hai người.",
+      "guidance": "Người mặc đồ trắng hoặc màu sáng dưới ánh đèn của đường hầm, bãi đỗ xe hay lối đi ngầm vào ban đêm. Công thức này hạ tối toàn bộ bức ảnh khá nhiều, nên một khung hình vốn đã tối sẽ chìm vào màu đen, và vào ban ngày khuôn mặt sẽ tối và ngả xám ô liu. Màu đen vẫn còn ánh xanh, và một bức tường xám sẽ ngả xám xanh chứ không thành màu xanh mòng két đậm mà chính ánh đèn có thể tạo ra."
+    },
+    "holidayroll": {
+      "description": "Amber Neg với màu sắc đậm đà như cuộn phim đi chơi vừa lấy ở tiệm về: xanh lá sâu và hơi ngả ô liu, bầu trời trầm xuống, màu trắng ngả kem, còn gương mặt thì được giữ dịu bớt độ ấm. Vùng đen lên đen thật sự. Kèm grain mịn nhẹ và quầng sáng quanh những điểm sáng.",
+      "guidance": "Nắng đẹp, chụp người ngoài trời, sân vườn, du lịch. Dưới đèn vàng trong nhà, cả căn phòng sẽ ngả hổ phách nhưng gương mặt vẫn giữ gần màu tự nhiên."
+    },
+    "matinee": {
+      "description": "Daylight Cine với trọn vẹn độ dày màu: vẫn là chất màu sạch và hơi ấm như Summer Chrome, nhưng giữ trọn chiều sâu và độ đậm đà. Bầu trời sâu hơn, tán lá xanh dày hơn, shadow xuống tối rõ ràng và những điểm sáng tỏa nhẹ quầng sáng.",
+      "guidance": "Màu chụp hằng ngày cho ban ngày: đường phố, con người, những chuyến đi. Rất đáng thử đầu tiên nếu bạn thấy Summer Chrome hơi nhạt."
+    },
+    "gardenparty": {
+      "description": "Rose Neg dành cho chụp chân dung, nay đã có độ sâu và sức nặng hơn. Da giữ được vẻ mềm mại, hồng hào và không bị ám màu mạnh; khu vườn phía sau lên xanh mướt và trang phục vẫn giữ đúng màu. Shadow mở thoáng nhưng không còn bị xám đục.",
+      "guidance": "Chụp người dưới ánh sáng ban ngày dịu nhẹ: bàn ngoài trời, bên cửa sổ, trong bóng râm thoáng. Lựa chọn an toàn nhất cho màu da."
+    },
+    "sunroom": {
+      "description": "Pollen Neg vào một buổi chiều nắng rực: ánh nắng vàng tràn khắp khung hình, lá cây tươi sắc xanh chanh nổi trên nền trời xanh sâu trong vắt. Tường và vỉa hè đều rực nắng, còn gương mặt được giảm bớt sắc vàng để không bị ám.",
+      "guidance": "Ngày nắng sáng, tường vàng, bãi biển, bữa trưa ngoài trời. Chụp trong nhà dưới đèn vàng sẽ bị quá vàng."
+    },
+    "shelfprint": {
+      "description": "Toffee Neg như tấm ảnh in để lâu trên kệ đầy nắng: sắc hổ phách phủ ở phần giữa ảnh, màu nâu sô-cô-la trong vùng tối và sắc kem ở vùng sáng. Lá cây ngả vàng đất, màu đỏ nghiêng sang cam, còn bầu trời chuyển xanh teal phai dịu nổi trên nền ấm áp.",
+      "guidance": "Phố cổ, không gian trong nhà có nắng, mùa thu, mọi thứ có màu nâu, gạch hay gỗ. Cánh đồng xanh sẽ ngả sang màu kaki — và đó chính là chất riêng của nó."
+    },
+    "postcard": {
+      "description": "Chrome Slide rực rỡ như tấm phim slide đặt trên bàn đèn: trời xanh sâu, màu trắng sạch, shadow đen sắc nét và mọi màu sắc đều lên hết cỡ. Đỏ và vàng rất nổi, xanh lá trầm và đậm đà.",
+      "guidance": "Ngày trời trong, du lịch, kiến trúc, biển hiệu và mảng màu sơn. Độ tương phản rất mạnh: gương mặt khuất nửa trong bóng râm sẽ dễ bị tối hẳn phần đó."
+    },
+    "monsoongreen": {
+      "description": "Verdant sau cơn mưa: màu xanh lá sâu và trầm thay vì chói sáng, bầu trời xanh mát trong trẻo, màu trắng sạch. Cây cối trông có sức nặng, còn phần còn lại của bức ảnh vẫn giữ màu trung thực.",
+      "guidance": "Rừng cây, sân vườn, đồi núi, cánh đồng lúa, phố ướt có hàng cây. Không có nhiều điểm nhấn nếu khung hình chẳng có màu xanh lá."
+    },
+    "rooftiles": {
+      "description": "Terracotta Chrome dưới nắng gắt: ngói đỏ, gạch và sắc vàng đất lên hết lực trên nền bầu trời được kéo xuống xanh teal đậm. Vùng trắng sáng rõ, bóng râm gần như đen hẳn.",
+      "guidance": "Mái nhà, tường cũ, khu chợ, nắng chiếu lên đá ấm màu. Cỏ sẽ ngả hơi vàng; còn gương mặt thì được giảm bớt độ ấm để trông tự nhiên hơn."
+    },
+    "backlot": {
+      "description": "Tungsten Cine lên màu như một cảnh phim điện ảnh: vùng tối và phần giữa khung hình ngả xanh teal, ánh đèn và màu da giữ nét ấm, quanh mỗi ngọn đèn đều có quầng sáng đỏ. Grain thô, tối nhẹ bốn góc.",
+      "guidance": "Đường phố về đêm, biển hiệu, mặt tiền cửa hàng, ô cửa sáng đèn. Chụp ban ngày cả khung hình sẽ ngả xanh cyan kèm mây hồng — cũng là một kiểu màu hay nhưng không tự nhiên."
+    },
+    "lanternstreet": {
+      "description": "Lantern Neg giữ nguyên độ sâu của bóng đêm: con phố xanh teal đậm, còn từng ngọn đèn, biển hiệu và gương mặt bắt sáng đều rực sắc hổ phách nổi bật trên nền đó. Đèn có vệt flare, grain thô.",
+      "guidance": "Phố đêm, hàng quán, đèn lồng, đèn hậu xe. Ban ngày nó sẽ nhuộm tường trắng thành xanh lá, nên chỉ nên dùng buổi tối."
+    },
+    "afterhours": {
+      "description": "Ink Neg vào giờ sau khi mặt trời lặn: sắc xanh đậm phủ qua vùng tối và phần giữa khung hình, bầu trời chuyển xanh sâu, còn những gì vẫn sáng đèn thì giữ nét ấm áp. Vùng đen rất sâu và đặc.",
+      "guidance": "Blue hour, trời mưa, bến cảng, phố xá lúc chạng vạng. Màu xanh lá sẽ bị kéo tối về xanh đen, nên không hợp chụp công viên giữa trưa."
+    },
+    "thunderhead": {
+      "description": "Scarlet Mono tương phản mạnh: bầu trời đen và mây trắng như gắn kính lọc đỏ, màu da sáng rõ, vùng đen sâu thẳm và lớp grain thô nhìn thấy rõ.",
+      "guidance": "Bầu trời, kiến trúc, đường phố dưới nắng gắt. Shadow khép rất sâu, nên hãy đo sáng vào vùng sáng."
+    },
+    "flamingo": {
+      "description": "Bờ biển nhiệt đới lúc hoàng hôn với màu sắc được đẩy lên rực rỡ: hồng đậm và vàng óng trên bầu trời, sắc tím hồng trên mây, biển xanh teal sâu thẳm và sắc xanh trong vùng tối. Biển hiệu sáng đèn vẫn giữ đúng màu, đèn sáng có quầng mềm nhẹ, còn gương mặt vẫn ấm áp mà không bị ngả cam. Nếu Dusk 400 giữ giờ sau hoàng hôn thật dịu, thì công thức này làm nó nổi bật hẳn lên.",
+      "guidance": "Hoàng hôn, bãi biển, hàng dừa và biển hiệu lúc chạng vạng. Dưới nắng trưa gắt, bầu trời nhạt dễ chuyển trắng hồng, nên hãy dành cho lúc nắng xế và sau đó."
+    },
+    "linen": {
+      "description": "Memoir Chrome được làm dịu lại để chụp người ban ngày. Tông ảnh thoáng và nhẹ nhàng, vùng râm được nâng sáng nhẹ, vùng sáng giữ sạch sẽ, màu sắc xung quanh đều trầm lại chỉ riêng gương mặt ấm áp tự nhiên — sắc vàng và cam được ghìm bớt để da không bao giờ bị xỉn vàng. Lớp grain mịn nhẹ phủ khắp ảnh, kèm quầng sáng mảnh ở các viền sáng.",
+      "guidance": "Chân dung và chụp hằng ngày ban ngày, đẹp nhất khi ánh sáng dịu hoặc trong bóng râm thoáng. Dưới nắng trưa gắt ảnh sẽ hơi sáng và mỏng."
+    },
+    "weekend": {
+      "description": "Memoir Chrome kiểu cuộn phim chân dung ấm áp, mịn như kem. Vùng râm được nâng lên thành lớp matte dịu nhẹ, phần giữa ảnh sáng rõ và màu trắng ngả kem mềm mại. Da lên ấm và đều màu nhờ sắc vàng được kéo bớt lại, khiến xanh lá trầm xuống hơi ngả ô liu còn bầu trời xanh giữ vẻ dịu mắt, trên nền grain mịn.",
+      "guidance": "Chụp người ngoài trời và những ngày du lịch khi ánh sáng đẹp. Công thức đã thêm sẵn chút độ sáng, nên bạn cứ đo sáng theo máy là được."
+    },
+    "snapshot": {
+      "description": "Memoir Chrome kiểu cuộn phim tiệm ảnh đậm đà, bắt mắt. Vùng tối sâu và đặc, màu sắc đẩy mạnh với sắc cam rực và sắc vàng được ghìm lại, đường nét vẫn sắc trên nền grain thô — giống hệt một ngày nắng đẹp được rửa ở tiệm ảnh đầu phố.",
+      "guidance": "Ngày nắng sáng, đường phố và những khung hình nhiều màu sắc. Khi thiếu sáng vùng tối sẽ khép nhanh, nên hãy tăng sáng nhẹ một chút."
+    },
+    "heatwave": {
+      "description": "Memoir Chrome giữa cái nắng oi ả. Một lớp ánh ấm đỏ vàng phủ khắp khung hình, shadow sâu còn vùng sáng dịu lại, xanh teal trầm hơn trong khi sắc cam rực lên, khiến con phố mùa hè trông nóng đúng như cảm giác thật. Lớp grain mịn phủ đều khắp ảnh.",
+      "guidance": "Phố mùa hè, du lịch và buổi chiều nắng vàng. Ngày trời xám ảnh sẽ dễ ngả nâu, nên cứ để dành cho hôm có nắng."
+    },
+    "siesta": {
+      "description": "Lost Summer Neg sáng và có chút sương mờ, cả bức ảnh được nâng lên thành ánh nắng ấm áp, thoáng đãng. Cam và đỏ vẫn đậm, vùng râm mở thoáng, chi tiết dịu lại và phủ đầy lớp grain thô, như tấm ảnh du lịch để quên ngoài nắng.",
+      "guidance": "Bãi biển, hồ nước và đường phố dưới nắng gắt. Khi trời âm u ảnh dễ bị nhạt, nên hãy để dành cho những ngày nắng sáng."
+    },
+    "augustroll": {
+      "description": "Lost Summer Neg như cuộn phim cuối cùng của mùa hè. Tông ảnh ấm áp, sắc cam và đất nung lên đậm đà đối lập với mặt nước và bầu trời xanh teal, shadow mở thoáng và màu trắng sạch sẽ, phủ thêm lớp grain mịn.",
+      "guidance": "Phố mùa hè, khu phố cổ và du lịch khi ánh sáng đẹp."
+    },
+    "fogline": {
+      "description": "Lost Summer Neg dành cho những ngày sương mù mùa đông trong thành phố. Vùng đen khép sâu, bầu trời trắng như giấy, gần như mọi màu sắc đều rút đi chỉ chừa lại vài điểm ấm: đèn xe màu cam, vết gỉ sét và ánh đèn cửa hàng nổi lên trên nền thép xanh teal lạnh. Xanh lá ngả màu xô thơm, vàng chuyển màu kaki, và mỗi ngọn đèn đều có quầng sáng dịu trên nền grain mịn.",
+      "guidance": "Ngày sương mù hoặc trời xám trong thành phố: đường phố, bờ sông, đường ray và ánh đèn. Trời nắng xanh trong sẽ khiến ảnh hơi nặng và tối, nên hãy để dành cho ngày trời âm u."
+    },
+    "pocketstreet": {
+      "description": "Street Standard ở độ đậm nhất, dành cho phố phường lúc đủ sáng. Vàng và xanh lá bị kìm hẳn lại, còn cam, đỏ và làn da vẫn nổi rõ, cả con phố trầm xuống và hơi lạnh. Một đường cong chữ S mạnh kéo vùng tối xuống đen sâu, hơi lạnh, phần giữa sáng lên, các đường nét sắc gọn, không có hạt phim.",
+      "guidance": "Phố xá ban ngày, nhà cửa và người qua lại. Vùng tối đậm sẽ dễ bị bệt khi thiếu sáng, nên tăng sáng một chút khi chụp trong nhà hoặc buổi tối."
+    },
+    "sundayportrait": {
+      "description": "Cream Neg nguyên bản, phù hợp với chụp người. Vùng tối là một lớp mờ dịu, vùng sáng ngả kem, làn da dịu lại thành màu đào mà không đậm màu thêm, môi vẫn giữ sắc san hô. Đường nét hơi mềm, có lớp hạt mịn trên khung hình và bốn góc tối nhẹ, để mắt người xem dừng lại ở khuôn mặt.",
+      "guidance": "Chân dung dưới ánh sáng dịu hoặc ánh vàng: cạnh cửa sổ, dưới đèn, trong bóng râm, ảnh selfie. Dưới nắng gắt buổi trưa vùng tối mờ dễ trông bệt, nên tìm chỗ có bóng râm."
+    },
+    "daytrip": {
+      "description": "Day Trip Neg nguyên bản, phù hợp với những ngày đi chơi nắng đẹp. Sắc xanh lá trong và tươi, mặt nước màu ngọc bích, làn da vẫn ấm. Vùng sáng được nâng lên để lá và mặt nước dưới nắng ánh lên, đường nét sắc nét và hạt mịn, như bản scan của một cuộn phim đẹp.",
+      "guidance": "Ngày nắng ngoài trời: cây cối, sông, hồ, biển, mọi người trong chuyến đi. Dưới trời âm u xám vẫn dùng được nhưng ảnh sẽ mềm hơn, nên đẹp nhất là khi có nắng."
+    },
+    "aciddusk": {
+      "description": "Hoàng hôn và đêm được đẩy màu như một cuộn phim tráng sai. Bầu trời quang chuyển từ xanh sang tím và hồng, đèn đường và đèn xe ngả cam và tỏa sáng, còn vùng tối gần như đen hẳn, pha chút xanh lạnh. Một lớp hạt phim rõ nét, có màu phủ khắp khung hình, và các nguồn sáng mạnh để lại một vệt ngắn sang ngang, khiến bức ảnh như được bắt lại khi đang chuyển động.",
+      "guidance": "Sau hoàng hôn và về đêm, khi có đèn trong khung hình: một con phố, khu hội chợ, đèn xe trên đường. Phù hợp với những tấm chụp chậm khi đang di chuyển; dưới ánh sáng ban ngày đều, màu sẽ trở nên gắt."
+    },
+    "bluehour": {
+      "description": "Những phút ngay sau hoàng hôn, được giữ lại lâu hơn. Bầu trời chuyển tím và tím nhạt, có một dải hồng gần đường chân trời; sông hay biển cũng mang sắc tím ấy, còn mặt đất lặng lẽ chìm vào bóng tối. Đèn đường và ô cửa sổ vẫn giữ chút ánh ấm giữa khung cảnh lạnh, dưới một lớp hạt phim mịn.",
+      "guidance": "Ngay sau hoàng hôn cho đến khi trời gần tối hẳn: một ô cửa sổ, con đường, biển, thành phố nhìn từ trên cao. Dưới ánh sáng ban ngày, mọi thứ sẽ ngả xanh."
+    },
+    "petalpop": {
+      "description": "Y2K Pop Neg nguyên bản, phù hợp với những ngày nắng và ảnh chụp flash. Màu sắc đậm và trong, bầu trời xanh sâu, làn da ấm và tươi. Mỗi tấm ảnh đều có hoa dọc hai cạnh dài, được in sẵn trên cuộn phim trước khi bạn chụp: một trong mười hai mẫu, được chọn sẵn cho bạn, và bạn chỉ thấy sau khi chụp.",
+      "guidance": "Ngày nắng đi chơi, bạn bè, dã ngoại, kỳ nghỉ và chụp flash buổi tối: bất cứ khung cảnh nào có màu sắc. Hoa hiện rõ nhất trên nền tối hơn và nhạt đi trên nền trời sáng, nên khi muốn hoa thật rực rỡ, hãy để một chút bóng râm hoặc cây xanh dọc hai cạnh ảnh."
+    },
+    "doodlepop": {
+      "description": "Y2K Pop Neg nguyên bản, phù hợp với những ngày nắng, những buổi tối đi chơi và ảnh chụp flash. Màu sắc đậm và trong, bầu trời xanh sâu, làn da ấm và tươi. Mỗi tấm ảnh đều có hình vẽ tay dọc hai cạnh dài, ngôi sao, trái tim, lấp lánh và nét nguệch ngoạc được in sẵn trên cuộn phim trước khi bạn chụp: một trong mười hai mẫu, được chọn sẵn cho bạn, và bạn chỉ thấy sau khi chụp.",
+      "guidance": "Bạn bè, những buổi tối đi chơi, tiệc tùng và chụp flash: bất cứ khung cảnh nào có năng lượng. Hình vẽ sáng rõ nhất trên nền tối hơn và nhạt đi trên nền trời sáng, nên khi muốn chúng thật rực rỡ, hãy để một chút bóng râm dọc hai cạnh ảnh."
+    },
+    "acid-clear": {
+      "description": "Acid Dusk 400 bỏ đi quầng sáng và vệt sáng. Màu vẫn được đẩy y như vậy: bầu trời chuyển từ xanh sang tím và hồng, đèn ngả cam, vùng tối gần như đen hẳn và pha chút xanh lạnh, cùng lớp hạt phim có màu. Nhưng đèn mạnh và vùng sáng gắt vẫn sạch, không bị loang trắng.",
+      "guidance": "Phù hợp với hoàng hôn và ban đêm có nguồn sáng mạnh trong khung hình: biển hiệu neon, cửa kính tiệm, bầu trời rực lúc mặt trời lặn. Muốn đèn tỏa sáng và để lại vệt thì chọn Acid Dusk 400."
+    },
+    "fondergreen": {
+      "description": "Cream Neg chỉnh cho trong trẻo và hơi mát, như một tấm ảnh chụp thường ngày. Màu xanh lá tươi và sáng lên, màu vàng ngả sang vàng óng, vùng tối sâu nhất hơi ngả xanh mòng két, vùng trắng vẫn sạch, cùng lớp hạt mịn và bốn góc chỉ tối đi một chút.",
+      "guidance": "Ánh sáng ban ngày có chút xanh lá hay vàng: con phố nhiều cây, công viên, khu chợ, một bức tường sơn màu, bạn bè đi chơi. Dưới ánh đèn vàng ảnh sẽ hơi lạnh, nên khi ở trong nhà hãy chọn Fonder Gold 200."
+    },
+    "fondergold": {
+      "description": "Cream Neg chỉnh cho mềm và ấm. Vùng trắng ngả kem, màu xanh lá dịu lại và hơi ngả ô liu, màu đỏ ngả sang san hô, bốn góc tối hơn một chút, để căn phòng, bàn ăn hay khuôn mặt hoà vào một tông ấm dịu dưới lớp hạt mịn.",
+      "guidance": "Ánh sáng ấm thường ngày: quán cà phê, căn phòng dưới ánh đèn, nắng cuối chiều, bạn bè quanh bàn. Trong bóng râm lạnh ngả xanh ảnh dễ bị đục, nên tìm chỗ có nắng hoặc ánh đèn."
+    },
+    "xmas-26": {
+      "description": "Ánh đèn Giáng sinh đúng như cách phim nhựa lưu giữ: mỗi bóng đèn đều tỏa quầng vàng ấm và lóe tia sao nhỏ, trong khi màn đêm xung quanh giữ trọn sắc xanh mùa đông sâu thẳm. Sắc đỏ và xanh lá thông tách bạch rõ ràng chứ không bị bệt vào nhau, màu da vẫn giữ được nét ấm áp dưới ánh đèn, còn hạt grain thì mịn màng. Tuyết và tường trắng vẫn giữ nguyên sắc trắng tinh khôi, để sáng hôm sau nhìn lại vẫn đậm chất mùa đông.",
+      "guidance": "Đèn dây trang trí, ánh nến, khung cửa kính tiệm phố và tuyết khi trời tối. Dưới nắng gắt, hiệu ứng quầng sáng sẽ lan rộng trên tuyết và tường trắng, nên hãy dành công thức này cho buổi tối nhé."
+    },
+    "harbour-chrome": {
+      "description": "Water and sky come back as the hardest things in the frame: the sky deepening toward the top, cyans with an edge on them, whites left where they fell and the shadows given up without argument. Where Ha Noi Chrome reads this film flat at DR400, this reads it as a slide — DR200 with highlights +1 and shadows +2, saturation +2, both chrome controls strong so the saturated ends gain density instead of clipping, and the film's chroma ceiling opened from compress 6 to 4 so the boosted cyans have somewhere to go. Blue is held back two points at 5200 K instead of five. Clarity +2, sharpness +1, vignette 20.",
+      "guidance": "Sun on water, and daylight hard enough to survive being made harder. It has nothing to give a white overcast sky — that is what Ha Noi Chrome is for."
+    },
+    "pastel-push": {
+      "description": "The same chalk-pale palette taken two stops further: contrast where Pastel 100 has none, grain over the whole frame, and blacks that finally close under it. Highlights +2 and shadows +3 on DR100 against that recipe's -2 and -2, saturation +3 so the little colour this film leaves standing comes back up without changing which bands it drained, drift +2 to strengthen the pink it lays across the highlights, and the chroma ceiling opened from compress 6 to 4. The grain is the recipe's own, weak and large, and halation 30 puts a bloom on the bright end. White balance is untouched at 5700 K: the palette is the point.",
+      "guidance": "Flat light you want to make something of. Not for a gentle portrait — this is a large grain and it lands on skin."
+    },
+    "slate-noir": {
+      "description": "Hard grey weather: a white sky with nothing in it, black road, corners closing in, and concrete, cloth and leaf all reduced to texture. Painted signs and skin are the only things left holding colour, skin being the one band this film protects. DR100 with highlights +2 and shadows +3 where Slate 100 sits open at DR400, saturation -4, and the film's chroma ceiling pulled from 0.221 down to 0.144 at compress 10 — which is what takes the rest of the frame to grey, the saturation control alone not being enough. Clarity +3 and sharpness +1 for the surfaces, vignette 35, halation 10.",
+      "guidance": "Weather with no sun in it, and subjects that survive being reduced to shape. It wastes a scene that was carrying its colour."
     }
   },
   "films": {
@@ -241,6 +385,14 @@
     "lost-summer-neg": "Một cuộn phim âm bản cứng và khô, như một tấm ảnh in mùa hè đã phai màu nhưng vẫn giữ được độ gắt: độ tương phản dốc, nên vùng tối khép lại thật sâu và vùng sáng lên sạch, còn màu sắc rút khỏi những màu nhạt, xỉn trong khi những màu đậm vẫn giữ được phần lớn sức nặng. Các sắc màu dịch chuyển chứ không chỉ nhạt đi. Màu đỏ ngả về phía cam và trông như màu gạch, màu vàng nghiêng về phía cam, màu xanh lá chuyển sang xanh mòng két, còn màu xanh lục lam ngả về xanh dương và là màu duy nhất giữ trọn độ đậm. Xanh dương ngả về xanh lục lam và sáng lên, nên bầu trời vẫn nhạt và thoáng. Vùng tối mất màu với một chút sắc xanh mòng két, còn những vùng sáng nhất ấm lên nhẹ về phía màu hồng đào. Da giữ được nhiều màu hơn mọi thứ xung quanh.",
     "olive-neg": "Cuộn phim âm bản ban đêm được in dưới ánh đèn tuýp chập chờn: một màu xanh lá nằm ở vùng tối và vùng giữa của khung hình, nên tường xám, gạch men và sàn nhà chuyển sang màu xanh chai thẫm, còn những phần sáng nhất vẫn là màu kem nhạt phảng phất xanh. Làn da không chạy theo căn phòng mà ngả sang vàng và vàng ô liu óng ánh, một quầng ấm giữa nền xanh, và ngay cả khuôn mặt trong bóng râm vẫn giữ sắc vàng thay vì xám đi. Vải và gỗ màu nâu vẫn giữ độ đậm và ngả về ô liu, màu đỏ ngả về cam, còn xanh dương và tím được làm dịu gần như biến mất. Vùng tối nhất vẫn sâu và pha chút xanh lá, cả bức ảnh mềm và hơi phẳng, như một cảnh phim được chiếu sáng từ trần nhà. Nếu Verdant làm cây lá xanh hơn và Butter Neg ấm về phía vàng, thì cuộn này làm căn phòng xanh lại và con người ánh vàng.",
     "kiosk-neg": "Như một cuộn phim chụp bằng máy ảnh bỏ túi, được tráng và quét ở tiệm ảnh góc phố: vùng tối ngả xanh lá, còn vùng sáng vẫn trắng trong. Màu đỏ đậm đà, xanh dương ngả xanh ngọc, còn xanh lá và tím được làm dịu, khiến một tấm biển hay chiếc áo đỏ trở thành điểm nổi bật nhất trong ảnh. Da được nâng sáng nhẹ và giữ gần với màu tự nhiên. Màu phim này dành cho những tấm ảnh chụp người bằng đèn flash ở cự ly gần.",
-    "terracotta-chrome": "Một loại slide film dành cho những khu phố cổ dưới nắng gắt, nơi sắc xanh được rút bớt để nhường chỗ cho những gam màu ấm. Bầu trời và mặt biển từ xanh chuyển sang xám teal nhẹ và tối hơn một chút, trong khi gạch, mái ngói và những bức tường màu đất son vẫn giữ được độ đậm và ngả vàng nhẹ. Màu xanh lá chuyển sang olive và giữ độ tối, còn đỏ và magenta vẫn giữ được sức nặng. Những vùng tối khép lại gần như thành đen, pha chút ấm nâu rất nhẹ, còn màu trắng dịu xuống thành kem thay vì bị chói. Cửa xanh hay những mảng sơn xanh cũng sẽ ngả xám giống như bầu trời."
+    "terracotta-chrome": "Một loại slide film dành cho những khu phố cổ dưới nắng gắt, nơi sắc xanh được rút bớt để nhường chỗ cho những gam màu ấm. Bầu trời và mặt biển từ xanh chuyển sang xám teal nhẹ và tối hơn một chút, trong khi gạch, mái ngói và những bức tường màu đất son vẫn giữ được độ đậm và ngả vàng nhẹ. Màu xanh lá chuyển sang olive và giữ độ tối, còn đỏ và magenta vẫn giữ được sức nặng. Những vùng tối khép lại gần như thành đen, pha chút ấm nâu rất nhẹ, còn màu trắng dịu xuống thành kem thay vì bị chói. Cửa xanh hay những mảng sơn xanh cũng sẽ ngả xám giống như bầu trời.",
+    "pollen-neg": "Như ảnh âm bản được in giữa buổi chiều đầy nắng: sắc vàng phấn hoa phủ khắp khung hình, khiến vỉa hè, tường và mặt nước như ngập nắng. Cây lá mang màu xanh chanh tươi thay vì xanh thẫm. Vàng và cam đậm hơn, đỏ ngả cam, còn bầu trời chuyển xanh dương trong và sâu, nổi bật giữa các sắc ấm. Da vàng óng như được nắng chiếu. Vùng tối vẫn giữ chi tiết, tổng thể tươi sáng với độ tương phản vừa đủ. Nếu Butter Neg thiên vàng ấm và Olive Neg làm căn phòng ngả xanh, màu phim này khiến cả ngày như bừng nắng.",
+    "toffee-neg": "Như một tấm ảnh in để trên kệ đầy nắng suốt nhiều năm: sắc hổ phách thấm vào vùng trung gian, vùng tối chuyển nâu sô-cô-la đậm, còn vùng sáng nhất mang màu kem ấm. Cây lá ngả vàng đất và kaki, đỏ chuyển cam, còn cam và vàng óng lên như kẹo bơ. Xanh dương không phai thành xám; bầu trời chuyển xanh ngọc trầm, tạo tương phản với những sắc ấm xung quanh. Da vẫn vàng ấm mà không ngả cam. Tổng thể mềm mại, hơi phai ở vùng sáng nhưng đậm màu ở vùng tối. Nếu Amber Neg làm ấm ánh sáng, màu phim này làm ấm cả tấm ảnh.",
+    "lantern-neg": "Màu phim âm bản ban đêm dành cho ánh đèn: sắc xanh ngọc thẫm phủ khắp vùng tối và trung gian, khiến tường, đường phố và cây lá mang màu mặt kênh lúc chạng vạng. Trên nền ấy, đèn, biển hiệu và những đường viền bắt nắng rực lên sắc hổ phách. Đỏ ngả cam, còn cam bừng sáng, khiến mặt tiền cửa hàng và đèn hậu xe như những chiếc đèn lồng giữa nền xanh. Da không ngả xanh theo căn phòng mà giữ sắc vàng ấm, giúp khuôn mặt sáng nổi bật giữa con phố lạnh. Tím và hồng tím được giảm gần hết. Tổng thể mềm và hơi ít tương phản, như một cảnh phim chỉ dùng ánh sáng đường phố. Nếu Tungsten Cine chỉ phảng phất xanh ngọc và cam, màu phim này dùng hai sắc ấy làm chủ đạo cho cả khung hình.",
+    "ink-neg": "Sắc lạnh sau hoàng hôn được thể hiện thật đậm: màu mực xanh đen phủ khắp vùng tối và trung gian, khiến đường phố, mặt nước và cây lá mang màu mực bút máy. Ánh sáng cuối ngày trên tường và mây vẫn giữ sắc kem ấm. Bầu trời xanh thẫm mà không chói kiểu neon; xanh lục lam chuyển xanh dương, xanh lá sẫm dần thành xanh đen. Đỏ và cam giữ độ rực và ngả ấm hơn, như những đốm lửa duy nhất trong khung hình. Khuôn mặt bắt sáng vẫn vàng ấm trên nền xanh. Vùng tối sâu, đậm và tổng thể có độ tương phản rõ. Nếu Nightshade nhuộm vùng tối và nhấn sắc tím, màu phim này phủ màu mực lên cả khung hình.",
+    "street-standard": "Cuộn phim đường phố, kiểu màu mà một chiếc máy ảnh nhỏ cho ra ảnh của chính nó, được đẩy lên cho thấy rõ. Màu vàng bị kéo xuống mạnh và ngả về cam, xanh lá và xanh lơ trầm lại, xanh dương và tím nhạt gần như xám, còn màu cam giữ trọn độ đậm, nên biển hiệu, ánh đèn và làn da nổi bật trên nền phố dịu và hơi lạnh. Vùng tối sâu hơn và phủ một chút ánh xám xanh, phần giữa trông đậm và rõ hơn.",
+    "cream-neg": "Phù hợp với chụp người, được đo từ những bức chân dung thật chứ không chỉnh tay. Vùng tối được nâng lên thành một lớp mờ dịu, vùng sáng ngả màu kem, vùng tối có chút ánh xanh lơ. Làn da chuyển từ hồng sang màu đào dịu mà không đậm màu thêm, nên khuôn mặt dưới đèn vàng hay trong bóng râm vẫn đều và trong, còn môi vẫn giữ sắc san hô.",
+    "day-trip-neg": "Được đo từ những bản scan thật của một cuộn phim màu phổ thông chụp trong một chuyến đi ngày nắng. Sắc xanh lá trong và tươi, ngả xanh lơ trong bóng râm và vàng-xanh ở chỗ nắng chiếu, mặt nước chuyển màu ngọc bích. Vùng tối được nâng nhẹ với chút ánh xanh lơ, làn da giữ màu đào ấm, và những chiếc lá sáng nhất vẫn giữ được độ bóng.",
+    "petal-pop-neg": "Một cuộn phim màu tươi sáng, rực rỡ, có sticker được in sẵn dọc hai cạnh dài của mỗi khung hình, mỗi công thức một bộ khác nhau, nên mỗi tấm ảnh mang một mẫu trong bộ đó mà bạn chỉ thấy sau khi chụp. Đỏ, hồng và xanh dương lên màu đậm, bầu trời xanh trong và sâu, lá cây vẫn tươi, còn làn da giữ được vẻ ấm và sạch dưới nắng lẫn dưới đèn flash. Trên nền trời sáng, sticker nhạt đi và mờ ảo; trên nền tối, sticker hiện lên rực rỡ."
   }
 }

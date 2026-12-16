@@ -13,9 +13,18 @@ PATH: "No look <NNNN>.JPG" beside "<Recipe Name>[ on Roll] <NNNN>.JPG" exports o
 It builds the app's FilmKit package with tools/siterender/ added (the anatomy pairs are real
 renders through the app's own graph, never CSS), converts the app's bundled samples, and
 strips EXIF/XMP from every output. Build and --check need only this repository.
+
+--keep-photos refreshes the recipes, films and their in-app samples only (the hero, scene strip
+and anatomy renders stay as they are), so the owner's exports are not needed. With it:
+  --shipped DIR    the app's resources as its App Store build has them (a `git archive` of the
+                   release commit's App/Resources/LookMetadata and Characters). A recipe or film
+                   in --filmcam but not here is marked incoming: "Coming soon".
+  --drops FILE|URL the recipe drop manifest, the live one the app reads by default. A drop whose
+                   `released` date is still ahead is marked incoming with that date.
 Needs swift, sips, ffmpeg and exiftool for --sync; only the standard library otherwise.
 """
 import csv
+import datetime
 import html
 import json
 import re
@@ -23,6 +32,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
 from build_home import (FORBIDDEN as HOME_FORBIDDEN, APP_BANNER_HEAD, BuildError, app_banner_html,
@@ -40,6 +50,10 @@ FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 # The homepage's list, plus names the recipe exports brushed against. The two custom-recipe
 # frames ship as "FC200" and "ClassicNeg" (the owner's display names); the full names never do.
 FORBIDDEN = HOME_FORBIDDEN + ["fujicolor", "classic negative", "gold max"]
+# The app's own coined names that contain a listed phrase, published as they are: only the
+# whole name passes, so "Gold 200" alone is still refused.
+ALLOWED_NAMES = ["fonder gold 200"]
+DROPS_URL = "https://trunghai298.github.io/fonder-drops/drops/recipes.json"   # the app's RecipeDropManifestURL
 
 # ---------------------------------------------------------------------------- sync
 
@@ -195,6 +209,73 @@ def carried_scene(recipes, old):
     return old.get("scene", [])
 
 
+def flag(argv, name):
+    for i, a in enumerate(argv):
+        if a == name and i + 1 < len(argv):
+            return argv[i + 1]
+    return None
+
+
+def resource_ids(root, kind):
+    d = Path(root).expanduser() / "App/Resources" / kind
+    if not d.is_dir():
+        raise BuildError(f"{d} is missing")
+    return {f.stem for f in d.glob("*.json")}
+
+
+def load_drops(argv):
+    """The recipe drop manifest: a file, a URL, or by default the live one the app reads."""
+    src = flag(argv, "--drops") or DROPS_URL
+    if src.startswith("https://"):
+        with urllib.request.urlopen(src, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))["recipes"]
+    return json.loads(Path(src).expanduser().read_text(encoding="utf-8"))["recipes"]
+
+
+def drop_grain(text):
+    """A drop's grain, from its recipe text's `Grain: 50 / Large` line (none when absent)."""
+    m = re.search(r"^Grain:\s*(\d+)(?:\s*/\s*(\w+))?", text, re.M)
+    return {"strength": int(m.group(1)), "large": (m.group(2) or "").lower() == "large"} if m else {"strength": 0, "large": False}
+
+
+def drop_entries(drops, recipes, pal, filmcam, vi_looks, vi_films, today):
+    """Card records for the recipe drops. A drop carries no picture until an app release bundles
+    one; until then the app shows the first bundled recipe's sample on the same film, and so does
+    this site, saying whose it is (`borrowed`). A drop dated after `today` is incoming."""
+    out = []
+    for drop in drops:
+        film_id = drop["film"]
+        if film_id not in pal["names"]:
+            raise BuildError(f"drop {drop['id']!r} names film {film_id!r}, which the app does not have")
+        film_meta = json.loads((filmcam / f"App/Resources/FilmMetadata/{film_id}.json").read_text(encoding="utf-8"))
+        entry = {
+            "id": drop["id"], "name": drop["name"], "drop": True,
+            "film": {"id": film_id, "name": pal["names"][film_id], "palette": pal["palettes"][film_id],
+                     "line": film_meta["description"]},
+            "description": drop.get("description", ""), "guidance": drop.get("guidance", ""),
+            "grain": drop_grain(drop["recipe"]),
+        }
+        sample = filmcam / f"App/Resources/Samples/{drop.get('sampleID', '')}.heic"
+        if drop.get("sampleID") and sample.exists():
+            heic_jpeg(sample, IMG / f"samples/{drop['id']}.jpg", 800, 62)
+        else:
+            lender = next((r for r in recipes if r["film"]["id"] == film_id), None)
+            if lender is None:
+                raise BuildError(f"drop {drop['id']!r} has no sample and no bundled recipe on {film_id!r} to borrow one from")
+            entry["borrowed"] = lender["id"]
+        if drop["released"] > today:
+            entry["incoming"] = drop["released"]
+        look_vi = drop.get("localized", {}).get("vi", {})
+        if not look_vi.get("description"):
+            print(f"  {drop['id']}: the drop has no Vietnamese; /vi/ shows its English until it does")
+        vi_looks[drop["id"]] = {"description": look_vi.get("description") or entry["description"],
+                                "guidance": look_vi.get("guidance") or entry["guidance"]}
+        if film_id not in vi_films:
+            vi_films[film_id] = film_meta.get("localized", {}).get("vi", {}).get("description", "")
+        out.append(entry)
+    return out
+
+
 def sync(argv):
     filmcam = cfg_filmcam(argv)
     if not filmcam.is_dir():
@@ -203,6 +284,9 @@ def sync(argv):
     # the owner's camera exports — the scene strip, hero and anatomy renders stay as they are.
     keep = "--keep-photos" in argv
     old = json.loads(DATA.read_text(encoding="utf-8")) if keep and DATA.exists() else None
+    shipped = flag(argv, "--shipped")
+    shipped_looks = resource_ids(shipped, "LookMetadata") if shipped else None
+    shipped_films = resource_ids(shipped, "Characters") if shipped else None
 
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
@@ -244,13 +328,19 @@ def sync(argv):
                                     "guidance": look_vi.get("guidance", "")}
             if film_id not in vi_films:
                 vi_films[film_id] = film_meta.get("localized", {}).get("vi", {}).get("description", "")
-            recipes.append({
+            entry = {
                 "id": look["id"], "name": look["name"],
                 "film": {"id": film_id, "name": pal["names"][film_id], "palette": pal["palettes"][film_id],
                          "line": film_meta["description"]},
                 "description": meta["description"], "guidance": meta["guidance"],
                 "grain": {"strength": look["grainStrength"], "large": look["grainLarge"]},
-            })
+            }
+            if shipped_looks is not None and (look["id"] not in shipped_looks or film_id not in shipped_films):
+                entry["incoming"] = ""          # in the next app update, not on the App Store yet
+            recipes.append(entry)
+        # Drops are part of every sync, full or --keep-photos.
+        recipes += drop_entries(load_drops(argv), recipes, pal, filmcam, vi_looks, vi_films,
+                                datetime.date.today().isoformat())
 
         # The same-frame scene strip: the neutral capture, then every export that names a
         # shipped recipe or film, then the owner's two custom recipes under their display
@@ -313,6 +403,8 @@ def sync(argv):
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps({"recipes": recipes, "scene": scene}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     DATA_VI.write_text(json.dumps({"looks": vi_looks, "films": vi_films}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    incoming = [r["name"] for r in recipes if "incoming" in r]
+    print(f"build_recipes: {len(incoming)} incoming: {', '.join(incoming) or 'none'}")
     print(f"build_recipes: synced {len(recipes)} recipes, {len(scene)} scene frames, "
           f"{len(ANATOMY_SLUGS)} anatomy renders")
     for line in matched:
@@ -616,11 +708,37 @@ def build_section(tr):
   </section>"""
 
 
+def sample_of(r):
+    """Whose sample photo a recipe shows: its own, or for a drop without one, the bundled recipe it borrows from."""
+    return r.get("borrowed") or r["id"]
+
+
+def say_date(iso, lang):
+    """'17 December' / '17 tháng 12'."""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B')}" if lang == "en" else f"{d.day} tháng {d.month}"
+
+
+def incoming_tag(r, lang, coming, coming_on):
+    """'Coming soon' for the next app update, 'Coming 17 December' for a dated drop; '' once it is out."""
+    if "incoming" not in r:
+        return ""
+    return coming_on.replace("{date}", say_date(r["incoming"], lang)) if r["incoming"] else coming
+
+
+def by_id(data):
+    return {r["id"]: r for r in data["recipes"]}
+
+
 def catalogue_section(data, dims, occasions, tr, lang, cat_vi=None):
     occ_key = "occasion_vi" if lang == "vi" else "occasion_en"
+    names = by_id(data)
+    coming = tr("catalogue.incoming", "Coming soon")
+    coming_on = tr("catalogue.incoming_on", "Coming {date}")
     cards = []
-    for r in data["recipes"]:
-        w, h = dims[f"samples/{r['id']}.jpg"]
+    # What is out comes first; what is coming closes the list.
+    for r in sorted(data["recipes"], key=lambda r: "incoming" in r):
+        w, h = dims[f"samples/{sample_of(r)}.jpg"]
         amount, word = grain_personality(r["grain"], tr)
         scene_chip = (f'<a class="card-scene" href="#rc2" data-scene="{esc(r["id"])}">'
                       f'{esc(tr("catalogue.card_scene", "See it on the shared scene"))}</a>'
@@ -633,17 +751,22 @@ def catalogue_section(data, dims, occasions, tr, lang, cat_vi=None):
             if not look_vi.get("description") or not look_vi.get("guidance"):
                 raise BuildError(f"catalogue.vi.json is missing description/guidance for {r['id']!r}")
             desc, guidance = look_vi["description"], look_vi["guidance"]
-        alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", r["name"])
+        lender = names[r["borrowed"]]["name"] if r.get("borrowed") else ""
+        alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", lender or r["name"])
+        borrowed = (f'<p class="card-borrowed">{esc(tr("catalogue.borrowed", "Sample photo from {name}, on the same film").replace("{name}", lender))}</p>'
+                    if lender else "")
+        tag = incoming_tag(r, lang, coming, coming_on)
+        tag_html = f'<p class="card-tag">{esc(tag)}</p>' if tag else ""
         cards.append(f"""<article class="recipe-card" id="r-{esc(r['id'])}">
-        <img src="/img/recipes/samples/{esc(r['id'])}.jpg" width="{w}" height="{h}"
+        <img src="/img/recipes/samples/{esc(sample_of(r))}.jpg" width="{w}" height="{h}"
           alt="{esc(alt)}" loading="lazy" decoding="async">
         <div class="card-body">
-          {occ_line}<h3><a href="{"/vi" if lang == "vi" else ""}/recipes/{esc(r['id'])}/">{esc(r['name'])}</a></h3>
+          {tag_html}{occ_line}<h3><a href="{"/vi" if lang == "vi" else ""}/recipes/{esc(r['id'])}/">{esc(r['name'])}</a></h3>
           <p class="card-film">{esc(r['film']['name'])}{swatches_html(r['film']['palette'])}</p>
           <p class="card-desc">{esc(desc)}</p>
           <p class="card-grain"><b>{esc(amount)}</b> — {esc(word)}</p>
           <p class="card-when">{esc(guidance)}</p>
-          {scene_chip}
+          {borrowed}{scene_chip}
         </div></article>""")
     n = len(data["recipes"])
     lead = tr("catalogue.lead", "All {n} of them — each with its film's palette line (six memory colours run through that film's own maths, the way the app draws it) and its grain, on a sample image with the recipe applied. Sample images are illustrations.").replace("{n}", str(n))
@@ -914,7 +1037,7 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/recipes/recipes.css?v=4">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>
 </head>
@@ -959,6 +1082,8 @@ def check_names(text, where):
     """Whole words only: the app's own copy says "across" and "portraits", which the
     homepage's plain substring test would misread as stock names."""
     low = text.lower()
+    for allowed in ALLOWED_NAMES:
+        low = low.replace(allowed, "")
     for name in FORBIDDEN:
         if re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", low):
             raise BuildError(f"{where} names a real film or simulation ({name!r})")
