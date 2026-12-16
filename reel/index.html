@@ -1874,13 +1874,19 @@ document.querySelectorAll('.seg').forEach(seg => {
     if (geometryKeys.has(key)) invalidateBoxes();
     // A new effect is a different reel, with its own photo shape and length: stop the old one (picture and
     // music) and go back to the start.
-    const restart = key === 'effect' && (playing || pendingRestart);
+    // A new effect plays from the start, in view: on a phone the preview sits above these buttons, and a
+    // still frame alone does not show what the effect does.
+    const restart = key === 'effect';
     if (key === 'effect') { pause(); invalidateBoxes(); cursor = 0; $('msg').textContent = ''; defaultSound(); }
     if (key === 'pAspect') shapePicked = true;
     if (key === 'wAspect') { winShapePicked = true; drawWindowEditor(); }
     if (key === 'effect' && v === 'window') windowsChanged();
     syncOutputs(); rebuild();
-    if (restart) playFromStartWhenReady();
+    if (restart) {
+      ensureAudio().resume();          // inside the tap, so the browser lets the sound play
+      playFromStartWhenReady();
+      cv.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
     if (key === 'effect' && v === 'pieces') { loadTeaser(); ownPhotosChanged(); if (!opened) track('gate_show'); }
     if (key === 'effect') track('effect_select', { effect: v });
     else if (key === 'pattern') track('pattern_select', { pattern: v });
