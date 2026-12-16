@@ -151,17 +151,17 @@ html[lang=vi] .cap-t{text-transform:none}
 .vf-flash{position:absolute;inset:0;background:#fff;opacity:0}
 .cam-controls{position:absolute;left:0;right:0;top:calc(737 * var(--u))}
 .cam-actions{display:flex;align-items:center;justify-content:space-between;height:calc(48 * var(--u));padding:0 calc(38 * var(--u))}
-.cam-pill{position:relative;display:grid;grid-template-columns:repeat(2,1fr);width:calc(180 * var(--u));height:calc(42 * var(--u));align-items:center;text-align:center;
-  border:1px solid var(--c-hair);border-radius:99px;font-size:max(9px,calc(11 * var(--u)));letter-spacing:.16em;color:var(--c-muted);white-space:nowrap}
-html[lang=en] .cam-pill{text-transform:uppercase}
-html[lang=vi] .cam-pill{letter-spacing:.04em}
-.pill-on{color:var(--amber);position:relative}
-.pill-on::before{content:"";position:absolute;left:calc(3 * var(--u));right:calc(1 * var(--u));top:50%;height:calc(34 * var(--u));translate:0 -50%;border:1.5px solid var(--amber);border-radius:99px;
-  background:repeating-linear-gradient(90deg,rgba(225,173,102,.16) 0 1px,transparent 1px calc(3 * var(--u)))}
 .cam-bottom{position:relative;height:calc(90 * var(--u))}
 .cam-recent{position:absolute;left:calc(30 * var(--u));top:calc(21 * var(--u));width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:calc(4 * var(--u));overflow:hidden;background:#2a2826;border:1px solid var(--c-hair)}
 .cam-recent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none}
 .cam-recent .rc-old{opacity:0}
+/* The mode dial round the shutter, at rest on STILL, as the app draws it (ModeDial.swift):
+   a tick every 6° just outside the shutter, the positions every 36°, the amber notch at 12. */
+.cam-dial{position:absolute;left:50%;top:50%;width:calc(160 * var(--u));height:calc(160 * var(--u));translate:-50% -50%;overflow:visible}
+.dial-ticks{fill:none;stroke:var(--c-hair);stroke-width:5;stroke-dasharray:.21 .79;stroke-dashoffset:.105}
+.dial-notch{fill:var(--amber)}
+.cam-dial text{font-size:8px;letter-spacing:1.2px;text-anchor:middle;dominant-baseline:central;fill:var(--c-muted);text-transform:uppercase}
+.cam-dial .dial-on{fill:var(--amber)}
 .cam-shutter{position:absolute;left:50%;top:50%;width:calc(76 * var(--u));height:calc(76 * var(--u));translate:-50% -50%;border-radius:50%;border:2px solid var(--c-text);
   background:radial-gradient(circle,var(--c-text) calc(31 * var(--u)),transparent calc(31 * var(--u) + .5px))}
 .cam-can{position:absolute;right:calc(38 * var(--u));top:calc(16 * var(--u));width:calc(30 * var(--u));height:calc(58 * var(--u));
@@ -311,22 +311,25 @@ html[lang=vi] .cam-pill{letter-spacing:.04em}
 .compare-tag{position:absolute;bottom:10px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:4px}
 .compare-tag.before{left:10px}.compare-tag.after{right:10px}
 
-/* 2b · Film Roll: the roll counter counting down as the section passes, no pin. */
+/* 2b · Film Roll: the app's roll counter, counting up beside the canister as the section passes, no pin. */
 .ch-roll{--ground:var(--charcoal);--prev-ground:var(--safelight);--accent:var(--amber)}
 .ch-roll .pin{justify-items:start;gap:28px;min-height:0;padding:72px 0 64px}
 @media (min-width:900px){ .ch-roll .pin{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center} }
-.roll-visual{display:grid;gap:14px;justify-items:start}
+.roll-visual{display:grid;gap:18px;justify-items:start}
 @media (min-width:900px){ .roll-visual{justify-self:center} }
-.roll-count{display:flex;align-items:baseline;gap:14px;margin:0}
-.roll-num{font:500 clamp(64px,16vw,110px)/0.9 var(--mono);letter-spacing:.04em;color:var(--amber);
-  font-variant-numeric:tabular-nums;min-width:2ch;text-shadow:0 0 22px rgba(225,173,102,.35)}
-.roll-num.is-low{color:var(--led);text-shadow:0 0 22px rgba(255,138,30,.45)}
-.roll-cap{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.roll-counter{display:flex;align-items:center;gap:clamp(10px,3vw,22px)}
+.roll-count{display:grid;justify-items:end;gap:8px;margin:0}
+.roll-num{font:500 clamp(64px,16vw,110px)/0.9 var(--mono);letter-spacing:.04em;color:var(--ink);
+  font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;transform-origin:right center;transition:color .3s}
+.roll-num.is-amber{color:var(--amber)}
+.roll-of,.roll-last{font:500 13px var(--mono);letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+.roll-last{display:none;color:var(--amber);text-transform:uppercase}
+.roll-count.is-last .roll-of{display:none}
+.roll-count.is-last .roll-last{display:block}
+.roll-can{width:clamp(76px,19vw,128px);height:auto;background:none}
 .roll-develop{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 20px;border:1.5px solid var(--amber);border-radius:99px;
   color:var(--amber);font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;
   background:repeating-linear-gradient(90deg,rgba(225,173,102,.14) 0 1px,transparent 1px 8px)}
-@keyframes roll-pulse{50%{opacity:.45}}
-html.motion .roll-num.is-low{animation:roll-pulse .9s ease-in-out infinite}
 html.motion .roll-develop{opacity:.25}
 html.motion .roll-develop.is-on{opacity:1}
 
