@@ -316,6 +316,27 @@ def font_preload_html(lang):
     return "\n".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in files)
 
 
+def app_ld_html(strings, cfg, lang, home):
+    """The app's structured data (schema.org MobileApplication) for search engines: what Fonder is, where to get it,
+    and that the download is free. No rating is claimed: the page shows none."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Fonder",
+        "operatingSystem": "iOS",
+        "applicationCategory": "PhotographyApplication",
+        "description": fill(strings["meta_description"], {"film_count": f"{cfg['filmCount']}"}),
+        "inLanguage": lang,
+        "url": home,
+        "image": "https://fondercam.online/icon.png",
+        "downloadUrl": cfg["appstore"],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    # json.dumps escapes nothing that could close the script, but "</" is cut anyway so no value can end it.
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
 def render_page(template, strings, cfg, lang):
     en_home, vi_home = "https://fondercam.online/", "https://fondercam.online/vi/"
     values = dict(strings)
@@ -344,6 +365,7 @@ def render_page(template, strings, cfg, lang):
         "develop_total": str(DEVELOP_FRAMES),
         "rteaser_lines_html": rteaser_lines_html(load_occasions(), lang),
         "diary_cards_html": diary_cards_html(lang),
+        "app_ld_html": app_ld_html(strings, cfg, lang, en_home if lang == "en" else vi_home),
     })
     return fill(template, values)
 

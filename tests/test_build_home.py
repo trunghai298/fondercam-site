@@ -160,8 +160,26 @@ class PageTests(unittest.TestCase):
                 self.assertIn(f'id="ch{i}"', page)
 
     def test_film_count_filled(self):
-        self.assertIn("42 films", self.en)
-        self.assertIn("42 màu phim", self.vi)
+        # "40+": a floor that stays true as films are added, not a count that goes stale.
+        self.assertIn("40+ films", self.en)
+        self.assertIn("40+ màu phim", self.vi)
+        self.assertNotIn("42 films", self.en)
+
+    def test_app_structured_data(self):
+        for page, lang, home in ((self.en, "en", "https://fondercam.online/"), (self.vi, "vi", "https://fondercam.online/vi/")):
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertEqual(len(blocks), 1)
+            data = json.loads(blocks[0])
+            self.assertEqual(data["@type"], "MobileApplication")
+            self.assertEqual(data["name"], "Fonder")
+            self.assertEqual(data["operatingSystem"], "iOS")
+            self.assertEqual(data["applicationCategory"], "PhotographyApplication")
+            self.assertEqual(data["inLanguage"], lang)
+            self.assertEqual(data["url"], home)
+            self.assertTrue(data["downloadUrl"].startswith("https://apps.apple.com/app/apple-store/id6836679617"))
+            self.assertEqual(data["offers"], {"@type": "Offer", "price": "0", "priceCurrency": "USD"})
+            self.assertIn("40+", data["description"])
+            self.assertNotIn("aggregateRating", data)   # no rating is claimed that the page cannot show
 
     def test_action_slot_filled(self):
         for page, alt in ((self.en, "Download on the App Store"), (self.vi, "Tải về trên App Store")):
