@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Build one page per shipped recipe and per film, in English and Vietnamese, plus sitemap.xml
+and robots.txt, from the same catalogue the recipes page is built from.
+
+  recipes/<recipe id>/index.html   vi/recipes/<recipe id>/index.html
+  films/<film id>/index.html       vi/films/<film id>/index.html
+  sitemap.xml, robots.txt
+
+Usage (from the repository root):
+  python3 tools/build_pages.py           # write every page, the sitemap and robots.txt
+  python3 tools/build_pages.py --check   # verify they are all current, and nothing stale is left
+
+Every fact on a page comes from recipes/data/: catalogue.json (names, films, descriptions,
+guidance, grain, palettes), catalogue.vi.json (the app's own Vietnamese for those),
+occasions.csv (occasion lines and the short descriptions). Labels written for these pages
+live in recipes/data/pages.vi.csv: English source and Vietnamese, each row marked draft
+until the owner reviews it. Standard library only.
+"""
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+from build_home import APP_BANNER_HEAD, BuildError, app_banner_html, banner_strings, load_occasions
+from build_recipes import (PAGE_CHROME, check_names, check_page, esc, grain_personality, image_dims,
+                           load_catalogue_vi, load_data, load_vi_strings, make_tr, swatches_html)
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://fondercam.online"
+PAGE_STRINGS = ROOT / "recipes/data/pages.vi.csv"
+SITEMAP = ROOT / "sitemap.xml"
+ROBOTS = ROOT / "robots.txt"
+SCENE_WIDTHS = (1080, 2160)
+SCENE_SIZES = "(min-width:1112px) 1080px, calc(100vw - 32px)"
+CARD_SIZES = "(min-width:1112px) 304px, (min-width:680px) 44vw, calc(100vw - 64px)"
+# The App Store link with its own campaign token, so these pages' downloads show apart in App Analytics.
+APPSTORE = "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=site-pages&mt=8"
+# Hand-made pages the sitemap lists beside the generated ones: (English path, Vietnamese path or None).
+STATIC_PAGES = [("/", "/vi/"), ("/recipes/", "/vi/recipes/"), ("/diary/", "/vi/diary/"),
+                ("/reel/", None), ("/support/", "/vi/support/"), ("/privacy/", "/vi/privacy/"), ("/terms/", None)]
+META_MAX = 158
+
+
+def load_page_strings():
+    """recipes/data/pages.vi.csv: key -> (english, vietnamese)."""
+    if not PAGE_STRINGS.exists():
+        raise BuildError(f"{PAGE_STRINGS.relative_to(ROOT)} is missing")
+    with PAGE_STRINGS.open(encoding="utf-8-sig", newline="") as f:
+        return {r["key"]: (r["en"], r["vi"]) for r in csv.DictReader(f)}
+
+
+def make_pt(lang, rows):
+    """pt(key, **values): this page's own label in the page's language, with {name}-style values filled in."""
+    def pt(key, **values):
+        if key not in rows:
+            raise BuildError(f"recipes/data/pages.vi.csv is missing key {key!r}")
+        text = rows[key][0 if lang == "en" else 1]
+        for k, v in values.items():
+            text = text.replace("{" + k + "}", v)
+        return text
+    return pt
+
+
+def clip(text, limit=META_MAX):
+    """A meta description that ends on a whole word."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—–-")
+    return cut + "…"
+
+
+def prefix(lang):
+    return "" if lang == "en" else "/vi"
+
+
+def films_of(data):
+    """Each film the shipped recipes stand on, in catalogue order, with its recipes."""
+    films = {}
+    for r in data["recipes"]:
+        f = films.setdefault(r["film"]["id"], {**r["film"], "recipes": []})
+        f["recipes"].append(r)
+    return films
+
+
+# ---------------------------------------------------------------------------- page parts
+
+def head(lang, title, description, path_en, path_vi, image, ld):
+    self_path = path_en if lang == "en" else path_vi
+    vn_preload = ('\n<link rel="preload" href="/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>'
+                  if lang == "vi" else "")
+    body = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{SITE}{self_path}">
+<link rel="alternate" hreflang="en" href="{SITE}{path_en}">
+<link rel="alternate" hreflang="vi" href="{SITE}{path_vi}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{path_en}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="{SITE}{image}">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+{APP_BANNER_HEAD}
+<link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
+<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/recipes/recipes.css?v=4">
+<link rel="stylesheet" href="/recipes/page.css?v=1">
+<script defer src="/recipes/recipes.js"></script>
+<script defer src="/home/consent.js"></script>
+<script type="application/ld+json">
+{body}
+</script>
+</head>"""
+
+
+def chrome_top(lang, tr, alt_path):
+    ch = PAGE_CHROME[lang]
+    other = PAGE_CHROME["vi" if lang == "en" else "en"]
+    return f"""<body>
+{app_banner_html(banner_strings(lang))}
+<header class="site-nav">
+  <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
+  <nav><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{alt_path}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{esc(ch["toggle_label"])}</a></nav>
+</header>"""
+
+
+def chrome_bottom(lang, tr):
+    ch = PAGE_CHROME[lang]
+    return f"""
+<footer class="site-footer">
+  <p>{esc(tr("footer.line", "Made in Hà Nội by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner's own frames."))}</p>
+  <nav><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{ch["privacy_href"]}">{esc(ch["privacy"])}</a><a href="/terms/">{esc(ch["terms"])}</a></nav>
+</footer>
+<div class="consent-bar" hidden>
+  <p>{esc(tr("consent.text", "This site uses Google Analytics to count visits. OK?"))}</p>
+  <button class="consent-yes" type="button">{esc(tr("consent.ok", "OK"))}</button>
+  <button class="consent-no" type="button">{esc(tr("consent.no", "No thanks"))}</button>
+</div>
+</body>
+</html>
+"""
+
+
+def crumbs_html(lang, tr, pt, last):
+    ch = PAGE_CHROME[lang]
+    return (f'<nav class="crumbs" aria-label="{esc(pt("page.crumbs"))}"><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a>'
+            f' / <a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a> / <span aria-current="page">{esc(last)}</span></nav>')
+
+
+def crumbs_ld(lang, tr, last, path):
+    ch = PAGE_CHROME[lang]
+    items = [(tr("nav.home", "Home"), ch["home"]), (tr("nav.recipes", "Recipes"), ch["self"]), (last, path)]
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p}
+                                for i, (n, p) in enumerate(items)]}
+
+
+def cta_html(lang, text):
+    alt = json.loads((ROOT / f"home/strings.{lang}.json").read_text(encoding="utf-8"))["action_appstore_alt"]
+    return f"""
+  <section class="chapter rc-cta" data-chapter="page_cta">
+    <div class="wrap">
+      <p class="lead">{esc(text)}</p>
+      <p><a class="badge" href="{esc(APPSTORE)}" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="{esc(alt)}"></a></p>
+    </div>
+  </section>"""
+
+
+def card_html(r, lang, dims, occasions, tr, cat_vi):
+    """A small linked card for another recipe: its sample, name, film and occasion line."""
+    w, h = dims[f"samples/{r['id']}.jpg"]
+    occ = occasions.get(r["id"], {}).get("occasion_vi" if lang == "vi" else "occasion_en", "")
+    occ_line = f'<p class="card-occasion">{esc(occ)}</p>' if occ else ""
+    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", r["name"])
+    return f"""<article class="recipe-card">
+        <a class="card-link" href="{prefix(lang)}/recipes/{esc(r['id'])}/"><img src="/img/recipes/samples/{esc(r['id'])}.jpg" width="{w}" height="{h}"
+          sizes="{CARD_SIZES}" alt="{esc(alt)}" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          {occ_line}<h3><a href="{prefix(lang)}/recipes/{esc(r['id'])}/">{esc(r['name'])}</a></h3>
+          <p class="card-film">{esc(r['film']['name'])}{swatches_html(r['film']['palette'])}</p>
+        </div></article>"""
+
+
+def scene_compare(slug, name, dims, tr, pt):
+    """The shared scene frame with no recipe against the same frame with this one: real renders, never CSS."""
+    if f"scene/{slug}-{SCENE_WIDTHS[0]}.jpg" not in dims:
+        return ""
+    w, h = dims[f"scene/no-look-{SCENE_WIDTHS[-1]}.jpg"]
+
+    def img(s, cls, alt):
+        srcset = ", ".join(f"/img/recipes/scene/{s}-{v}.jpg {v}w" for v in SCENE_WIDTHS)
+        a = 'alt="" aria-hidden="true"' if alt is None else f'alt="{esc(alt)}"'
+        return (f'<img class="{cls}" src="/img/recipes/scene/{s}-{SCENE_WIDTHS[0]}.jpg" srcset="{srcset}" '
+                f'sizes="{SCENE_SIZES}" width="{w}" height="{h}" {a} loading="lazy" decoding="async">')
+    title = pt("page.recipe.compare_title", name=name)
+    return f"""
+  <section class="chapter page-compare" data-chapter="page_compare">
+    <div class="wrap">
+      <h2>{esc(title)}</h2>
+      <p class="lead">{esc(pt("page.recipe.compare_lead", name=name))}</p>
+      <div class="compare" style="aspect-ratio:{w}/{h}">{img("no-look", "compare-before", None)}{img(slug, "compare-after", title)}<label class="compare-label"><span class="sr-only">{esc(title)}</span><input type="range" min="0" max="100" value="50" aria-label="{esc(title)}"></label><span class="compare-tag before">{esc(tr("scene.chip_none", "No recipe"))}</span><span class="compare-tag after">{esc(name)}</span></div>
+    </div>
+  </section>"""
+
+
+# ---------------------------------------------------------------------------- pages
+
+def recipe_page(r, data, films, lang, dims, occasions, tr, pt, cat_vi):
+    rid, name, film = r["id"], r["name"], r["film"]
+    path_en, path_vi = f"/recipes/{rid}/", f"/vi/recipes/{rid}/"
+    occ_row = occasions.get(rid, {})
+    if lang == "vi":
+        look = cat_vi["looks"].get(rid, {})
+        if not look.get("description") or not look.get("guidance"):
+            raise BuildError(f"catalogue.vi.json is missing description/guidance for {rid!r}")
+        film_line = cat_vi["films"].get(film["id"])
+        if not film_line:
+            raise BuildError(f"catalogue.vi.json is missing the film line for {film['id']!r}")
+        desc, guidance = look["description"], look["guidance"]
+        occ, short = occ_row.get("occasion_vi", ""), occ_row.get("simpler_description_vi", "")
+    else:
+        desc, guidance, film_line = r["description"], r["guidance"], film["line"]
+        occ, short = occ_row.get("occasion_en", ""), occ_row.get("simpler_description_en", "")
+    title = pt("page.recipe.title", name=name)
+    meta = clip(pt("page.recipe.meta", name=name, film=film["name"], text=short or desc))
+    w, h = dims[f"samples/{rid}.jpg"]
+    amount, word = grain_personality(r["grain"], tr)
+    alt = tr("catalogue.alt_template", "Sample image developed with {name}").replace("{name}", name)
+    others = [x for x in films[film["id"]]["recipes"] if x["id"] != rid]
+    others_html = (f"""
+  <section class="chapter page-related" data-chapter="page_related">
+    <div class="wrap">
+      <h2>{esc(pt("page.recipe.same_film", film=film["name"]))}</h2>
+      <div class="cards">{"".join(card_html(x, lang, dims, occasions, tr, cat_vi) for x in others)}</div>
+    </div>
+  </section>""" if others else "")
+    film_href = f"{prefix(lang)}/films/{film['id']}/"
+    ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi)]
+    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{rid}.jpg", ld)}
+{chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
+<main>
+  <section class="chapter page-main" data-chapter="page_recipe">
+    <div class="wrap">
+      {crumbs_html(lang, tr, pt, name)}
+      <article class="feature">
+        <img src="/img/recipes/samples/{esc(rid)}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" decoding="async">
+        <div class="feature-body">
+          <p class="feature-kind">{esc(pt("page.recipe.kind"))}</p>
+          <h1>{esc(name)}</h1>
+          {f'<p class="feature-occ">{esc(occ)}</p>' if occ else ""}
+          <p class="feature-intro">{esc(desc)}</p>
+          <p class="feature-best"><b>{esc(pt("page.recipe.film"))}</b> — <a href="{film_href}">{esc(film["name"])}</a>{swatches_html(film["palette"])}</p>
+          <p class="feature-best">{esc(film_line)}</p>
+          <p class="feature-when"><b>{esc(amount)}</b> — {esc(word)}</p>
+          <p class="feature-when"><b>{esc(pt("page.recipe.when"))}</b> — {esc(guidance)}</p>
+          <p class="note">{esc(pt("page.recipe.sample_note", name=name))}</p>
+          <p class="feature-links"><a href="{PAGE_CHROME[lang]["self"]}#rc4">{esc(pt("page.all_recipes"))}</a></p>
+        </div>
+      </article>
+    </div>
+  </section>{scene_compare(rid, name, dims, tr, pt) if r.get("scene") else ""}{others_html}{cta_html(lang, pt("page.cta.recipe", name=name))}
+</main>{chrome_bottom(lang, tr)}"""
+
+
+def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
+    fid, name = f["id"], f["name"]
+    path_en, path_vi = f"/films/{fid}/", f"/vi/films/{fid}/"
+    line = cat_vi["films"].get(fid) if lang == "vi" else f["line"]
+    if not line:
+        raise BuildError(f"catalogue.vi.json is missing the film line for {fid!r}")
+    title = pt("page.film.title", film=name)
+    meta = clip(pt("page.film.meta", film=name, text=line))
+    ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi)]
+    first = f["recipes"][0]["id"]
+    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{first}.jpg", ld)}
+{chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
+<main>
+  <section class="chapter page-main" data-chapter="page_film">
+    <div class="wrap">
+      {crumbs_html(lang, tr, pt, name)}
+      <p class="kicker">{esc(pt("page.film.kind"))}</p>
+      <h1>{esc(name)}</h1>
+      <p class="lead">{esc(line)}</p>
+      <p class="film-palette">{swatches_html(f["palette"])}<span>{esc(pt("page.film.palette"))}</span></p>
+    </div>
+  </section>
+  <section class="chapter page-related" data-chapter="page_related">
+    <div class="wrap">
+      <h2>{esc(pt("page.film.recipes", film=name))}</h2>
+      <div class="cards">{"".join(card_html(r, lang, dims, occasions, tr, cat_vi) for r in f["recipes"])}</div>
+    </div>
+  </section>{cta_html(lang, pt("page.cta.film", film=name))}
+</main>{chrome_bottom(lang, tr)}"""
+
+
+def sitemap_xml(pairs):
+    """Every page, each with its language pair, so a search engine can match English and Vietnamese."""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for en, vi in pairs:
+        for loc in (en, vi):
+            if loc is None:
+                continue
+            out.append(f"  <url>\n    <loc>{SITE}{loc}</loc>")
+            if vi:
+                out.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>')
+                out.append(f'    <xhtml:link rel="alternate" hreflang="vi" href="{SITE}{vi}"/>')
+                out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{en}"/>')
+            out.append("  </url>")
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
+
+
+ROBOTS_TXT = f"""User-agent: *
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+"""
+
+
+def build():
+    """Every output path and its text."""
+    data = load_data()
+    check_names(json.dumps(data, ensure_ascii=False), "recipes/data/catalogue.json")
+    cat_vi = load_catalogue_vi()
+    occasions = load_occasions()
+    vi_rows = load_vi_strings()
+    rows = load_page_strings()
+    check_names(json.dumps(rows, ensure_ascii=False), "recipes/data/pages.vi.csv")
+    dims = image_dims()
+    films = films_of(data)
+    clash = {r["id"] for r in data["recipes"]} & {"data"}
+    if clash:
+        raise BuildError(f"recipe id {clash.pop()!r} would collide with recipes/data/")
+    out, pairs = {}, list(STATIC_PAGES)
+    for lang in ("en", "vi"):
+        tr, pt = make_tr(lang, vi_rows), make_pt(lang, rows)
+        for r in data["recipes"]:
+            out[ROOT / prefix(lang).lstrip("/") / "recipes" / r["id"] / "index.html"] = recipe_page(
+                r, data, films, lang, dims, occasions, tr, pt, cat_vi)
+        for f in films.values():
+            out[ROOT / prefix(lang).lstrip("/") / "films" / f["id"] / "index.html"] = film_page(
+                f, lang, dims, occasions, tr, pt, cat_vi)
+    pairs += [(f"/recipes/{r['id']}/", f"/vi/recipes/{r['id']}/") for r in data["recipes"]]
+    pairs += [(f"/films/{fid}/", f"/vi/films/{fid}/") for fid in films]
+    for path, page in out.items():
+        check_page(page)
+        check_names(page, str(path.relative_to(ROOT)))
+    for en, vi in pairs:
+        for p in (en, vi):
+            if p and not ((ROOT / p.strip("/") / "index.html") in out or (ROOT / p.strip("/") / "index.html").exists()):
+                raise BuildError(f"the sitemap lists {p}, but there is no page there")
+    out[SITEMAP] = sitemap_xml(pairs)
+    out[ROBOTS] = ROBOTS_TXT
+    return out
+
+
+def generated_dirs():
+    """The folders this script owns: one per recipe or film, in each language."""
+    for base in ("recipes", "vi/recipes", "films", "vi/films"):
+        d = ROOT / base
+        if d.is_dir():
+            for sub in d.iterdir():
+                if sub.is_dir() and sub.name != "data" and (sub / "index.html").exists():
+                    yield sub / "index.html"
+
+
+def main(argv):
+    try:
+        out = build()
+        stale = [p for p in generated_dirs() if p not in out]
+        if "--check" in argv:
+            for path, text in out.items():
+                if not path.exists() or path.read_text(encoding="utf-8") != text:
+                    raise BuildError(f"{path.relative_to(ROOT)} is stale; run python3 tools/build_pages.py")
+            if stale:
+                raise BuildError(f"{stale[0].relative_to(ROOT)} has no recipe or film any more; run python3 tools/build_pages.py")
+            print(f"build_pages: {len(out)} files are current")
+        else:
+            for path, text in out.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            for p in stale:            # a recipe or film that left the catalogue takes its page with it
+                p.unlink()
+                p.parent.rmdir()
+            print(f"build_pages: wrote {len(out)} files" + (f", removed {len(stale)}" if stale else ""))
+    except BuildError as e:
+        sys.exit(f"build_pages: {e}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

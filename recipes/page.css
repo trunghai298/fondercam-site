@@ -1,0 +1,12 @@
+/* One recipe or one film on its own page (tools/build_pages.py): the recipes page's cards, plus a few parts of its own. */
+.crumbs{margin:0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{color:inherit}
+.page-main h1{margin:0;font:700 clamp(34px,6vw,56px)/1.05 var(--display);letter-spacing:-.02em}
+.page-main .feature-body h1{font:600 32px var(--display);letter-spacing:-.01em;color:var(--paper-ink)}
+.page-main .feature>img{width:100%}
+.page-main .feature-best a{color:var(--paper-ink)}
+.page-main .feature-best .palette{margin-left:10px;vertical-align:middle}
+.page-main .note{margin:0;font-size:13px;color:#7a6e60}
+.film-palette{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.page-compare .compare{border-radius:4px;overflow:hidden}
+.card-link{display:block}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarlet Sky Mono — công thức phim cho iPhone · Fonder</title>
+<meta name="description" content="Scarlet Sky Mono, công thức phim trong Fonder trên Scarlet Mono: Bầu trời gần như đen với mây trắng tách rõ. Đây là kiểu hình ảnh đồ họa nhất trong bộ sưu…">
+<link rel="canonical" href="https://fondercam.online/vi/recipes/scarlet/">
+<link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/scarlet/">
+<link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/scarlet/">
+<link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/scarlet/">
+<meta property="og:title" content="Scarlet Sky Mono — công thức phim cho iPhone · Fonder">
+<meta property="og:description" content="Scarlet Sky Mono, công thức phim trong Fonder trên Scarlet Mono: Bầu trời gần như đen với mây trắng tách rõ. Đây là kiểu hình ảnh đồ họa nhất trong bộ sưu…">
+<meta property="og:image" content="https://fondercam.online/img/recipes/samples/scarlet.jpg">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/recipes/recipes.css?v=4">
+<link rel="stylesheet" href="/recipes/page.css?v=1">
+<script defer src="/recipes/recipes.js"></script>
+<script defer src="/home/consent.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Trang chủ",
+        "item": "https://fondercam.online/vi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Công thức",
+        "item": "https://fondercam.online/vi/recipes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Scarlet Sky Mono",
+        "item": "https://fondercam.online/vi/recipes/scarlet/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Tải về trên App Store</b><span>Máy ảnh màu phim cho iPhone</span></span><span class="app-banner-get">Tải về</span></a><button class="app-banner-close" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<header class="site-nav">
+  <a class="brand" href="/vi/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
+  <nav><a href="/vi/recipes/">Công thức</a><a href="/vi/diary/">Nhật ký</a><a href="/reel/">Làm reel</a><a href="/recipes/scarlet/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main>
+  <section class="chapter page-main" data-chapter="page_recipe">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="/vi/">Trang chủ</a> / <a href="/vi/recipes/">Công thức</a> / <span aria-current="page">Scarlet Sky Mono</span></nav>
+      <article class="feature">
+        <img src="/img/recipes/samples/scarlet.jpg" width="800" height="533" alt="Ảnh mẫu tráng bằng Scarlet Sky Mono" decoding="async">
+        <div class="feature-body">
+          <p class="feature-kind">Một công thức của Fonder</p>
+          <h1>Scarlet Sky Mono</h1>
+          <p class="feature-occ">Cho bầu trời lớn và hình khối mạnh.</p>
+          <p class="feature-intro">Bầu trời gần như đen, mây trắng nổi rõ, cây cối tối đi và da người sáng hơn đáng kể. Đây là phong cách có tính đồ họa mạnh nhất trong bộ: ưu tiên hình khối trước, sắc độ sau.</p>
+          <p class="feature-best"><b>Dựng trên màu phim</b> — <a href="/vi/films/scarlet-mono/">Scarlet Mono</a><span class="palette" aria-hidden="true"><i style="background:#313131"></i><i style="background:#bababa"></i><i style="background:#d9d9d9"></i><i style="background:#515151"></i><i style="background:#5d5d5d"></i><i style="background:#d7d7d7"></i></span></p>
+          <p class="feature-best">Đen trắng qua kính lọc đỏ, cũng là bộ lọc mạnh nhất trong nhóm: bầu trời xanh trong có thể xuống gần đen, khiến mây nổi bật rõ. Đỏ và cam được nâng, còn cyan, xanh dương và tím bị hạ. Da sáng lên đáng kể — có thể làm một số khuôn mặt đẹp hơn nhưng cũng có thể xóa bớt kết cấu da. Với trời mù hoặc quá nhạt, hiệu ứng sẽ yếu vì bộ lọc không còn đủ khác biệt màu để tách.</p>
+          <p class="feature-when"><b>Hạt phim tắt</b> — mở ra sạch trơn — hạt phim tùy bạn chỉnh</p>
+          <p class="feature-when"><b>Dùng khi</b> — Bầu trời xanh có mây; vào ngày âm u, kính lọc này gần như không có gì để tách lớp.</p>
+          <p class="note">Ảnh mẫu là ảnh minh họa được rửa với Scarlet Sky Mono.</p>
+          <p class="feature-links"><a href="/vi/recipes/#rc4">Xem tất cả công thức</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="chapter page-compare" data-chapter="page_compare">
+    <div class="wrap">
+      <h2>Cùng một khung hình, không có và có Scarlet Sky Mono</h2>
+      <p class="lead">Cùng một lần bấm máy, ảnh gốc từ điện thoại và ảnh rửa với Scarlet Sky Mono. Kéo để so sánh.</p>
+      <div class="compare" style="aspect-ratio:2160/1440"><img class="compare-before" src="/img/recipes/scene/no-look-1080.jpg" srcset="/img/recipes/scene/no-look-1080.jpg 1080w, /img/recipes/scene/no-look-2160.jpg 2160w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="2160" height="1440" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="compare-after" src="/img/recipes/scene/scarlet-1080.jpg" srcset="/img/recipes/scene/scarlet-1080.jpg 1080w, /img/recipes/scene/scarlet-2160.jpg 2160w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="2160" height="1440" alt="Cùng một khung hình, không có và có Scarlet Sky Mono" loading="lazy" decoding="async"><label class="compare-label"><span class="sr-only">Cùng một khung hình, không có và có Scarlet Sky Mono</span><input type="range" min="0" max="100" value="50" aria-label="Cùng một khung hình, không có và có Scarlet Sky Mono"></label><span class="compare-tag before">Không công thức</span><span class="compare-tag after">Scarlet Sky Mono</span></div>
+    </div>
+  </section>
+  <section class="chapter rc-cta" data-chapter="page_cta">
+    <div class="wrap">
+      <p class="lead">Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí. Scarlet Sky Mono là một trong các công thức của ứng dụng.</p>
+      <p><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-pages&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Tải về trên App Store"></a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Được Trung Hai tạo nên tại Hà Nội. Mọi bức ảnh trên trang này đều được xử lý bằng Fonder. Ảnh mẫu của các công thức chỉ mang tính minh họa; những ảnh còn lại do chính tác giả chụp.</p>
+  <nav><a href="/vi/">Trang chủ</a><a href="/vi/recipes/">Công thức</a><a href="/vi/diary/">Nhật ký</a><a href="/reel/">Làm reel</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/terms/">Điều khoản</a></nav>
+</footer>
+<div class="consent-bar" hidden>
+  <p>Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?</p>
+  <button class="consent-yes" type="button">Đồng ý</button>
+  <button class="consent-no" type="button">Không</button>
+</div>
+</body>
+</html>

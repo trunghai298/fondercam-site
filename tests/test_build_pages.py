@@ -1,0 +1,96 @@
+import html, json, re, sys, unittest
+from pathlib import Path
+from xml.etree import ElementTree
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import build_pages as b
+from build_home import BuildError
+
+DATA = json.loads((ROOT / "recipes/data/catalogue.json").read_text(encoding="utf-8"))
+OUT = b.build()
+
+
+def page(rel):
+    return OUT[ROOT / rel]
+
+
+class PagesTests(unittest.TestCase):
+    def test_one_page_per_recipe_and_film_in_each_language(self):
+        films = {r["film"]["id"] for r in DATA["recipes"]}
+        for r in DATA["recipes"]:
+            for pre in ("", "vi/"):
+                self.assertIn(ROOT / f"{pre}recipes/{r['id']}/index.html", OUT)
+        for f in films:
+            for pre in ("", "vi/"):
+                self.assertIn(ROOT / f"{pre}films/{f}/index.html", OUT)
+        self.assertEqual(len(OUT), 2 * (len(DATA["recipes"]) + len(films)) + 2)
+
+    def test_recipe_page_carries_its_own_text_in_the_html(self):
+        r = DATA["recipes"][0]
+        html = page(f"recipes/{r['id']}/index.html")
+        self.assertIn(f"<h1>{r['name']}</h1>", html)
+        self.assertIn(b.esc(r["description"]), html)
+        self.assertIn(f'href="/films/{r["film"]["id"]}/"', html)
+        self.assertIn("apps.apple.com", html)
+
+    def test_vietnamese_page_uses_the_apps_vietnamese(self):
+        r = DATA["recipes"][0]
+        vi = json.loads((ROOT / "recipes/data/catalogue.vi.json").read_text(encoding="utf-8"))
+        html = page(f"vi/recipes/{r['id']}/index.html")
+        self.assertIn('<html lang="vi">', html)
+        self.assertIn(b.esc(vi["looks"][r["id"]]["description"]), html)
+        self.assertIn(f'href="/vi/films/{r["film"]["id"]}/"', html)
+
+    def test_canonical_and_hreflang_pair_up(self):
+        r = DATA["recipes"][0]["id"]
+        en, vi = page(f"recipes/{r}/index.html"), page(f"vi/recipes/{r}/index.html")
+        self.assertIn(f'<link rel="canonical" href="https://fondercam.online/recipes/{r}/">', en)
+        self.assertIn(f'<link rel="canonical" href="https://fondercam.online/vi/recipes/{r}/">', vi)
+        for h in (en, vi):
+            self.assertIn(f'hreflang="vi" href="https://fondercam.online/vi/recipes/{r}/"', h)
+            self.assertIn(f'hreflang="x-default" href="https://fondercam.online/recipes/{r}/"', h)
+
+    def test_structured_data_parses(self):
+        html = page(f"films/{DATA['recipes'][0]['film']['id']}/index.html")
+        block = re.search(r'<script type="application/ld\+json">\n(.*?)\n</script>', html, re.S).group(1)
+        self.assertEqual(json.loads(block)[0]["@type"], "BreadcrumbList")
+
+    def test_meta_descriptions_fit(self):
+        for path, text in OUT.items():
+            m = re.search(r'<meta name="description" content="([^"]*)"', text)
+            if m:
+                self.assertLessEqual(len(html.unescape(m.group(1))), b.META_MAX, path)
+
+    def test_sitemap_lists_every_page_once_and_parses(self):
+        root = ElementTree.fromstring(OUT[b.SITEMAP])
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [e.text for e in root.findall("s:url/s:loc", ns)]
+        self.assertEqual(len(locs), len(set(locs)))
+        self.assertIn("https://fondercam.online/", locs)
+        self.assertIn("https://fondercam.online/vi/recipes/", locs)
+        self.assertIn(f"https://fondercam.online/films/{DATA['recipes'][0]['film']['id']}/", locs)
+        self.assertFalse([l for l in locs if "/r/" in l], "the noindex campaign pages stay out")
+
+    def test_robots_points_at_the_sitemap(self):
+        self.assertIn("Sitemap: https://fondercam.online/sitemap.xml", OUT[b.ROBOTS])
+        self.assertNotIn("Disallow: /\n", OUT[b.ROBOTS])
+
+    def test_clip_ends_on_a_word(self):
+        self.assertEqual(b.clip("short"), "short")
+        cut = b.clip("word " * 60)
+        self.assertLessEqual(len(cut), b.META_MAX)
+        self.assertTrue(cut.endswith("word…"))
+
+    def test_missing_page_string_fails_loudly(self):
+        with self.assertRaisesRegex(BuildError, "pages.vi.csv"):
+            b.make_pt("vi", {})("page.nope")
+
+    def test_no_real_stock_names_anywhere(self):
+        for path, text in OUT.items():
+            low = text.lower()
+            for name in b.check_names.__globals__["FORBIDDEN"]:
+                self.assertIsNone(re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", low), f"{path}: {name}")
+
+
+if __name__ == "__main__":
+    unittest.main()
