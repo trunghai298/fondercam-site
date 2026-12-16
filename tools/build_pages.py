@@ -9,6 +9,12 @@ and robots.txt, from the same catalogue the recipes page is built from.
 Usage (from the repository root):
   python3 tools/build_pages.py           # write every page, the sitemap and robots.txt
   python3 tools/build_pages.py --check   # verify they are all current, and nothing stale is left
+  python3 tools/build_pages.py --sync    # first copy each film's canister from the filmcam repo
+
+--sync reads the app's own canister artwork (App/Resources/FilmIcons/<film id>.png in the filmcam
+repo, the same place tools/build_recipes.py --sync reads from) and writes img/films/<film id>.webp
+with cwebp, which keeps the transparency and drops all metadata. Build and --check need only this
+repository.
 
 Every fact on a page comes from recipes/data/: catalogue.json (names, films, descriptions,
 guidance, grain, palettes), catalogue.vi.json (the app's own Vietnamese for those),
@@ -17,13 +23,15 @@ live in recipes/data/pages.vi.csv: English source and Vietnamese, each row marke
 until the owner reviews it. Standard library only.
 """
 import csv
+import shutil
+import subprocess
 import json
 import re
 import sys
 from pathlib import Path
 
 from build_home import APP_BANNER_HEAD, BuildError, app_banner_html, banner_strings, load_occasions
-from build_recipes import (PAGE_CHROME, check_names, check_page, esc, grain_personality, image_dims,
+from build_recipes import (PAGE_CHROME, cfg_filmcam, check_names, check_page, esc, grain_personality, image_dims,
                            load_catalogue_vi, load_data, load_vi_strings, make_tr, swatches_html)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +48,45 @@ APPSTORE = "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=
 STATIC_PAGES = [("/", "/vi/"), ("/recipes/", "/vi/recipes/"), ("/diary/", "/vi/diary/"),
                 ("/reel/", None), ("/support/", "/vi/support/"), ("/privacy/", "/vi/privacy/"), ("/terms/", None)]
 META_MAX = 158
+CANISTERS = ROOT / "img/films"
+CWEBP = shutil.which("cwebp") or "/opt/homebrew/bin/cwebp"
+
+
+def sync_canisters(argv, films):
+    """Each film's canister, from the app's bundle to img/films/<id>.webp."""
+    src = cfg_filmcam(argv) / "App/Resources/FilmIcons"
+    if not src.is_dir():
+        raise BuildError(f"no canister artwork at {src} (config.json `filmcam` or --filmcam PATH)")
+    CANISTERS.mkdir(parents=True, exist_ok=True)
+    for fid in films:
+        png = src / f"{fid}.png"
+        if not png.exists():
+            raise BuildError(f"the app has no canister for film {fid!r} ({png})")
+        subprocess.run([CWEBP, "-quiet", "-q", "86", "-alpha_q", "100", "-m", "6", "-metadata", "none",
+                        str(png), "-o", str(CANISTERS / f"{fid}.webp")], check=True)
+
+
+def webp_size(path):
+    """(width, height) of a WebP, from its VP8X, VP8L or VP8 header."""
+    b = path.read_bytes()[:30]
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        raise BuildError(f"{path.relative_to(ROOT)} is not a WebP")
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        bits = int.from_bytes(b[21:25], "little")
+        return 1 + (bits & 0x3FFF), 1 + ((bits >> 14) & 0x3FFF)
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
+def canister_html(fid, name, pt):
+    path = CANISTERS / f"{fid}.webp"
+    if not path.exists():
+        raise BuildError(f"{path.relative_to(ROOT)} is missing; run python3 tools/build_pages.py --sync")
+    w, h = webp_size(path)
+    return (f'<img class="film-canister" src="/img/films/{esc(fid)}.webp" width="{w}" height="{h}" '
+            f'alt="{esc(pt("page.film.canister_alt", film=name))}" decoding="async">')
 
 
 def load_page_strings():
@@ -286,10 +333,15 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
   <section class="chapter page-main" data-chapter="page_film">
     <div class="wrap">
       {crumbs_html(lang, tr, pt, name)}
-      <p class="kicker">{esc(pt("page.film.kind"))}</p>
-      <h1>{esc(name)}</h1>
-      <p class="lead">{esc(line)}</p>
-      <p class="film-palette">{swatches_html(f["palette"])}<span>{esc(pt("page.film.palette"))}</span></p>
+      <div class="film-hero">
+        {canister_html(fid, name, pt)}
+        <div class="film-text">
+          <p class="kicker">{esc(pt("page.film.kind"))}</p>
+          <h1>{esc(name)}</h1>
+          <p class="lead">{esc(line)}</p>
+          <p class="film-palette">{swatches_html(f["palette"])}<span>{esc(pt("page.film.palette"))}</span></p>
+        </div>
+      </div>
     </div>
   </section>
   <section class="chapter page-related" data-chapter="page_related">
@@ -375,6 +427,8 @@ def generated_dirs():
 
 def main(argv):
     try:
+        if "--sync" in argv:
+            sync_canisters(argv, films_of(load_data()))
         out = build()
         stale = [p for p in generated_dirs() if p not in out]
         if "--check" in argv:
