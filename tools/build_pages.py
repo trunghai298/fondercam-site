@@ -329,6 +329,17 @@ def recipe_page(r, data, films, lang, dims, occasions, tr, pt, cat_vi):
 </main>{chrome_bottom(lang, tr)}"""
 
 
+def film_cta(f, lang, pt):
+    """The closing line: a film that is out is one of Fonder's films; one whose every recipe is still
+    coming arrives in the next update, or on its drop's date when every one of them is a dated drop."""
+    if not all("incoming" in r for r in f["recipes"]):
+        return pt("page.cta.film", film=f["name"])
+    dates = [r["incoming"] for r in f["recipes"]]
+    if all(dates):
+        return pt("page.cta.incoming_on", name=f["name"], date=say_date(min(dates), lang))
+    return pt("page.cta.incoming", name=f["name"])
+
+
 def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
     fid, name = f["id"], f["name"]
     path_en, path_vi = f"/films/{fid}/", f"/vi/films/{fid}/"
@@ -364,7 +375,7 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
       <h2>{esc(pt("page.film.recipes", film=name))}</h2>
       <div class="cards">{"".join(card_html(r, lang, dims, occasions, tr, cat_vi) for r in f["recipes"])}</div>
     </div>
-  </section>{cta_html(lang, pt("page.cta.film", film=name))}
+  </section>{cta_html(lang, film_cta(f, lang, pt))}
 </main>{chrome_bottom(lang, tr)}"""
 
 
