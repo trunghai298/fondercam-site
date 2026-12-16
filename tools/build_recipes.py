@@ -19,6 +19,7 @@ and anatomy renders stay as they are), so the owner's exports are not needed. Wi
   --shipped DIR    the app's resources as its App Store build has them (a `git archive` of the
                    release commit's App/Resources/LookMetadata and Characters). A recipe or film
                    in --filmcam but not here is marked incoming: "Coming soon".
+  --refresh-samples take every recipe's sample from the app again, not only the new ones.
   --drops FILE|URL the recipe drop manifest, the live one the app reads by default. A drop whose
                    `released` date is still ahead is marked incoming with that date.
 Needs swift, sips, ffmpeg and exiftool for --sync; only the standard library otherwise.
@@ -283,6 +284,8 @@ def sync(argv):
     # --keep-photos: every recipe the app ships, its card text and its in-app sample, without
     # the owner's camera exports — the scene strip, hero and anatomy renders stay as they are.
     keep = "--keep-photos" in argv
+    # --refresh-samples: with --keep-photos, every recipe's sample is taken again from the app.
+    refresh = "--refresh-samples" in argv
     old = json.loads(DATA.read_text(encoding="utf-8")) if keep and DATA.exists() else None
     shipped = flag(argv, "--shipped")
     shipped_looks = resource_ids(shipped, "LookMetadata") if shipped else None
@@ -315,7 +318,7 @@ def sync(argv):
             meta = json.loads((filmcam / f"App/Resources/LookMetadata/{look['id']}.json").read_text(encoding="utf-8"))
             film_id = look["filmCharacter"]
             film_meta = json.loads((filmcam / f"App/Resources/FilmMetadata/{film_id}.json").read_text(encoding="utf-8"))
-            if keep and (IMG / f"samples/{look['id']}.jpg").exists():
+            if keep and not refresh and (IMG / f"samples/{look['id']}.jpg").exists():
                 pass   # the sample already on the site stays byte for byte
             elif look["id"] in FACE_SAMPLES:
                 encode(work / f"looks/{look['id']}.jpg", IMG / f"samples/{look['id']}.jpg",

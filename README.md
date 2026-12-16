@@ -59,7 +59,9 @@ edit the sources below, then rebuild.
   first bundled recipe's on the same film, as the app does, and says so. `--shipped DIR` (a
   `git archive` of the App Store build's release commit) marks what is newer than that build as
   "Coming soon"; a drop dated ahead shows "Coming <date>". Sync from a `git archive` of the app's
-  `origin/main` (App/Resources, App/Sources, FilmKit) rather than a working copy on a branch.
+  `origin/main` (App/Resources, App/Sources, FilmKit) rather than a working copy on a branch. `--refresh-samples` takes every recipe's sample from the app again
+  rather than only the new ones. To match what the App Store build shows, overlay that build's
+  `App/Resources/Samples` on the snapshot first.
 - **Build / check:** `python3 tools/build_recipes.py` writes the page from the snapshot;
   `--check` verifies the snapshot, the images (EXIF, size, budget) and that the page is
   current, without the app repo. Real stock and simulation names are refused here as on the
