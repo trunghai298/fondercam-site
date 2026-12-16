@@ -52,6 +52,14 @@ edit the sources below, then rebuild.
   skipped. Sync builds the app's FilmKit package with `tools/siterender/` added, so the anatomy
   pairs (and any no-face sample stand-ins listed in `FACE_SAMPLES`) are real renders through the app's own graph.
   Needs swift, sips, ffmpeg and exiftool; every output is stripped of metadata.
+- **Catalogue only:** `python3 tools/build_recipes.py --sync --keep-photos` refreshes the recipes,
+  films and in-app samples without the owner's exports; the hero, scene strip and anatomy renders
+  and every sample already on the site stay as they are. Every sync also reads the recipe drop
+  manifest (the live one the app reads, or `--drops FILE`); a drop without its own sample shows the
+  first bundled recipe's on the same film, as the app does, and says so. `--shipped DIR` (a
+  `git archive` of the App Store build's release commit) marks what is newer than that build as
+  "Coming soon"; a drop dated ahead shows "Coming <date>". Sync from a `git archive` of the app's
+  `origin/main` (App/Resources, App/Sources, FilmKit) rather than a working copy on a branch.
 - **Build / check:** `python3 tools/build_recipes.py` writes the page from the snapshot;
   `--check` verifies the snapshot, the images (EXIF, size, budget) and that the page is
   current, without the app repo. Real stock and simulation names are refused here as on the
@@ -63,7 +71,9 @@ edit the sources below, then rebuild.
 (`/films/<id>/`), each in English and Vietnamese (`/vi/...`), plus `sitemap.xml` and
 `robots.txt`. It uses the same snapshot as the recipes page, so run it after every
 `build_recipes.py --sync`. `--check` fails when any of them is stale, or when a page is left
-for a recipe that no longer ships (a plain build deletes that page). The labels written only for
+for a recipe that no longer ships (a plain build deletes that page). Film pages show the film's canister:
+`python3 tools/build_pages.py --sync` copies the app's `App/Resources/FilmIcons/<id>.png` to
+`img/films/<id>.webp` (cwebp, transparency kept, metadata dropped). The labels written only for
 these pages live in `recipes/data/pages.vi.csv` (English, Vietnamese, review status). The
 sitemap lists the hand-made pages from `STATIC_PAGES` in the script; the noindex campaign pages
 under `/r/` stay out.

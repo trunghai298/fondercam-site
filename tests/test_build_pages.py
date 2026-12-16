@@ -25,6 +25,11 @@ class PagesTests(unittest.TestCase):
                 self.assertIn(ROOT / f"{pre}films/{f}/index.html", OUT)
         self.assertEqual(len(OUT), 2 * (len(DATA["recipes"]) + len(films)) + 2)
 
+    def test_say_date(self):
+        from build_recipes import say_date
+        self.assertEqual(say_date("2026-12-17", "en"), "17 December")
+        self.assertEqual(say_date("2026-12-17", "vi"), "17 tháng 12")
+
     def test_recipe_page_carries_its_own_text_in_the_html(self):
         r = DATA["recipes"][0]
         html = page(f"recipes/{r['id']}/index.html")
@@ -87,10 +92,25 @@ class PagesTests(unittest.TestCase):
 
     def test_no_real_stock_names_anywhere(self):
         for path, text in OUT.items():
-            low = text.lower()
-            for name in b.check_names.__globals__["FORBIDDEN"]:
-                self.assertIsNone(re.search(r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", low), f"{path}: {name}")
+            b.check_names(text, str(path))   # raises on a real stock or simulation name
 
+    def test_only_the_whole_coined_name_is_allowed(self):
+        b.check_names("Fonder Gold 200", "test")
+        with self.assertRaisesRegex(BuildError, "gold 200"):
+            b.check_names("a Gold 200 look", "test")
+
+    def test_incoming_recipes_say_so(self):
+        coming = [r for r in json.loads((ROOT / "recipes/data/catalogue.json").read_text(encoding="utf-8"))["recipes"] if "incoming" in r]
+        for r in coming:
+            html_en = page(f"recipes/{r['id']}/index.html")
+            self.assertIn("Coming", html_en, r["id"])
+
+    def test_a_borrowed_sample_says_whose_it_is(self):
+        recipes = json.loads((ROOT / "recipes/data/catalogue.json").read_text(encoding="utf-8"))["recipes"]
+        r = next(x for x in recipes if x.get("borrowed"))
+        html_en = page(f"recipes/{r['id']}/index.html")
+        self.assertIn(f'/img/recipes/samples/{r["borrowed"]}.jpg', html_en)
+        self.assertIn("has no sample photo of its own yet", html_en)
 
 if __name__ == "__main__":
     unittest.main()
