@@ -250,28 +250,40 @@
   };
 
   Home.chapters.roll = (gsap) => {
-    // The Film Roll counter, counting down as the section passes — text only, no pin.
-    // Timeline units 0–5 step through STEPS (one unit each), 5–6 is the Develop moment.
-    // Without motion the section simply shows its end state: 01 left, Develop lit.
-    const num = document.querySelector('#ch2b .roll-num');
+    // The Film Roll counter, counting up as the section passes, the way the app's counter beside
+    // the canister does (RollCounter): amber for the last three frames and when the roll is full,
+    // with a small swell on each of those frames, and LAST FRAME in place of "/ 36" on frame 35.
+    // Timeline units 0–6 step through STEPS (one unit each), 6–7 is the Develop moment.
+    // Without motion the section simply shows its end state: 36 of 36, Develop lit.
+    const count = document.querySelector('#ch2b .roll-count');
+    const num = count.querySelector('.roll-num');
     const develop = document.querySelector('#ch2b .roll-develop');
-    const STEPS = [24, 17, 8, 3, 1];
+    const EXPOSURES = 36;
+    const STEPS = [1, 12, 24, 33, 34, 35, 36];
     let tl = null;
     let shown = '';
     const update = () => {
       if (!tl) return;
       const t = tl.time();
       const v = STEPS[Math.min(STEPS.length - 1, Math.max(0, Math.floor(t)))];
+      const remaining = EXPOSURES - v;
+      const amber = remaining <= 3;
       const s = String(v).padStart(2, '0');
-      if (s !== shown) { shown = s; num.textContent = s; }
-      num.classList.toggle('is-low', v <= 3);         // the last frames pulse, like the app
-      develop.classList.toggle('is-on', t >= 5);
+      if (s !== shown) {
+        const first = shown === '';
+        shown = s;
+        num.textContent = s;
+        if (amber && !first && num.animate) num.animate([{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 440, easing: 'ease-out' });
+      }
+      num.classList.toggle('is-amber', amber);
+      count.classList.toggle('is-last', remaining === 1);
+      develop.classList.toggle('is-on', t >= STEPS.length);
     };
     tl = gsap.timeline({
       scrollTrigger: { trigger: '#ch2b .roll-visual', start: 'top 85%', end: 'top 25%', scrub: 0.6 },
       onUpdate: update,
     });
-    tl.to({}, { duration: 6 });
+    tl.to({}, { duration: STEPS.length + 1 });
     update();
   };
 
