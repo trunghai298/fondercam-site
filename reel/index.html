@@ -1800,7 +1800,8 @@ $('addPhotos').onchange = async e => {
   $('msg').textContent = missed ? `could not read ${missed} of ${files.length} photos. try them as jpg.` : '';
   e.target.value = '';
   if (!added.length) return;
-  setPhotos(photos.concat(added));
+  // Your first photos replace the samples; after that, new ones go after the ones you have.
+  setPhotos(onlySamples() ? added : photos.concat(added));
   track('photos_add', { count: added.length, total: photos.length });
 };
 $('useSamples').onclick = () => { pause(); useSamples(); track('samples_use'); };
