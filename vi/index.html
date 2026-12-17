@@ -122,7 +122,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <p class="hero3d-caption" aria-hidden="true">August Roll 400 · Lost Summer Neg</p>
       <p class="kicker">00 · Lắp phim</p>
       <div class="canister-wrap">
-        <picture><source srcset="/img/home/canisters/lost-summer-neg.webp" type="image/webp"><img class="canister" src="/img/home/canisters/lost-summer-neg.png" width="320" height="320" alt="Một hộp phim Fonder" fetchpriority="high"></picture>
+        <!-- The board: every film in its wooden box (the all-films post's board, Y2K Pop Neg's slot empty
+             until 1.9). home/hero3d.js pulls Lost Summer Neg out of it: data-slot is that canister's
+             square of art in board pixels; .board-slot is the empty slot it leaves behind. -->
+        <div class="board" aria-hidden="true"><div class="board-img">
+          <img class="board-photo" src="/img/home/board/board-640.webp" srcset="/img/home/board/board-640.webp 640w, /img/home/board/board-1024.webp 1024w" sizes="(min-width:1200px) 360px, 130vw" width="1280" height="2186" alt="" aria-hidden="true" fetchpriority="high" data-slot="770,1488.69,270">
+          <img class="board-slot" src="/img/home/board/board-slot.webp" width="128" height="264" alt="" aria-hidden="true">
+        </div></div>
+        <picture><img class="canister" src="/img/home/canisters/lost-summer-neg.webp" width="320" height="320" alt="Một hộp phim Fonder"></picture>
         <div class="leader" aria-hidden="true"></div>
       </div>
       <h1>Cảm giác chụp phim, không chỉ là màu phim.</h1>

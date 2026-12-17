@@ -31,6 +31,10 @@ async function start() {
   const THREE = await import('/vendor/three/0.185.0/three.module.min.js');
   const pin = canvas.parentElement, poster = pin.querySelector('.canister');
   const caption = pin.querySelector('.hero3d-caption');
+  // The board the canister is pulled out of first (absent: the canister starts at rest and turns in).
+  const board = pin.querySelector('.board'), boardPhoto = board && board.querySelector('.board-photo');
+  const slotArt = boardPhoto ? boardPhoto.dataset.slot.split(',').map(Number) : null;   // x, y, size in board px
+  const PULL = board ? 0.22 : 0;                       // the share of the pin the pull takes
   const film = canvas.dataset.film, frameIds = canvas.dataset.frames.split(','), developId = canvas.dataset.develop;
   const filmName = canvas.dataset.filmName.toUpperCase();
 
@@ -128,6 +132,7 @@ async function start() {
 
   // ---------- layout: lay the canister over the poster, size everything from it ----------
   let W = 1, H = 1, dpr = 1, canH = 100, stripH = 60, rest = new THREE.Vector3(), printAt = new THREE.Vector3(), printW = 300;
+  let slotH = 100, slotAt = new THREE.Vector3(), boardFade = 1, boardOpacity = '', arcY = 0;
   function layout() {
     const cr = canvas.getBoundingClientRect(), pr = poster.getBoundingClientRect();
     W = Math.max(1, cr.width); H = Math.max(1, cr.height);
@@ -138,8 +143,17 @@ async function start() {
     canH = (a.bottom - a.top) * k;
     const cx = pr.left - cr.left + a.centre * k, cy = pr.top - cr.top + (a.top + a.bottom) / 2 * k;
     rest.set(cx - W / 2, H / 2 - cy, 0);
-    can.scale.setScalar(canH / 2);
     stripH = canH * 0.6;
+    if (slotArt) {
+      // The canister's place on the board: its square of art there, scaled like the board image.
+      const br = boardPhoto.getBoundingClientRect(), kb = br.width / Number(boardPhoto.getAttribute('width'));
+      const [ax, ay, as] = slotArt, ks = as * kb / a.size;
+      slotH = (a.bottom - a.top) * ks;
+      slotAt.set(br.left - cr.left + ax * kb + a.centre * ks - W / 2, H / 2 - (br.top - cr.top + ay * kb + (a.top + a.bottom) / 2 * ks), 0);
+      boardFade = W >= 1200 ? 0.82 : 1;               // the band on a phone goes; the box beside the text dims
+      // Beside the text, the way from the box to its place above the headline crosses the headline: arc over it.
+      arcY = W >= 1200 ? H * 0.2 : 0;
+    }
     shadow.scale.set(canH * 0.75, canH * 1.05, 1); shadow.position.set(rest.x, rest.y - canH * 0.11, -bodyR * canH);
     // The print: in the empty right half on a wide screen, over the canister and dimmed headline on a phone.
     if (W >= 900) {
@@ -180,10 +194,24 @@ async function start() {
   const DEV = 2;                                       // the developing frame's index on the strip
   function render() {
     if (!ready) return;
-    const p = scroll;
-    const spin = eOut(seg(intro, 0, 1.8));
-    can.rotation.set(0.04 * Math.sin(spin * Math.PI), (1 - spin) * Math.PI * 2 + sway * (1 - seg(p, 0, 0.15)) - 0.28 * eInOut(seg(p, 0, 0.5)), 0);
-    can.position.copy(rest);
+    // With the board: out of its slot towards you, one turn, to its place above the headline; the rest of
+    // the pin then plays the strip and the print as p, 0..1. Without it: the intro turn on load.
+    const pull = board ? eInOut(seg(scroll, 0, PULL)) : 1, p = seg(scroll, PULL, 1);
+    const spin = board ? 1 : eOut(seg(intro, 0, 1.8));
+    can.rotation.set(0.04 * Math.sin(spin * Math.PI) + 0.1 * Math.sin(pull * Math.PI),
+      (1 - spin) * Math.PI * 2 + (board ? pull * Math.PI * 2 : 0) + sway * pull * (1 - seg(p, 0, 0.15)) - 0.28 * eInOut(seg(p, 0, 0.5)), 0);
+    if (board) {
+      can.position.lerpVectors(slotAt, rest, pull);
+      can.position.y += Math.sin(pull * Math.PI) * arcY;
+      can.position.z = Math.sin(pull * Math.PI) * canH * 0.9;
+      can.scale.setScalar(lerp(slotH, canH, pull) / 2);
+      shadow.material.opacity = pull;
+      const o = pull > 0 ? String(1 - boardFade * pull) : '';
+      if (o !== boardOpacity) board.style.opacity = boardOpacity = o;
+    } else {
+      can.position.copy(rest);
+      can.scale.setScalar(canH / 2);
+    }
     can.updateMatrixWorld();
     slit.set(bodyR + 0.02, -0.04, 0); can.localToWorld(slit);
 
@@ -225,7 +253,9 @@ async function start() {
     const s = (now - t0) / 1000;
     intro = s; sway = s > 1.8 ? 0.22 * Math.sin((s - 1.8) * 0.9) * Math.min(1, (s - 1.8) / 1.5) : 0;
     render();
-    if (s < 1.8 || scroll < 0.15) raf = requestAnimationFrame(tick);
+    // The sway runs only once the canister is out of the board and before the strip comes.
+    const swaying = board ? scroll >= PULL && seg(scroll, PULL, 1) < 0.15 : s < 1.8 || scroll < 0.15;
+    if (swaying) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
 
@@ -236,7 +266,7 @@ async function start() {
   root.classList.add('hero3d-on');
   wake();
 
-  Home.hero3d = { scroll(t) { scroll = t; if (!raf) render(); if (t < 0.15) wake(); } };
+  Home.hero3d = { scroll(t) { scroll = t; if (!raf) render(); wake(); } };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { render(); wake(); } }).observe(pin);
   document.addEventListener('visibilitychange', wake);
   let rt = 0;

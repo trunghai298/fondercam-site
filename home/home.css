@@ -402,8 +402,7 @@ html.motion .roll-develop.is-on{opacity:1}
 /* The pins' scroll lengths, reserved from the first paint while home.js loads (html.pins, set in the head);
    home.js drops the class in the same task that creates the pins, so nothing below moves. Keep in step
    with the `end` of each chapter's ScrollTrigger. */
-html.pins #ch0 .pin{margin-bottom:45vh}
-html.pins.hero3d #ch0 .pin{margin-bottom:140vh}
+html.pins.hero3d #ch0 .pin{margin-bottom:180vh}
 html.pins #ch1 .pin{margin-bottom:160vh}
 html.pins #ch2 .pin{margin-bottom:120vh}
 html.pins #ch3 .pin{margin-bottom:100vh}
@@ -441,7 +440,7 @@ html.motion .ch-prints .pin{overflow:hidden}
    still under it (the LCP image) and fades out once the scene has drawn its first frame. */
 #ch0{overflow-x:clip}
 .hero3d-canvas,.hero3d-caption{display:none}
-html.hero3d .hero3d-canvas{display:block;position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity .35s ease}
+html.hero3d .hero3d-canvas{display:block;position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s ease}
 html.hero3d #ch0 .pin>:not(.hero3d-canvas):not(.hero3d-caption){position:relative;z-index:1}
 html.motion.hero3d .canister{transform:none}
 html.hero3d .leader{display:none}
@@ -449,3 +448,21 @@ html.hero3d-on .hero3d-canvas{opacity:1}
 html.hero3d-on .canister{opacity:0;transition:opacity .35s ease}
 html.hero3d .hero3d-caption{display:block;position:absolute;top:0;left:calc(50% - 50vw);z-index:3;margin:0;opacity:0;pointer-events:none;white-space:nowrap;
   font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+
+/* 00 opens on the board, every film in its box. The canister and its leader are only the place the
+   3D canister comes to rest once it is pulled out of the board; without the 3D the board is the picture.
+   Phones and narrow screens: a full-width band in the canister's row, on Lost Summer Neg's shelf.
+   1200 px and up: the whole box beside the headline (about 814 px wide), up to the page's right edge. */
+.ch-load .canister-wrap picture,.ch-load .leader{visibility:hidden}
+.board{position:absolute;z-index:0;pointer-events:none;overflow:hidden;
+  top:-14px;bottom:-14px;left:calc(-1 * max(16px, (100vw - 1080px) / 2));width:100vw}
+.board-img{position:absolute;width:128.4vw;aspect-ratio:1280/2186;left:-13.85vw;top:calc(50% - 160.5vw)}
+.board-img img{position:absolute;display:block}
+.board-photo{inset:0;width:100%;height:100%}
+.board-slot{left:65.703%;top:68.71%;width:10%;height:12.077%;opacity:0}
+html.hero3d-on .board-slot{opacity:1}
+@media (min-width:1200px){
+  .board{--m:max(16px, (100vw - 1080px) / 2);--bw:min(calc(min(66svh, 640px) * .5856), calc(100vw - 910px - var(--m)));
+    overflow:visible;top:0;bottom:auto;width:var(--bw);aspect-ratio:1280/2186;left:calc(100vw - 56px - var(--bw) - var(--m))}
+  .board-img{inset:0;width:100%;left:0;top:0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+}

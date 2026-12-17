@@ -9,7 +9,7 @@ and writes, per film in recipes/data/catalogue.json:
   img/films3d/<id>.json   the lathe profile and where the canister sits in its art
 
 The homepage hero (config.json "hero3d": {"film": ...}) and every film page (recipes/film3d.js) read
-them. The hero's poster, the hero film's art flat, is written to img/home/canisters/<id>.{webp,png}.
+them. The hero's resting canister, the hero film's art flat, is written to img/home/canisters/<id>.webp.
 
 usage: build_canister3d.py [--filmcam PATH] [--check]
 --check only verifies every film's files exist and are in budget.
@@ -47,7 +47,7 @@ def catalogue_films():
 
 
 def check(films, hero):
-    bad = [f"missing {f.relative_to(ROOT)}" for f in (POSTERS / f"{hero}.webp", POSTERS / f"{hero}.png") if not f.exists()]
+    bad = [f"missing {f.relative_to(ROOT)}" for f in (POSTERS / f"{hero}.webp",) if not f.exists()]
     for film in films:
         webp, prof = OUT / f"{film}.webp", OUT / f"{film}.json"
         if not (webp.exists() and prof.exists()):
@@ -87,7 +87,6 @@ def bake(filmcam, films, hero):
         png = tmp / f"{hero}.png"
         run("sips", "-s", "format", "png", tmp / f"{hero}.heic", "--out", png, capture_output=True)
         run("cwebp", "-quiet", "-q", "86", "-alpha_q", "90", "-resize", "640", "640", "-metadata", "none", png, "-o", POSTERS / f"{hero}.webp")
-        run("sips", "-Z", "480", png, "--out", POSTERS / f"{hero}.png", capture_output=True)
     print(f"build_canister3d: baked {len(films)} films")
 
 
