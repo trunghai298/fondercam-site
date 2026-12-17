@@ -12,8 +12,9 @@ const dialog = document.querySelector('.shelf-pick');
 const DATA = JSON.parse(document.getElementById('shelf-data').textContent);
 const L = JSON.parse(document.getElementById('shelf-labels').textContent);
 const conn = navigator.connection;
-const allow3d = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  && 'WebGL2RenderingContext' in window && !(conn && conn.saveData);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const allow3d = !reduced && 'WebGL2RenderingContext' in window && !(conn && conn.saveData);
+const CLOSE = 300;                                 // ms: the card's own way out (recipes/page.css, pick-out)
 
 const FLY = 0.8;                                   // seconds, out of the slot or back into it
 const LATE = 450;                                  // ms: assets slower than this skip the flight and turn in place
@@ -62,17 +63,23 @@ function putBack() {
   const s = session;
   if (!s || s.closing) return;
   s.closing = true;
-  if (s.can && s.phase !== 'gone') {
+  // The card sinks away at once; the room clears while the canister flies home, or with the card
+  // when there is no canister in flight.
+  const flying = s.can && s.phase !== 'gone';
+  dialog.classList.add('closing');
+  dialog.classList.toggle('quick', !flying);
+  if (flying) {
     s.a0 = s.angle; s.phase = 'out'; s.p0 = performance.now(); s.from = slotOf(s); s.dragging = false;
     s.li.classList.add('shelf-out'); wake();
   }
-  else finish(s);
+  else setTimeout(() => finish(s), reduced ? 0 : CLOSE);
 }
 
 function finish(s) {
   drop3d(s);
   if (session === s) session = null;
   dialog.close();
+  dialog.classList.remove('closing', 'quick');
   dialog.replaceChildren();
   document.documentElement.classList.remove('shelf-open');
   s.link.focus({ preventScroll: true });

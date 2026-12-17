@@ -64,10 +64,27 @@ html.shelf-open{overflow:hidden}
 .shelf-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;
   background:transparent;color:var(--ink);overflow:auto}
 .shelf-pick[open]{display:grid;place-items:center}
-.shelf-pick::backdrop{background:rgba(10,8,6,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.shelf-pick::backdrop{background:rgba(10,8,6,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pick-dim .4s ease both}
 .pick-card{position:relative;z-index:1;width:min(760px,100%);display:grid;gap:8px 28px;padding:22px 22px 26px;border-radius:12px;
-  background:var(--plastic);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pick-in .32s ease both}
-@keyframes pick-in{from{opacity:0;transform:translateY(16px)}}
+  background:var(--plastic);box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:50% 60%;
+  animation:pick-in .5s cubic-bezier(.2,.8,.2,1) .08s both}
+/* Opening, with the canister's flight: the room dims and blurs, the card rises and settles, and its
+   text follows line by line. Closing (.closing, set by recipes/shelf.js): the card sinks away at once
+   and the room clears while the canister flies home; .quick when there is no canister to wait for. */
+@keyframes pick-dim{from{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
+@keyframes pick-in{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes pick-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pick-out{to{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes pick-clear{to{opacity:0}}
+.pick-text>*,.pick-close{animation:pick-up .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.2s + var(--i,0) * .05s)}
+.pick-text>:nth-child(2){--i:1} .pick-text>:nth-child(3){--i:2} .pick-text>:nth-child(4){--i:3}
+.pick-text>:nth-child(5){--i:4} .pick-text>:nth-child(6){--i:5} .pick-close{--i:3}
+.shelf-pick.closing .pick-card{animation:pick-out .3s cubic-bezier(.4,0,1,1) forwards}
+.shelf-pick.closing::backdrop{animation:pick-clear .6s ease .18s forwards}
+.shelf-pick.closing.quick::backdrop{animation-duration:.3s;animation-delay:0s}
+@media (prefers-reduced-motion:reduce){
+  .shelf-pick::backdrop,.pick-card,.pick-text>*,.pick-close,.shelf-pick.closing .pick-card,.shelf-pick.closing::backdrop{animation:none}
+}
 .pick-stage{position:relative;display:grid;justify-items:center;gap:6px;touch-action:pan-y}
 .pick-img{width:clamp(160px,46vw,240px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .pick-3d .pick-stage{cursor:grab}
