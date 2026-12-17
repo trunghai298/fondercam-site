@@ -525,6 +525,16 @@ html.motion .gr-fill{transform:scaleX(.3)}
 html.motion :is(.kel-pos,.gr-pos,.sheet-track,.cam-sheet,.cam-panel){transform:none}  /* set by home.js in % */
 html.motion .canister{transform:translateX(-120vw) rotate(-540deg)}
 html.motion .leader{transform:scaleX(0)}
+/* The pinned Develop section fits the screen under the nav: on wide screens the comparison is capped
+   so copy + comparison fit beside the phone; on narrow ones the phone shrinks (not below 210px) so
+   the comparison fits under it. */
+@media (min-width:900px){
+  html.motion .ch-develop .pin{min-height:calc(100svh - 60px);padding:12px 0;row-gap:20px}
+  html.motion .ch-develop .compare{width:min(100%, calc((100svh - 60px) * .52))}
+}
+@media (max-width:899px){
+  html.motion .ch-develop .phone{--pw:clamp(210px, calc((100svh - 128px - (100vw - 32px) * 2 / 3) / 2.09), min(270px, 70vw))}
+}
 html.motion .ch-develop :is(.st-dev,.c-dev,.m-dev,.n-dev,.f-dev,.fn-dim,.app-tabs){opacity:1}
 html.motion .ch-develop :is(.st-done,.c-done,.m-done,.n-done,.f-done,.fn-on,.tab-on,.app-frame img){opacity:0}
 html.motion .ch-develop .app-tabs .tab-on.t-develop{opacity:1}
