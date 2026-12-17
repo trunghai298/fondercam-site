@@ -365,16 +365,45 @@ html.motion .roll-develop{opacity:.25}
 html.motion .roll-develop.is-on{opacity:1}
 @media (max-width:899px){ html.motion .ch-roll .pin{padding-top:72px} .roll-stage{max-width:min(100%,58svh)} .roll-num{font-size:clamp(48px,13vw,72px)} }
 
-/* 3 · Prints */
+/* 3 · Prints. With motion, pinned: the two rolls hang to dry in the safelight as negative strips, one
+   per film; their frames come up one by one; the lights come on and each frame lifts off the strip as
+   its print, into the fan. The contact sheet follows below the pin. A strip frame is its print's own
+   picture turned along the strip, with the same file over it inverted and masked orange (the
+   negative), so the strips add no image bytes. Without motion: the fan and the contact sheet. */
 .ch-prints{--ground:var(--paper);--prev-ground:var(--charcoal);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
-.envelope{display:none}
 .fan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .print-card{background:#fbf7ef;padding:8px 8px 34px;box-shadow:0 8px 20px rgba(60,40,20,.25);position:relative;transform:rotate(calc((var(--i) - 2.5) * 1.6deg))}
 .print-card img{width:100%}  /* each print keeps its own ratio (width/height attributes), border intact */
 .pencil{position:absolute;left:10px;bottom:6px;font:400 20px var(--hand);color:var(--pencil)}
-.contact{margin:0;display:grid;gap:8px}
+.ch-prints>.contact{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:8px 0 64px;display:grid;gap:8px}
 .contact img{width:100%;aspect-ratio:16/11}
 .contact figcaption{font:400 20px var(--hand);color:var(--pencil)}
+.prints-dark,.strips{display:none}
+.prints-stage{position:relative}
+html.motion .ch-prints .pin{align-content:center;padding:64px 0 28px;gap:22px}
+@media (min-width:900px){ html.motion .ch-prints .pin{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:48px} }
+html.motion .ch-prints .copy{position:relative;z-index:1}
+html.motion .prints-dark{display:block;position:absolute;z-index:0;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
+  background:radial-gradient(ellipse 55% 50% at 72% 18%,rgba(196,36,26,.34),transparent 70%),#1a0a08}
+html.motion .prints-stage{z-index:1;height:min(66svh,560px);container-type:size}
+@media (max-width:899px){ html.motion .prints-stage{height:44svh} }
+html.motion .fan{position:absolute;inset:0;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:4cqh 3%}
+html.motion .print-card{will-change:transform}
+@media (max-width:899px){ html.motion .print-card{padding:5px 5px 24px} html.motion .pencil{font-size:15px;left:7px;bottom:3px} }
+html.motion .strips{display:flex;position:absolute;inset:0;justify-content:center;gap:9%;padding-top:4cqh;z-index:1;pointer-events:none}
+html.motion .strips::before{content:"";position:absolute;left:4%;right:4%;top:calc(4cqh - 9px);height:2px;background:rgba(255,236,220,.22)}
+.strip{position:relative;width:28cqh;height:92cqh;display:grid;align-content:start;row-gap:1.6cqh;padding:5cqh 0 3cqh;
+  background:repeating-linear-gradient(to bottom,#160806 0 1.6cqh,transparent 1.6cqh 3.4cqh) 3% 0/9% 100% no-repeat,
+    repeating-linear-gradient(to bottom,#160806 0 1.6cqh,transparent 1.6cqh 3.4cqh) 97% 0/9% 100% no-repeat,
+    linear-gradient(90deg,#8d4a1f,#a95d28 50%,#8d4a1f)}
+.strip .clip{position:absolute;left:50%;top:-1.4cqh;width:40%;height:3.2cqh;transform:translateX(-50%);border-radius:2px;background:linear-gradient(#3a3633,#1d1b1a);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.strip .edge{position:absolute;right:1.5%;top:6cqh;writing-mode:vertical-rl;font:500 1.5cqh/1 var(--mono);letter-spacing:.2em;color:rgba(255,214,160,.75)}
+.sframe{position:relative;display:block;width:72%;margin:0 auto;aspect-ratio:3/4;overflow:hidden;background:#0d0705}
+.sframe img{position:absolute;left:50%;top:50%;width:133.34%;height:75%;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+.sneg{position:absolute;inset:0}
+.sneg img{filter:invert(1) contrast(.85) brightness(1.05)}
+.sneg::after{content:"";position:absolute;inset:0;background:#d77a33;mix-blend-mode:multiply;opacity:.85}
+.strip .safe{position:absolute;inset:-2cqh 0 0;background:rgba(214,40,26,.5);mix-blend-mode:multiply;pointer-events:none}
 
 /* 3b · Recipes teaser: a light strip on the same paper, not pinned. */
 .ch-recipes-teaser{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
@@ -467,7 +496,7 @@ html.pins.hero3d #ch0 .pin{margin-bottom:180vh}
 html.pins #ch1 .pin{margin-bottom:160vh}
 html.pins #ch2 .pin{margin-bottom:120vh}
 html.pins #ch2b .pin{margin-bottom:240vh}
-html.pins #ch3 .pin{margin-bottom:100vh}
+html.pins #ch3 .pin{margin-bottom:200vh}
 
 /* Start states: only while motion runs (set in the head, taken off by home.js if it cannot run; never with no JS or Reduce Motion). */
 html.motion .cam-vf img:not(.vf-1){opacity:0}
@@ -493,10 +522,6 @@ html.motion .ch-develop .app-tabs .tab-on.t-develop{opacity:1}
 html.motion .app-bar-fill{transform:scaleX(0)}
 html.motion .ticket{transform:translateY(-110%)}
 html.motion .ch-ticket .pin{overflow:hidden}
-html.motion .ch-prints .pin{overflow:hidden}
-@media (min-width:700px){
-  html.motion .envelope{display:block;position:absolute;inset:auto 0 0 0;height:40%;background:#d8c7a6;z-index:2}
-}
 
 /* 00 in 3D (home/hero3d.js): the canvas spans the screen behind the hero's text; the poster stays
    still under it (the LCP image) and fades out once the scene has drawn its first frame. */
