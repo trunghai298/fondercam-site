@@ -1040,7 +1040,7 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 {APP_BANNER_HEAD}
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
-<link rel="stylesheet" href="/home/home.css?v=4">
+<link rel="stylesheet" href="/home/home.css?v=5">
 <link rel="stylesheet" href="/recipes/recipes.css?v=5">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>
