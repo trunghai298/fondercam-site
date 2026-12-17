@@ -151,10 +151,16 @@ async function start3d(s) {
   dialog.append(canvas);
   fit();
   s.to = over(s.poster, profile);
-  s.from = performance.now() - s.t0 > LATE ? s.to : slotOf(s);    // slow assets: turn in place, no flight
+  s.inPlace = performance.now() - s.t0 > LATE;                       // slow assets: turn in place, no flight
+  s.from = s.inPlace ? s.to : slotOf(s);
   s.angle = 0; s.vel = 0; s.phase = 'in'; s.p0 = performance.now();
   s.card.classList.add('pick-3d');
-  if (s.from !== s.to) s.li.classList.add('shelf-out');
+  if (!s.inPlace) s.li.classList.add('shelf-out');
+  // And once more when the card has stopped, in case the flight landed first.
+  s.card.addEventListener('animationend', (e) => {
+    if (e.target !== s.card || session !== s || !s.can || s.phase !== 'rest') return;
+    s.to = s.from = over(s.poster, s.profile); wake();
+  });
   bindDrag(s);
   wake();
 }
@@ -197,13 +203,16 @@ function frame(now) {
   const s = session;
   if (!s || !s.can || !engine) return;
   let t, z = 0, more = true;
+  // The card rises into place as the canister flies (recipes/page.css, pick-in): keep the landing spot
+  // on the card's picture as it moves, so the canister settles where the picture finally is.
+  if (s.phase === 'in') { s.to = over(s.poster, s.profile); if (s.inPlace) s.from = s.to; }
   if (s.phase === 'in' || s.phase === 'out') {
     // t runs 0 (in the slot) to 1 (in the panel); the canister comes towards you on the way and turns
     // once, so it leaves and arrives label-front, matching the picture on the shelf.
     const u = clamp((now - s.p0) / 1000 / FLY), e = ease(u);
     t = s.phase === 'in' ? e : 1 - e;
     s.angle = s.phase === 'in' ? -Math.PI * 2 * (1 - e) : s.a0 + (Math.PI * 2 - s.a0) * e;
-    z = Math.sin(t * Math.PI) * s.to.h * 0.8 * (s.from === s.to ? 0 : 1);
+    z = Math.sin(t * Math.PI) * s.to.h * 0.8 * (s.phase === 'in' && s.inPlace ? 0 : 1);
     if (u >= 1) {
       if (s.phase === 'out') { finish(s); return; }
       s.phase = 'rest'; s.angle = 0;

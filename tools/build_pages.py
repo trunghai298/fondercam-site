@@ -83,7 +83,7 @@ def webp_size(path):
 
 # The film pages' 3D canister (recipes/film3d.js), baked per film by tools/build_canister3d.py.
 FILM3D_MODULE = "/recipes/film3d.js?v=1"
-SHELF_MODULE = "/recipes/shelf.js?v=2"
+SHELF_MODULE = "/recipes/shelf.js?v=3"
 
 
 def canister_html(fid, name, pt):
