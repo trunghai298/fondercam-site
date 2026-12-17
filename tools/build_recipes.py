@@ -779,6 +779,7 @@ def catalogue_section(data, dims, occasions, tr, lang, cat_vi=None):
       <p class="kicker">{esc(tr("catalogue.kicker", "The catalogue"))}</p>
       <h2>{esc(tr("catalogue.title", "Every recipe that ships"))}</h2>
       <p class="lead">{esc(lead)}</p>
+      <p class="feature-links"><a href="{"/vi" if lang == "vi" else ""}/films/">{esc(tr("catalogue.shelf", "Or browse them by film, on the film shelf →"))}</a></p>
       <div class="cards">{"".join(cards)}</div>
     </div>
   </section>"""

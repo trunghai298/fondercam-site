@@ -24,3 +24,63 @@
 .film3d-grab .film3d{cursor:grabbing}
 .film3d-on .film3d{opacity:1}
 .film3d-on .film-canister{opacity:0;transition:opacity .3s ease}
+/* /films/: the film shelf. A wooden box of every film's canister, one link each. The rows of planks are
+   the list's own background, a row tall, so every row (the last, part-filled one too) has its shelf;
+   each film's name is printed on the plank's front edge under it. */
+.page-shelf{padding-bottom:24px}
+.page-shelf .wrap{display:grid;gap:18px}
+.shelf-box{--img:78px;--row:calc(var(--img) + 30px);--plank:24px;
+  width:min(1080px, calc(100% - 24px));margin:34px auto 0;padding:14px 12px 12px;border-radius:6px;
+  background:linear-gradient(90deg,#3b281b,#5a3d29 18%,#4a3222 52%,#5d402b 84%,#3b281b);
+  box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,200,.18)}
+.shelf{list-style:none;margin:0;padding:0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--img) * .74),1fr));
+  grid-auto-rows:var(--row);border-radius:2px;box-shadow:inset 0 10px 24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.5);
+  background:
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--row) - var(--plank) - 4px),
+      #8a6446 calc(var(--row) - var(--plank) - 4px) calc(var(--row) - var(--plank)),
+      #5b3e2a calc(var(--row) - var(--plank)) calc(var(--row) - 3px),#24170f calc(var(--row) - 3px) var(--row)),
+    radial-gradient(120% 70% at 50% 0%,#2b211a,#15100c)}
+.shelf li{min-width:0}
+.shelf-can{position:relative;display:grid;grid-template-rows:1fr var(--plank);grid-template-columns:minmax(0,1fr);height:100%;justify-items:center;
+  color:inherit;text-decoration:none;outline:none}
+.shelf-img{align-self:end;width:var(--img);max-width:none;height:var(--img);margin-bottom:-2px;background:none;
+  filter:drop-shadow(0 6px 5px rgba(0,0,0,.55));transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.shelf-can:hover .shelf-img,.shelf-can:focus-visible .shelf-img{transform:translateY(-7px)}
+.shelf-can:focus-visible .shelf-name{outline:2px solid var(--amber);outline-offset:1px}
+.shelf-name{align-self:center;max-width:100%;max-height:100%;padding:0 2px;overflow:hidden;text-align:center;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font:600 7.5px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:rgba(255,236,210,.8)}
+.shelf-tag{position:absolute;top:4px;left:50%;translate:-50% 0;padding:2px 5px;border-radius:3px;white-space:nowrap;
+  background:var(--amber);color:var(--paper-ink);font:700 8px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.shelf-out .shelf-img{visibility:hidden}
+@media (min-width:700px){ .shelf-box{--img:116px;--plank:28px;padding:18px 18px 16px} .shelf-name{font-size:9.5px;letter-spacing:.05em} .shelf-tag{font-size:9px} }
+
+/* recipes/shelf.js: the film taken off the shelf. The dialog fills the screen so the 3D canister's
+   canvas, inside it, can start from the canister's place on the shelf; the card holds the text. */
+html.shelf-open{overflow:hidden}
+.shelf-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;
+  background:transparent;color:var(--ink);overflow:auto}
+.shelf-pick[open]{display:grid;place-items:center}
+.shelf-pick::backdrop{background:rgba(10,8,6,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pick-card{position:relative;z-index:1;width:min(760px,100%);display:grid;gap:8px 28px;padding:22px 22px 26px;border-radius:12px;
+  background:var(--plastic);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pick-in .32s ease both}
+@keyframes pick-in{from{opacity:0;transform:translateY(16px)}}
+.pick-stage{position:relative;display:grid;justify-items:center;gap:6px;touch-action:pan-y}
+.pick-img{width:clamp(160px,46vw,240px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.pick-3d .pick-stage{cursor:grab}
+.pick-3d .pick-img{visibility:hidden}
+.pick-drag{margin:0;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);visibility:hidden}
+.pick-3d .pick-drag{visibility:visible}
+.pick-text{display:grid;gap:12px;align-content:start}
+.pick-text h2{margin:0;font:700 clamp(28px,5vw,40px)/1.05 var(--display);letter-spacing:-.02em}
+.pick-text .lead{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.pick-text h3{margin:6px 0 0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pick-recipes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pick-recipes a{display:block;padding:6px 12px;border-radius:999px;background:#3a3633;color:var(--ink);font-size:14px;text-decoration:none}
+.pick-recipes a:hover{background:#4a4541}
+.pick-open{justify-self:start;margin-top:6px;padding:10px 18px;border-radius:999px;background:var(--amber);color:var(--paper-ink);
+  font-weight:600;text-decoration:none}
+.pick-close{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;
+  background:#3a3633;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.shelf-fly{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+@media (min-width:700px){ .pick-card{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:30px 34px 32px} }

@@ -23,7 +23,7 @@ class PagesTests(unittest.TestCase):
         for f in films:
             for pre in ("", "vi/"):
                 self.assertIn(ROOT / f"{pre}films/{f}/index.html", OUT)
-        self.assertEqual(len(OUT), 2 * (len(DATA["recipes"]) + len(films)) + 2)
+        self.assertEqual(len(OUT), 2 * (len(DATA["recipes"]) + len(films) + 1) + 2)   # + the shelf, sitemap, robots
 
     def test_film_pages_carry_the_3d_canister_and_recipe_pages_do_not(self):
         films = sorted({r["film"]["id"] for r in DATA["recipes"]})
@@ -36,6 +36,31 @@ class PagesTests(unittest.TestCase):
             self.assertTrue((ROOT / f"img/films3d/{f}.webp").exists(), f)
             self.assertIn("art", json.loads((ROOT / f"img/films3d/{f}.json").read_text()), f)
         self.assertNotIn("film3d.js", page(f"recipes/{DATA['recipes'][0]['id']}/index.html"))
+
+    def test_the_shelf_lists_every_film_once_and_loads_only_its_own_script(self):
+        films = list(dict.fromkeys(r["film"]["id"] for r in DATA["recipes"]))
+        for pre in ("", "vi/"):
+            html = page(f"{pre}films/index.html")
+            hrefs = re.findall(r'<a class="shelf-can" href="([^"]+)" data-film="([^"]+)"', html)
+            self.assertEqual([f for _, f in hrefs], films)
+            self.assertEqual({h for h, _ in hrefs}, {f"/{pre}films/{f}/" for f in films})
+            self.assertIn(f'<script type="module" src="{b.SHELF_MODULE}"></script>', html)
+            self.assertNotIn("film3d.js", html)
+            # What the pulled-out canister shows comes with the page: name, line and recipe links per film.
+            data = json.loads(re.search(r'<script type="application/json" id="shelf-data">(.*?)</script>', html, re.S).group(1))
+            self.assertEqual(list(data), films)
+            first = DATA["recipes"][0]
+            self.assertIn({"name": first["name"], "href": f"/{pre}recipes/{first['id']}/"}, data[first["film"]["id"]]["recipes"])
+        self.assertNotIn("shelf.js", page(f"films/{films[0]}/index.html"))
+
+    def test_film_pages_lead_back_to_the_shelf(self):
+        f = DATA["recipes"][0]["film"]["id"]
+        self.assertIn('<a href="/films/">Films</a>', page(f"films/{f}/index.html"))
+        self.assertIn('<a href="/vi/films/">', page(f"vi/films/{f}/index.html"))
+        self.assertIn('<a href="/recipes/">', page(f"recipes/{DATA['recipes'][0]['id']}/index.html"))
+
+    def test_sitemap_lists_the_shelf(self):
+        self.assertIn("<loc>https://fondercam.online/films/</loc>", OUT[b.SITEMAP])
 
     def test_say_date(self):
         from build_recipes import say_date

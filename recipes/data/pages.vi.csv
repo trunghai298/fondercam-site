@@ -22,3 +22,14 @@ page.film.canister_alt,A roll of {film} in its canister,Một cuộn {film} tron
 page.recipe.borrowed_note,"{name} has no sample photo of its own yet, so this is {lender}'s, on the same film.","{name} chưa có ảnh mẫu riêng, nên đây là ảnh của {lender}, cùng màu phim.",draft
 page.cta.incoming,"{name} arrives in the next Fonder update. Fonder is a film camera app for iPhone, free to download.","{name} sẽ có trong bản cập nhật tới của Fonder. Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí.",draft
 page.cta.incoming_on,"{name} arrives in Fonder on {date}. Fonder is a film camera app for iPhone, free to download.","{name} sẽ có trong Fonder vào ngày {date}. Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí.",draft
+page.films.title,Every film in Fonder: the film shelf · Fonder,Tất cả màu phim trong Fonder: kệ phim · Fonder,draft
+page.films.meta,"All {count} films in Fonder, the film camera app for iPhone. Take a canister off the shelf to see what the film does and the recipes built on it.","Tất cả {count} màu phim trong Fonder, ứng dụng máy ảnh phim cho iPhone. Lấy một hộp phim trên kệ để xem màu phim đó làm gì và các công thức dựng trên nó.",draft
+page.films.crumb,Films,Màu phim,draft
+page.films.kicker,The film shelf,Kệ phim,draft
+page.films.h1,Every film in Fonder,Tất cả màu phim trong Fonder,draft
+page.films.lead,"{count} films, each with its own colour and grain. Take a canister off the shelf to see what it does and the recipes built on it.","{count} màu phim, mỗi màu có màu sắc và hạt riêng. Lấy một hộp phim trên kệ để xem nó làm gì và các công thức dựng trên nó.",draft
+page.films.open,Open the film,Xem màu phim,draft
+page.films.recipes,Recipes on it,Các công thức trên nó,draft
+page.films.close,Put it back,Cất lại,draft
+page.films.drag,Drag to turn it,Kéo để xoay,draft
+page.films.cta,"Fonder is a film camera app for iPhone, free to download. Every film on this shelf is in it.","Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí. Mọi màu phim trên kệ này đều có trong ứng dụng.",draft
