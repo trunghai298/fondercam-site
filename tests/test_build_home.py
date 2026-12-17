@@ -199,8 +199,28 @@ class PageTests(unittest.TestCase):
                     self.assertIn('aria-hidden="true"', tag, tag)
 
     def test_scripts_deferred(self):
+        # A module script is deferred by the spec, so it needs no attribute.
         for tag in re.findall(r"<script\b[^>]*src=[^>]*>", self.en):
-            self.assertIn("defer", tag)
+            if 'type="module"' not in tag:
+                self.assertIn("defer", tag)
+
+    def test_hero3d_hooks(self):
+        for rel in ("index.html", "vi/index.html"):
+            page = self.pages[rel]
+            canvas = re.search(r'<canvas class="hero3d-canvas"[^>]*>', page).group(0)
+            self.assertIn('aria-hidden="true"', canvas)
+            self.assertIn('data-film="lost-summer-neg"', canvas)
+            self.assertIn('data-frames="cityneg,siesta,augustroll,fogline,folio"', canvas)
+            self.assertIn('data-develop="augustroll"', canvas)
+            self.assertIn('August Roll 400 · Lost Summer Neg', page)
+            self.assertIn('<script type="module" src="/home/hero3d.js', page)
+            self.assertIn('/img/home/canisters/lost-summer-neg.webp', page)
+
+    def test_hero3d_config_rejects_unknown_frame(self):
+        cfg = json.loads((b.ROOT / "config.json").read_text())
+        cfg["hero3d"] = dict(cfg["hero3d"], frames=["cityneg", "siesta", "nope", "fogline"], develop="nope")
+        with self.assertRaises(b.BuildError):
+            b.hero3d_values(cfg)
 
     def test_pages_are_current(self):
         for rel, content in self.pages.items():

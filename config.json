@@ -5,5 +5,16 @@
   "threads": "https://www.threads.com/@fonder.app",
   "testflight": "",
   "appstore": "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=site-home&mt=8",
-  "ga4": "G-XY9H5LMRP0"
+  "ga4": "G-XY9H5LMRP0",
+  "hero3d": {
+    "film": "lost-summer-neg",
+    "frames": [
+      "cityneg",
+      "siesta",
+      "augustroll",
+      "fogline",
+      "folio"
+    ],
+    "develop": "augustroll"
+  }
 }
