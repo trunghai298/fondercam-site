@@ -80,13 +80,19 @@ def webp_size(path):
     return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
 
 
+# The film pages' 3D canister (recipes/film3d.js), baked per film by tools/build_canister3d.py.
+FILM3D_MODULE = "/recipes/film3d.js?v=1"
+
+
 def canister_html(fid, name, pt):
     path = CANISTERS / f"{fid}.webp"
     if not path.exists():
         raise BuildError(f"{path.relative_to(ROOT)} is missing; run python3 tools/build_pages.py --sync")
     w, h = webp_size(path)
-    return (f'<img class="film-canister" src="/img/films/{esc(fid)}.webp" width="{w}" height="{h}" '
-            f'alt="{esc(pt("page.film.canister_alt", film=name))}" decoding="async">')
+    # The wrapper holds recipes/film3d.js's canvas over the image when the 3D canister runs.
+    return (f'<div class="film-canister-wrap"><img class="film-canister" src="/img/films/{esc(fid)}.webp" '
+            f'width="{w}" height="{h}" alt="{esc(pt("page.film.canister_alt", film=name))}" decoding="async" '
+            f'data-film="{esc(fid)}"></div>')
 
 
 def load_page_strings():
@@ -133,7 +139,7 @@ def films_of(data):
 
 # ---------------------------------------------------------------------------- page parts
 
-def head(lang, title, description, path_en, path_vi, image, ld):
+def head(lang, title, description, path_en, path_vi, image, ld, module=None):
     self_path = path_en if lang == "en" else path_vi
     vn_preload = ('\n<link rel="preload" href="/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>'
                   if lang == "vi" else "")
@@ -159,9 +165,9 @@ def head(lang, title, description, path_en, path_vi, image, ld):
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/recipes/recipes.css?v=5">
-<link rel="stylesheet" href="/recipes/page.css?v=2">
+<link rel="stylesheet" href="/recipes/page.css?v=3">
 <script defer src="/recipes/recipes.js"></script>
-<script defer src="/home/consent.js"></script>
+<script defer src="/home/consent.js"></script>{f'{chr(10)}<script type="module" src="{module}"></script>' if module else ""}
 <script type="application/ld+json">
 {body}
 </script>
@@ -353,7 +359,7 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
     # A film whose every recipe is still coming is itself coming: say so where it is named.
     coming = all("incoming" in r for r in f["recipes"])
     kind = pt("page.film.kind") + (f' · {tr("catalogue.incoming", "Coming soon")}' if coming else "")
-    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{first}.jpg", ld)}
+    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{first}.jpg", ld, FILM3D_MODULE)}
 {chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
 <main>
   <section class="chapter page-main" data-chapter="page_film">

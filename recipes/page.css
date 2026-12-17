@@ -14,4 +14,13 @@
 .film-hero{display:grid;gap:18px 40px;align-items:center}
 .film-text{display:grid;gap:22px;align-content:start}
 .film-canister{width:clamp(132px,34vw,220px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
-@media (min-width:800px){ .film-hero{grid-template-columns:minmax(0,1fr) auto} .film-canister{order:2} }
+@media (min-width:800px){ .film-hero{grid-template-columns:minmax(0,1fr) auto} .film-canister-wrap{order:2} }
+/* recipes/film3d.js: the 3D canister's canvas over the image, a little larger for the drop shadow.
+   It takes over once it has drawn; the image stays underneath as the fallback. */
+.film-canister-wrap{position:relative;justify-self:start;line-height:0}
+.film-canister-wrap .film-canister{display:block}
+.film3d{position:absolute;inset:-12%;width:124%;height:124%;opacity:0;transition:opacity .3s ease;
+  touch-action:pan-y;cursor:grab;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.film3d-grab .film3d{cursor:grabbing}
+.film3d-on .film3d{opacity:1}
+.film3d-on .film-canister{opacity:0;transition:opacity .3s ease}

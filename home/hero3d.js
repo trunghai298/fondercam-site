@@ -9,6 +9,8 @@
 // context, a missing file, an exception) hands back to the poster and the CSS leader through
 // FonderHome.heroFallback() without touching the other chapters. Frames are drawn only when
 // something moves: the scroll, the short intro turn, or the slow idle sway while the hero is in view.
+import { addLights, loadImage, loadProfile, makeCanister } from './canister3d.js';
+
 const root = document.documentElement;
 const canvas = document.querySelector('#ch0 canvas.hero3d-canvas');
 const Home = window.FonderHome || {};
@@ -40,9 +42,9 @@ async function start() {
   renderer.toneMapping = THREE.NoToneMapping;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fallback(); }, { once: true });
 
-  const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => rej(new Error(`hero3d: ${src}`)); i.src = src; });
+  const loadImg = loadImage;
   const [profile, labelImg, printImg, ...frameImgs] = await Promise.all([
-    fetch(`/img/films3d/${film}.json`).then((r) => { if (!r.ok) throw new Error('hero3d: profile'); return r.json(); }),
+    loadProfile(film),
     loadImg(`/img/films3d/${film}.webp`),
     loadImg(`/img/home/hero3d/${developId}-print.webp`),
     ...frameIds.map((id) => loadImg(`/img/home/hero3d/${id}.webp`)),
@@ -60,40 +62,9 @@ async function start() {
   // ---------- scene: world units are CSS pixels on the z = 0 plane ----------
   const scene = new THREE.Scene();
   const FOV = 14, camera = new THREE.PerspectiveCamera(FOV, 1, 10, 40000);
-  scene.add(new THREE.HemisphereLight(0xfff8f0, 0x3a3028, 1.6));
-  const key = new THREE.DirectionalLight(0xfff4ea, 1.5); key.position.set(-0.6, 0.35, 1); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffe2c4, 0.9); rim.position.set(1, 0.2, -0.4); scene.add(rim);
-
-  // The canister: one ring per row of the app's mesh (y, radius, v, slope), spun round as the app
-  // spins it (x = r sin t, z = r cos t, so the label's front, u = 0, faces the camera), plus flat ends.
-  function canisterGeometry(p, segments = 96) {
-    const pos = [], nrm = [], uv = [], idx = [], stride = segments + 1;
-    for (let k = 0; k < p.rings; k++) {
-      const y = p.y[k], r = p.r[k], ny = p.slope[k], len = Math.hypot(ny, 1);
-      for (let s = 0; s <= segments; s++) {
-        const t = s / segments * Math.PI * 2;
-        pos.push(r * Math.sin(t), y, r * Math.cos(t)); nrm.push(Math.sin(t) / len, ny / len, Math.cos(t) / len); uv.push(s / segments, p.v[k]);
-      }
-    }
-    for (let k = 0; k < p.rings - 1; k++) for (let s = 0; s < segments; s++) { const a = k * stride + s, b = a + stride; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-    for (const [k, up] of [[0, true], [p.rings - 1, false]]) {
-      const c = pos.length / 3; pos.push(0, p.y[k], 0); nrm.push(0, up ? 1 : -1, 0); uv.push(0.5, p.v[k]);
-      const base = pos.length / 3;
-      for (let s = 0; s <= segments; s++) { const t = s / segments * Math.PI * 2; pos.push(p.r[k] * Math.sin(t), p.y[k], p.r[k] * Math.cos(t)); nrm.push(0, up ? 1 : -1, 0); uv.push(s / segments, p.v[k]); }
-      for (let s = 0; s < segments; s++) idx.push(...(up ? [c, base + s + 1, base + s] : [c, base + s, base + s + 1]));
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
-  }
-  const label = tex(labelImg); label.flipY = false; label.wrapS = THREE.RepeatWrapping;
-  const can = new THREE.Group(); scene.add(can);
-  const canMesh = new THREE.Mesh(canisterGeometry(profile), new THREE.MeshStandardMaterial({ map: label, roughness: 0.42, metalness: 0 }));
-  can.add(canMesh);
-  const bodyR = Math.max(...profile.r.slice(Math.round(profile.rings * 0.3), Math.round(profile.rings * 0.7)));
-  // The felt light trap, a dark lip down the right side where the film comes out.
-  const lip = new THREE.Mesh(new THREE.BoxGeometry(0.045, 1.22, 0.07), new THREE.MeshStandardMaterial({ color: 0x15110f, roughness: 1 }));
-  lip.position.set(bodyR + 0.012, -0.04, 0.02); can.add(lip);
+  addLights(THREE, scene);
+  const { group: can, bodyR } = makeCanister(THREE, renderer, profile, labelImg);
+  scene.add(can);
   // A soft shadow behind and below, like the poster's drop shadow.
   const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return tex(c); })();

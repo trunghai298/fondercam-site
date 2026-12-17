@@ -25,6 +25,18 @@ class PagesTests(unittest.TestCase):
                 self.assertIn(ROOT / f"{pre}films/{f}/index.html", OUT)
         self.assertEqual(len(OUT), 2 * (len(DATA["recipes"]) + len(films)) + 2)
 
+    def test_film_pages_carry_the_3d_canister_and_recipe_pages_do_not(self):
+        films = sorted({r["film"]["id"] for r in DATA["recipes"]})
+        for f in films:
+            for pre in ("", "vi/"):
+                html = page(f"{pre}films/{f}/index.html")
+                self.assertRegex(html, rf'<div class="film-canister-wrap"><img class="film-canister" src="/img/films/{f}.webp"[^>]*data-film="{f}"></div>')
+                self.assertIn(f'<script type="module" src="{b.FILM3D_MODULE}"></script>', html)
+            # Every film page's canister needs its baked label and profile.
+            self.assertTrue((ROOT / f"img/films3d/{f}.webp").exists(), f)
+            self.assertIn("art", json.loads((ROOT / f"img/films3d/{f}.json").read_text()), f)
+        self.assertNotIn("film3d.js", page(f"recipes/{DATA['recipes'][0]['id']}/index.html"))
+
     def test_say_date(self):
         from build_recipes import say_date
         self.assertEqual(say_date("2026-12-17", "en"), "17 December")
