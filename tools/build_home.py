@@ -229,6 +229,14 @@ def ticket_lines_html(s):
     return "".join(films) + row(s["ch4_total"], len(FAN_PRINTS), ' class="ticket-total"')
 
 
+def why_cycle_html(text):
+    """Why Fonder's loop, one span per word ("Shoot.", "Xem lại.") for home.js to light in turn, with a
+    hidden arrow after each and a loop-back arrow after the last."""
+    words = [w for w in re.split(r"(?<=\.)\s+", text.strip()) if w]
+    arrow = lambda last: f'<span class="wa{" wl" if last else ""}" aria-hidden="true">{"↺" if last else "→"}</span>'
+    return "".join(f'<span class="wc">{html.escape(w)}</span>{arrow(i == len(words) - 1)}' for i, w in enumerate(words))
+
+
 def lazy_img(src, w, h, cls=""):
     """A decorative chapter image that loads as its chapter approaches, with its no-JS twin."""
     c = f' class="{cls}"' if cls else ""
@@ -455,6 +463,7 @@ def render_page(template, strings, cfg, lang):
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),
         "fan_html": fan_html(strings),
+        "why_cycle_html": why_cycle_html(strings["why_cycle"]),
         "strips_html": strips_html(),
         "ticket_lines_html": ticket_lines_html(strings),
         "sheet_html": sheet_html(),

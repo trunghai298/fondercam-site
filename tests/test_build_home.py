@@ -438,3 +438,19 @@ class SliderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WhyCycleTests(unittest.TestCase):
+    def test_each_word_of_the_loop_is_its_own_span_and_the_arrows_are_hidden(self):
+        out = b.why_cycle_html("Shoot. Check. Delete. Reshoot. Edit. Post.")
+        self.assertEqual(re.findall(r'<span class="wc">([^<]*)</span>', out),
+                         ["Shoot.", "Check.", "Delete.", "Reshoot.", "Edit.", "Post."])
+        arrows = re.findall(r'<span class="wa[^"]*"[^>]*>', out)
+        self.assertEqual(len(arrows), 6)
+        self.assertTrue(all('aria-hidden="true"' in a for a in arrows))
+
+    def test_vietnamese_words_with_spaces_stay_whole_and_text_is_escaped(self):
+        out = b.why_cycle_html("Chụp. Xem lại. Xóa. Chụp lại. Chỉnh. Đăng. <b>")
+        words = re.findall(r'<span class="wc">([^<]*)</span>', out)
+        self.assertEqual(words[:6], ["Chụp.", "Xem lại.", "Xóa.", "Chụp lại.", "Chỉnh.", "Đăng."])
+        self.assertNotIn("<b>", out)

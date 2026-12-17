@@ -4,7 +4,7 @@
   window.FonderHome = Home;
 
   const noop = () => {};
-  Home.chapters = { load: noop, shoot: noop, develop: noop, roll: noop, prints: noop, ticket: noop };
+  Home.chapters = { load: noop, why: noop, shoot: noop, develop: noop, roll: noop, prints: noop, ticket: noop };
   // Replaced with real players once the sound toggle wires up (only when motion is on); until
   // then, and always when sound is off, these are safe no-ops.
   Home.playAdvance = noop;
@@ -106,6 +106,41 @@
       return;
     }
     // Without the 3D the board is a still picture: nothing to pin or play.
+  };
+
+  Home.chapters.why = (gsap) => {
+    // Why Fonder, pinned. Units 0–7: the phone loop goes round three times, each word lighting in
+    // turn and each lap faster, while the camera roll's file counter races up. 7–8: the loop stops
+    // on its first word (shoot), the rest dim, and the counter turns into a film counter, frame 1
+    // of 36. 7.6–9: Fonder's line comes up. The words' colours are read from the page's CSS.
+    const words = gsap.utils.toArray('#ch0b .wc');
+    const arrows = gsap.utils.toArray('#ch0b .wa');
+    const count = document.querySelector('#ch0b .why-count');
+    if (!words.length || !count) return;
+    const css = getComputedStyle(words[0]);
+    const dim = css.color;
+    const lit = getComputedStyle(document.querySelector('#ch0b')).getPropertyValue('--accent').trim() || '#e1ad66';
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch0b', start: 'top top', end: '+=140%', scrub: 0.5, pin: '#ch0b .pin' },
+    });
+    const laps = 3, steps = laps * words.length;
+    let t = 0;
+    for (let k = 0; k < steps; k++) {
+      const d = 0.62 - (0.46 * k) / (steps - 1);   // each step shorter: the loop speeds up
+      const w = words[k % words.length];
+      tl.to(w, { color: lit, duration: d * 0.35 }, t).to(w, { color: dim, duration: d * 0.65 }, t + d * 0.35);
+      t += d;
+    }
+    const shots = { n: 1 };
+    const pad = (n) => String(Math.round(n)).padStart(4, '0');
+    tl.fromTo(shots, { n: 1 }, { n: 248, duration: t, ease: 'power2.in',
+      onUpdate: () => { count.textContent = 'IMG_' + pad(shots.n); count.classList.remove('film'); } }, 0)
+      .set(count, { textContent: '01 / 36', className: 'why-count film' }, t + 0.2)
+      .to(words[0], { color: lit, duration: 0.4 }, t + 0.1)
+      .to(words.slice(1).concat(arrows), { opacity: 0.22, duration: 0.6 }, t + 0.1)
+      .fromTo('#ch0b .why-line', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, t + 0.6)
+      .to({}, { duration: 0.6 }, t + 1.6);
   };
 
   Home.chapters.shoot = (gsap) => {
