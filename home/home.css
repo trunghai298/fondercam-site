@@ -101,6 +101,14 @@ h2{font-size:clamp(34px,7vw,72px);line-height:1}
 .ch-why .pin{justify-items:start;gap:16px;min-height:0;padding:72px 0 64px}
 .ch-why h2{font-size:clamp(26px,4.6vw,44px);max-width:26ch}
 .why-cycle{margin:0;font:500 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.why-cycle{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em .6em}
+.why-cycle .wa{opacity:.45}
+.why-count{display:none}
+/* With motion the section pins and the loop plays (home.js): bigger words, the roll's file counter. */
+html.motion .ch-why .pin{min-height:100svh;align-content:center}
+html.motion .why-cycle{font-size:clamp(14px,2.3vw,26px);margin-top:10px}
+html.motion .why-count{display:block;margin:0;font:500 13px var(--mono);letter-spacing:.22em;color:var(--muted)}
+html.motion .why-count.film{color:var(--accent)}
 .why-line{margin:0;font-size:clamp(18px,2.8vw,24px);max-width:36ch}
 .canister-wrap{position:relative;width:min(40vw,200px)}
 .canister{width:100%;aspect-ratio:1/1;background:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
@@ -493,6 +501,7 @@ html.motion .strips::before{content:"";position:absolute;left:4%;right:4%;top:ca
    home.js drops the class in the same task that creates the pins, so nothing below moves. Keep in step
    with the `end` of each chapter's ScrollTrigger. */
 html.pins.hero3d #ch0 .pin{margin-bottom:180vh}
+html.pins #ch0b .pin{margin-bottom:140vh}
 html.pins #ch1 .pin{margin-bottom:160vh}
 html.pins #ch2 .pin{margin-bottom:120vh}
 html.pins #ch2b .pin{margin-bottom:240vh}
