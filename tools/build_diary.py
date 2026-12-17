@@ -202,7 +202,7 @@ CHROME = {
            "home_href": "/", "privacy_href": "/privacy/",
            "consent_text": "This site uses Google Analytics to count visits. OK?",
            "consent_ok": "OK", "consent_no": "No thanks"},
-    "vi": {"nav_diary": "Nhật ký", "nav_films": "Màu phim", "films_href": "/vi/films/", "nav_recipes": "Công thức", "recipes_href": "/vi/recipes/", "nav_reel": "Làm reel", "nav_privacy": "Quyền riêng tư", "nav_terms": "Điều khoản",
+    "vi": {"nav_diary": "Nhật ký", "nav_films": "Film", "films_href": "/vi/films/", "nav_recipes": "Công thức", "recipes_href": "/vi/recipes/", "nav_reel": "Reel", "nav_privacy": "Quyền riêng tư", "nav_terms": "Điều khoản",
            "toggle_label": "English", "toggle_href": "/diary/", "toggle_lang": "en",
            "home_href": "/vi/", "privacy_href": "/vi/privacy/",
            "consent_text": "Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?",
