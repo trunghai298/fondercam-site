@@ -441,12 +441,28 @@ html.motion .strips::before{content:"";position:absolute;left:4%;right:4%;top:ca
 .ch-diary-teaser{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
 .ch-diary-teaser .pin{justify-items:start;gap:14px;min-height:0;padding:56px 0 56px}
 .ch-diary-teaser h2{font-size:clamp(28px,5vw,48px)}
-.diary-cards{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:12px;width:100%}
+/* Each entry is a page torn from the notebook and taped up: ruled lines, a strip of tape, a slight
+   tilt, the opening line of the entry under its title. With motion they're taped up one by one as the
+   section comes in (home.js); hovering one straightens it. */
+.diary-cards{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:22px 18px;width:100%}
 @media (min-width:800px){ .diary-cards{grid-template-columns:repeat(3,1fr)} }
-.diary-cards a{display:grid;gap:4px;align-content:start;background:#fbf7ef;box-shadow:0 6px 16px rgba(60,40,20,.15);
-  border-radius:4px;padding:14px 16px;text-decoration:none;color:var(--paper-ink)}
+.diary-cards li{--tilt:-1.2deg}
+.diary-cards li:nth-child(2){--tilt:.9deg}
+.diary-cards li:nth-child(3){--tilt:-.5deg}
+.diary-cards a{position:relative;display:grid;gap:6px;align-content:start;height:100%;box-sizing:border-box;
+  background:#fbf7ef;
+  box-shadow:0 8px 18px rgba(60,40,20,.16);border-radius:2px;padding:20px 18px 18px 26px;text-decoration:none;color:var(--paper-ink);
+  transform:rotate(var(--tilt));transition:transform .25s ease,box-shadow .25s ease}
+.diary-cards a::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:rgba(194,54,31,.28)}  /* the margin line */
+.diary-cards a::after{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(calc(var(--tilt) * -2));
+  background:rgba(225,173,102,.5);box-shadow:0 1px 2px rgba(60,40,20,.12)}  /* the tape */
+.diary-cards a:hover,.diary-cards a:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 12px 24px rgba(60,40,20,.22)}
 .dc-date{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a6a3c}
-.dc-title{font:600 17px/1.3 var(--display);letter-spacing:-.01em}
+.dc-title{font:600 18px/1.3 var(--display);letter-spacing:-.01em}
+/* The excerpt is written on the page's rules: a rule under each 26px line, three lines' worth always. */
+.dc-excerpt{font:400 15px/26px var(--body);color:#5d5246;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:78px;margin-top:2px;background:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(70,110,160,.16) 25px 26px)}
+@media (prefers-reduced-motion:reduce){ .diary-cards a{transition:none} }
 
 /* 4 · Ticket */
 .ch-ticket{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:#9a6a2c}

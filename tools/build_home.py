@@ -354,6 +354,20 @@ def rteaser_compare_html(s, occasions, lang, root=ROOT):
             f'{f" <span>{html.escape(occ)}</span>" if occ else ""}</figcaption></figure>')
 
 
+def diary_excerpt(text, limit=130):
+    """A diary card's teaser: the entry's opening sentence as plain text (links, bold, italic and code
+    marks dropped), and the sentences after it while the teaser stays within `limit` characters."""
+    plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    plain = re.sub(r"[*`]", "", plain).strip()
+    sentences = re.split(r"(?<=[.!?])\s+", plain)
+    out = sentences[0]
+    for nxt in sentences[1:]:
+        if len(out) + 1 + len(nxt) > limit:
+            break
+        out += " " + nxt
+    return out
+
+
 def diary_cards_html(lang="en", root=None, count=3):
     """The homepage diary block's cards: the latest entries' real dates and titles, read
     from the diary's own source files at build time (so a retitle shows up here too).
@@ -363,20 +377,21 @@ def diary_cards_html(lang="en", root=None, count=3):
     entries = []
     for f in sorted((base / "diary/entries").glob("*.json")):
         e = json.loads(f.read_text(encoding="utf-8"))
-        entries.append((e["date"], f.stem, e["title"]))
+        entries.append((e["date"], f.stem, e["title"], e["body"][0] if e.get("body") else ""))
     if not entries:
         raise BuildError("diary/entries is empty; the diary block needs entries")
     vi = build_diary.load_vi_strings(base) if lang == "vi" else {}
     href, dfmt = ("/vi/diary/", build_diary.nice_date_vi) if lang == "vi" else ("/diary/", build_diary.nice_date)
     items = []
-    for date, slug, title in sorted(entries, reverse=True)[:count]:
+    for date, slug, title, first in sorted(entries, reverse=True)[:count]:
         if lang == "vi":
-            key = f"{slug}.title"
-            if key not in vi:
-                raise BuildError(f"diary/strings.vi.csv is missing {key}")
-            title = vi[key]
+            for key in (f"{slug}.title", f"{slug}.p1"):
+                if key not in vi:
+                    raise BuildError(f"diary/strings.vi.csv is missing {key}")
+            title, first = vi[f"{slug}.title"], vi[f"{slug}.p1"]
         items.append(f'<li><a href="{href}#{html.escape(slug)}"><span class="dc-date">{html.escape(dfmt(date))}</span>'
-                     f'<span class="dc-title">{html.escape(title)}</span></a></li>')
+                     f'<span class="dc-title">{html.escape(title)}</span>'
+                     f'<span class="dc-excerpt">{html.escape(diary_excerpt(first))}</span></a></li>')
     return "".join(items)
 
 
