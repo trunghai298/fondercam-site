@@ -4,6 +4,7 @@ and robots.txt, from the same catalogue the recipes page is built from.
 
   recipes/<recipe id>/index.html   vi/recipes/<recipe id>/index.html
   films/<film id>/index.html       vi/films/<film id>/index.html
+  films/index.html                 vi/films/index.html          (the film shelf: every film)
   sitemap.xml, robots.txt
 
 Usage (from the repository root):
@@ -82,6 +83,7 @@ def webp_size(path):
 
 # The film pages' 3D canister (recipes/film3d.js), baked per film by tools/build_canister3d.py.
 FILM3D_MODULE = "/recipes/film3d.js?v=1"
+SHELF_MODULE = "/recipes/shelf.js?v=1"
 
 
 def canister_html(fid, name, pt):
@@ -165,7 +167,7 @@ def head(lang, title, description, path_en, path_vi, image, ld, module=None):
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/recipes/recipes.css?v=5">
-<link rel="stylesheet" href="/recipes/page.css?v=3">
+<link rel="stylesheet" href="/recipes/page.css?v=4">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>{f'{chr(10)}<script type="module" src="{module}"></script>' if module else ""}
 <script type="application/ld+json">
@@ -202,15 +204,17 @@ def chrome_bottom(lang, tr):
 """
 
 
-def crumbs_html(lang, tr, pt, last):
+def crumbs_html(lang, tr, pt, last, mid=None):
+    """Home / mid / last; mid, a (label, href), is the recipes index unless a page says otherwise."""
     ch = PAGE_CHROME[lang]
+    label, href = mid or (tr("nav.recipes", "Recipes"), ch["self"])
     return (f'<nav class="crumbs" aria-label="{esc(pt("page.crumbs"))}"><a href="{ch["home"]}">{esc(tr("nav.home", "Home"))}</a>'
-            f' / <a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a> / <span aria-current="page">{esc(last)}</span></nav>')
+            f' / <a href="{href}">{esc(label)}</a> / <span aria-current="page">{esc(last)}</span></nav>')
 
 
-def crumbs_ld(lang, tr, last, path):
+def crumbs_ld(lang, tr, last, path, mid=None):
     ch = PAGE_CHROME[lang]
-    items = [(tr("nav.home", "Home"), ch["home"]), (tr("nav.recipes", "Recipes"), ch["self"]), (last, path)]
+    items = [(tr("nav.home", "Home"), ch["home"]), mid or (tr("nav.recipes", "Recipes"), ch["self"]), (last, path)]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p}
                                 for i, (n, p) in enumerate(items)]}
@@ -354,7 +358,8 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
         raise BuildError(f"catalogue.vi.json is missing the film line for {fid!r}")
     title = pt("page.film.title", film=name)
     meta = clip(pt("page.film.meta", film=name, text=line))
-    ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi)]
+    shelf = (pt("page.films.crumb"), f"{prefix(lang)}/films/")
+    ld = [crumbs_ld(lang, tr, name, path_en if lang == "en" else path_vi, shelf)]
     first = sample_of(f["recipes"][0])
     # A film whose every recipe is still coming is itself coming: say so where it is named.
     coming = all("incoming" in r for r in f["recipes"])
@@ -364,7 +369,7 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
 <main>
   <section class="chapter page-main" data-chapter="page_film">
     <div class="wrap">
-      {crumbs_html(lang, tr, pt, name)}
+      {crumbs_html(lang, tr, pt, name, shelf)}
       <div class="film-hero">
         {canister_html(fid, name, pt)}
         <div class="film-text">
@@ -383,6 +388,52 @@ def film_page(f, lang, dims, occasions, tr, pt, cat_vi):
     </div>
   </section>{cta_html(lang, film_cta(f, lang, pt))}
 </main>{chrome_bottom(lang, tr)}"""
+
+
+def shelf_page(films, lang, tr, pt, cat_vi):
+    """/films/: every film's canister on a wooden shelf, each a link to its page. With motion and WebGL2,
+    recipes/shelf.js turns a click into the canister coming off the shelf in 3D, with its line and
+    recipes beside it; the JSON block below is what that panel shows."""
+    path_en, path_vi = "/films/", "/vi/films/"
+    count = str(len(films))
+    title, h1 = pt("page.films.title"), pt("page.films.h1")
+    meta = clip(pt("page.films.meta", count=count))
+    ld = [crumbs_ld(lang, tr, pt("page.films.crumb"), path_en if lang == "en" else path_vi)]
+    soon = tr("catalogue.incoming", "Coming soon")
+    items, data = [], {}
+    for i, f in enumerate(films.values()):
+        fid, name = f["id"], f["name"]
+        coming = all("incoming" in r for r in f["recipes"])
+        tag = f'<span class="shelf-tag">{esc(soon)}</span>' if coming else ""
+        lazy = "" if i < 14 else ' loading="lazy"'
+        items.append(f'<li><a class="shelf-can" href="{prefix(lang)}/films/{esc(fid)}/" data-film="{esc(fid)}">'
+                     f'<img class="shelf-img" src="/img/films/{esc(fid)}.webp" width="320" height="320" alt=""{lazy} decoding="async">'
+                     f'<span class="shelf-name">{esc(name)}</span>{tag}</a></li>')
+        line = cat_vi["films"].get(fid) if lang == "vi" else f["line"]
+        if not line:
+            raise BuildError(f"catalogue.vi.json is missing the film line for {fid!r}")
+        data[fid] = {"name": name, "line": line, "href": f"{prefix(lang)}/films/{fid}/", "coming": coming,
+                     "recipes": [{"name": r["name"], "href": f"{prefix(lang)}/recipes/{r['id']}/"} for r in f["recipes"]]}
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    labels = {"open": pt("page.films.open"), "recipes": pt("page.films.recipes"), "close": pt("page.films.close"),
+              "drag": pt("page.films.drag"), "soon": soon}
+    first = sample_of(next(iter(films.values()))["recipes"][0])
+    return f"""{head(lang, title, meta, path_en, path_vi, f"/img/recipes/samples/{first}.jpg", ld, SHELF_MODULE)}
+{chrome_top(lang, tr, path_vi if lang == "en" else path_en)}
+<main>
+  <section class="chapter page-main page-shelf" data-chapter="page_shelf">
+    <div class="wrap">
+      {crumbs_html(lang, tr, pt, pt("page.films.crumb"), (tr("nav.recipes", "Recipes"), PAGE_CHROME[lang]["self"]))}
+      <p class="kicker">{esc(pt("page.films.kicker"))}</p>
+      <h1>{esc(h1)}</h1>
+      <p class="lead">{esc(pt("page.films.lead", count=count))}</p>
+    </div>
+    <div class="shelf-box"><ul class="shelf">{"".join(items)}</ul></div>
+  </section>{cta_html(lang, pt("page.films.cta"))}
+</main>
+<dialog class="shelf-pick" aria-labelledby="shelf-pick-name"></dialog>
+<script type="application/json" id="shelf-data">{blob}</script>
+<script type="application/json" id="shelf-labels">{json.dumps(labels, ensure_ascii=False)}</script>{chrome_bottom(lang, tr)}"""
 
 
 def sitemap_xml(pairs):
@@ -439,8 +490,10 @@ def build():
         for f in films.values():
             out[ROOT / prefix(lang).lstrip("/") / "films" / f["id"] / "index.html"] = film_page(
                 f, lang, dims, occasions, tr, pt, cat_vi)
+        out[ROOT / prefix(lang).lstrip("/") / "films" / "index.html"] = shelf_page(films, lang, tr, pt, cat_vi)
     pairs += [(f"/recipes/{r['id']}/", f"/vi/recipes/{r['id']}/") for r in data["recipes"]]
     pairs += [(f"/films/{fid}/", f"/vi/films/{fid}/") for fid in films]
+    pairs.append(("/films/", "/vi/films/"))
     for path, page in out.items():
         check_page(page)
         check_names(page, str(path.relative_to(ROOT)))

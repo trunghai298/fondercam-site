@@ -1638,4 +1638,16 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/films/petal-pop-neg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/films/petal-pop-neg/"/>
   </url>
+  <url>
+    <loc>https://fondercam.online/films/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/films/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/films/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/films/"/>
+  </url>
+  <url>
+    <loc>https://fondercam.online/vi/films/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/films/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/films/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/films/"/>
+  </url>
 </urlset>

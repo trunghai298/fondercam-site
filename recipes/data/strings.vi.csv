@@ -209,3 +209,4 @@ cta.button,Load this film,Lắp màu phim này,Dùng màu phim này
 catalogue.incoming,Coming soon,Sắp ra mắt,Sắp ra mắt
 catalogue.incoming_on,Coming {date},Ra mắt {date},Ra mắt {date}
 catalogue.borrowed,"Sample photo from {name}, on the same film","Ảnh mẫu mượn từ {name}, cùng màu phim","Ảnh mẫu mượn từ {name}, cùng màu phim"
+catalogue.shelf,"Or browse them by film, on the film shelf →","Hoặc xem theo màu phim, trên kệ phim →","Hoặc xem theo màu phim, trên kệ phim →"
