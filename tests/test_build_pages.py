@@ -68,6 +68,9 @@ class PagesTests(unittest.TestCase):
             self.assertIn('/films/">', nav, rel)
             self.assertIn('<span class="brand-word">Fonder</span>', nav, rel)
             self.assertIn('class="lang-short" aria-hidden="true">', nav, rel)
+            # The same links in the same order on every page: Recipes, Films, Diary, Reel, then the language.
+            hrefs = re.findall(r'<a (?:class="nav-reel" )?href="([^"]+)"', nav.split("<nav>", 1)[1])
+            self.assertEqual([h.replace("/vi/", "/") for h in hrefs[:4]], ["/recipes/", "/films/", "/diary/", "/reel/"], rel)
 
     def test_sitemap_lists_the_shelf(self):
         self.assertIn("<loc>https://fondercam.online/films/</loc>", OUT[b.SITEMAP])
