@@ -37,6 +37,14 @@ a{color:var(--accent);text-underline-offset:3px}
 .site-nav nav{display:flex;gap:16px;align-items:center;font-size:14px}
 .site-nav nav a{color:var(--muted);text-decoration:none}
 .site-nav nav a[aria-current]{color:var(--ink)}
+/* Phones: the bar holds the icon, Recipes, Films, Diary and a two-letter language switch. The word
+   "Fonder" and the long language name stay for screen readers; Reel stays in the footer. */
+.lang-short{display:none}
+@media (max-width:600px){
+  .brand-word,.lang-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .lang-short{display:inline}
+  .site-nav .nav-reel{display:none}
+}
 .site-footer{margin-top:64px;padding:40px 16px 56px;background:var(--paper);color:var(--paper-ink);text-align:center;font-size:14px}
 .site-footer p{margin:0 0 10px}
 .site-footer nav{display:flex;gap:18px;justify-content:center}

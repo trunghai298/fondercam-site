@@ -1040,7 +1040,7 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 {APP_BANNER_HEAD}
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
-<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/home/home.css?v=4">
 <link rel="stylesheet" href="/recipes/recipes.css?v=5">
 <script defer src="/recipes/recipes.js"></script>
 <script defer src="/home/consent.js"></script>
@@ -1048,8 +1048,8 @@ def render_page(data, dims, occasions, lang, tr, label_tr, cat_vi=None):
 <body>
 {app_banner_html(banner_strings(lang))}
 <header class="site-nav">
-  <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
-  <nav><a href="{ch["self"]}" aria-current="page">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{esc(ch["toggle_label"])}</a></nav>
+  <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="{ch["self"]}" aria-current="page">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{"/vi" if lang == "vi" else ""}/films/">{esc(tr("nav.films", "Films"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a class="nav-reel" href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}"><span class="lang-long">{esc(ch["toggle_label"])}</span><span class="lang-short" aria-hidden="true">{ch["toggle_lang"].upper()}</span></a></nav>
 </header>
 <main>{hero_section(dims, tr)}{find_section(tr)}{anatomy_section(dims, tr, label_tr)}{scene_section(data, dims, tr)}{build_section(tr)}{featured_section(data, dims, occasions, tr, lang)}{choose_section(data, tr)}{before_section(tr)}{catalogue_section(data, dims, occasions, tr, lang, cat_vi)}{manifesto_section(tr)}{cta_section(tr, lang)}
 </main>

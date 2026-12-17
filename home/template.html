@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 {{app_banner_head_html}}
 {{font_preload_html}}
-<link rel="stylesheet" href="/home/home.css?v=9">
+<link rel="stylesheet" href="/home/home.css?v=10">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
@@ -51,12 +51,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </div>
 {{app_banner_html}}
 <header class="site-nav">
-  <a class="brand" href="{{home_href}}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
+  <a class="brand" href="{{home_href}}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
   <nav>
     <a href="{{recipes_href}}">{{nav_recipes}}</a>
+    <a href="{{films_href}}">{{nav_films}}</a>
     <a href="{{diary_href}}">{{nav_diary}}</a>
-    <a href="/reel/">{{nav_reel}}</a>
-    <a href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}">{{lang_switch_label}}</a>
+    <a class="nav-reel" href="/reel/">{{nav_reel}}</a>
+    <a href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}"><span class="lang-long">{{lang_switch_label}}</span><span class="lang-short" aria-hidden="true">{{alt_lang_code}}</span></a>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="{{sound_on}}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><g class="waves"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><g class="mute"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
   </nav>
 </header>

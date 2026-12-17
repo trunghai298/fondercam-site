@@ -372,6 +372,8 @@ def render_page(template, strings, cfg, lang):
         "alt_lang": "vi" if lang == "en" else "en",
         "recipes_href": "/recipes/" if lang == "en" else "/vi/recipes/",
         "diary_href": "/diary/" if lang == "en" else "/vi/diary/",
+        "films_href": "/films/" if lang == "en" else "/vi/films/",
+        "alt_lang_code": "VI" if lang == "en" else "EN",
         "privacy_href": "/privacy/" if lang == "en" else "/vi/privacy/",
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),

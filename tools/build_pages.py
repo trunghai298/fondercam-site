@@ -165,7 +165,7 @@ def head(lang, title, description, path_en, path_vi, image, ld, module=None):
 {APP_BANNER_HEAD}
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
-<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/home/home.css?v=4">
 <link rel="stylesheet" href="/recipes/recipes.css?v=5">
 <link rel="stylesheet" href="/recipes/page.css?v=4">
 <script defer src="/recipes/recipes.js"></script>
@@ -182,8 +182,8 @@ def chrome_top(lang, tr, alt_path):
     return f"""<body>
 {app_banner_html(banner_strings(lang))}
 <header class="site-nav">
-  <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
-  <nav><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{alt_path}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{esc(ch["toggle_label"])}</a></nav>
+  <a class="brand" href="{ch["home"]}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="{ch["self"]}">{esc(tr("nav.recipes", "Recipes"))}</a><a href="{prefix(lang)}/films/">{esc(tr("nav.films", "Films"))}</a><a href="{ch["diary"]}">{esc(tr("nav.diary", "Diary"))}</a><a class="nav-reel" href="/reel/">{esc(tr("nav.reel", "Reel"))}</a><a href="{alt_path}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}"><span class="lang-long">{esc(ch["toggle_label"])}</span><span class="lang-short" aria-hidden="true">{ch["toggle_lang"].upper()}</span></a></nav>
 </header>"""
 
 

@@ -59,6 +59,16 @@ class PagesTests(unittest.TestCase):
         self.assertIn('<a href="/vi/films/">', page(f"vi/films/{f}/index.html"))
         self.assertIn('<a href="/recipes/">', page(f"recipes/{DATA['recipes'][0]['id']}/index.html"))
 
+    def test_every_page_nav_leads_to_the_shelf(self):
+        f, r = DATA["recipes"][0]["film"]["id"], DATA["recipes"][0]["id"]
+        for rel in ("index.html", "vi/index.html", "recipes/index.html", "vi/recipes/index.html", f"films/{f}/index.html",
+                    f"recipes/{r}/index.html", "films/index.html", "diary/index.html", "vi/diary/index.html"):
+            html = (ROOT / rel).read_text(encoding="utf-8") if ROOT / rel not in OUT else OUT[ROOT / rel]
+            nav = re.search(r'<header class="site-nav">(.*?)</header>', html, re.S).group(1)
+            self.assertIn('/films/">', nav, rel)
+            self.assertIn('<span class="brand-word">Fonder</span>', nav, rel)
+            self.assertIn('class="lang-short" aria-hidden="true">', nav, rel)
+
     def test_sitemap_lists_the_shelf(self):
         self.assertIn("<loc>https://fondercam.online/films/</loc>", OUT[b.SITEMAP])
 
