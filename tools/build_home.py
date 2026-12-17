@@ -8,6 +8,7 @@ Usage (from the repository root):
 Only the standard library is used.
 """
 import csv
+import collections
 import html
 import json
 import re
@@ -198,6 +199,15 @@ def fan_html(s, root=ROOT):
     return "".join(items)
 
 
+def ticket_lines_html(s):
+    """The closing ticket's receipt: chapter 3's prints counted by film, then the total."""
+    counts = collections.Counter(film for _, film in FAN_PRINTS)
+    row = lambda name, n, cls="": (f'<li{cls}><span>{html.escape(name)}</span>'
+                                   f'<span>{html.escape(fill(s["ch4_prints"], {"n": str(n)}))}</span></li>')
+    films = [row(film, n) for film, n in dict.fromkeys((f, counts[f]) for _, f in FAN_PRINTS)]
+    return "".join(films) + row(s["ch4_total"], len(FAN_PRINTS), ' class="ticket-total"')
+
+
 def lazy_img(src, w, h, cls=""):
     """A decorative chapter image that loads as its chapter approaches, with its no-JS twin."""
     c = f' class="{cls}"' if cls else ""
@@ -378,6 +388,7 @@ def render_page(template, strings, cfg, lang):
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),
         "fan_html": fan_html(strings),
+        "ticket_lines_html": ticket_lines_html(strings),
         "sheet_html": sheet_html(),
         "font_preload_html": font_preload_html(lang),
         "app_banner_head_html": APP_BANNER_HEAD,

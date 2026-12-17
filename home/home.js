@@ -328,9 +328,13 @@
   };
 
   Home.chapters.ticket = (gsap) => {
-    // The ticket feeds out from under the printer, gliding with the scroll.
-    gsap.timeline({ scrollTrigger: { trigger: '#ch4', start: 'top 85%', end: 'bottom bottom', scrub: 1 } })
-      .to('#ch4 .ticket', { yPercent: 0, y: 0, duration: 1, ease: 'power1.out' });
+    // The ticket feeds out from under the printer in short steps, like a lab's receipt printer,
+    // with the scroll; the printer's light is on while it moves.
+    const printer = document.querySelector('#ch4 .printer');
+    let idle = 0;
+    gsap.timeline({ scrollTrigger: { trigger: '#ch4', start: 'top 85%', end: 'bottom bottom', scrub: 0.4 },
+      onUpdate: () => { printer.classList.add('feeding'); clearTimeout(idle); idle = setTimeout(() => printer.classList.remove('feeding'), 220); } })
+      .to('#ch4 .ticket', { yPercent: 0, y: 0, duration: 1, ease: 'steps(16)' });
   };
 
   // Chapter images load as their chapter approaches — independent of motion/Reduce Motion,
@@ -372,6 +376,24 @@
   });
 
   document.addEventListener('DOMContentLoaded', start);
+
+  // The closing ticket is this visitor's own roll: a number kept from their first visit, and the
+  // time they reached it. Without script it reads No. 0001 and no time.
+  document.addEventListener('DOMContentLoaded', () => {
+    const no = document.querySelector('#ch4 .roll-no'), when = document.querySelector('#ch4 .roll-when');
+    if (!no) return;
+    let n = '';
+    try { n = localStorage.getItem('fonder-roll-no') || ''; } catch (e) { /* storage blocked: a new number each visit */ }
+    if (!/^\d{4}$/.test(n)) {
+      n = String(1000 + Math.floor(Math.random() * 9000));
+      try { localStorage.setItem('fonder-roll-no', n); } catch (e) {}
+    }
+    no.textContent = n;
+    // Printed the way a lab's machine stamps it, the same in every language: 2026-12-18 21:47.
+    const d = new Date(), z = (v) => String(v).padStart(2, '0');
+    when.dateTime = d.toISOString();
+    when.textContent = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  });
 
   // Sound toggle: only offered once motion (and start()) has run, so it must be registered after start().
   document.addEventListener('DOMContentLoaded', () => {
