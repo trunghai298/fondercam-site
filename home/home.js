@@ -84,10 +84,11 @@
   };
 
   // The hero pins just under the sticky nav (and the notch), not under it at the very top, so the kicker stays in view.
-  const underNav = () => {
+  const navBottom = () => {
     const nav = document.querySelector('.site-nav');
-    return nav ? `top ${(parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight}px` : 'top top';
+    return nav ? (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight : 0;
   };
+  const underNav = () => `top ${navBottom()}px`;
 
   Home.chapters.load = (gsap) => {
     if (document.documentElement.classList.contains('hero3d')) {
@@ -262,6 +263,7 @@
   };
 
   Home.chapters.develop = (gsap) => {
+    const wide = matchMedia('(min-width:900px)').matches;
     // Fonder's Developing screen on the phone. Timeline units: 0–10 develops the roll (the
     // percentage, the stage bar and the frames, one by one), 10–10.6 swaps to the Developed
     // screen, and the rest holds it. Only opacity and transforms are tweened; the counters are
@@ -289,7 +291,10 @@
       fillTpl(footLine, n);
     };
     tl = gsap.timeline({
-      scrollTrigger: { trigger: '#ch2 .phone', start: 'center center', end: '+=120%', scrub: 0.6, pin: '#ch2 .pin' },
+      // Wide screens pin the whole section just under the nav (home.css sizes it to fit there); narrow
+      // ones pin with the phone's top under the nav, the comparison below it (sized to fit on most phones).
+      scrollTrigger: { trigger: wide ? '#ch2 .pin' : '#ch2 .phone', start: wide ? underNav : () => `top ${navBottom() + 12}px`,
+        invalidateOnRefresh: true, end: '+=120%', scrub: 0.6, pin: '#ch2 .pin' },
       onUpdate: update,
     });
     tl.to('#ch2 .app-bar-fill', { scaleX: 1, duration: DEV, ease: 'none' }, 0);
