@@ -4,7 +4,7 @@
   window.FonderHome = Home;
 
   const noop = () => {};
-  Home.chapters = { load: noop, why: noop, shoot: noop, develop: noop, roll: noop, prints: noop, ticket: noop };
+  Home.chapters = { load: noop, why: noop, shoot: noop, develop: noop, roll: noop, prints: noop, diary: noop, ticket: noop };
   // Replaced with real players once the sound toggle wires up (only when motion is on); until
   // then, and always when sound is off, these are safe no-ops.
   Home.playAdvance = noop;
@@ -467,6 +467,17 @@
     });
     tl.to(strips, { yPercent: -12, opacity: 0, duration: 0.8, stagger: 0.7, ease: 'power1.in' }, 7.4)
       .to({}, { duration: 0.8 }, 9.2);
+  };
+
+  Home.chapters.diary = (gsap) => {
+    // The diary's pages are taped up one by one as the section comes in: each drops a little,
+    // turned further, and settles at its own tilt (the CSS --tilt). Not pinned; scrubbed.
+    const cards = gsap.utils.toArray('#ch3c .diary-cards li');   // the li, so the a's own tilt and hover stay CSS's
+    if (!cards.length) return;
+    gsap.from(cards, {
+      y: -36, opacity: 0, rotation: (i) => [-7, 6, -4][i % 3], stagger: 0.25, ease: 'power2.out',
+      scrollTrigger: { trigger: '#ch3c .diary-cards', start: 'top 92%', end: 'top 45%', scrub: 0.5 },
+    });
   };
 
   Home.chapters.ticket = (gsap) => {

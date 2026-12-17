@@ -454,3 +454,18 @@ class WhyCycleTests(unittest.TestCase):
         words = re.findall(r'<span class="wc">([^<]*)</span>', out)
         self.assertEqual(words[:6], ["Chụp.", "Xem lại.", "Xóa.", "Chụp lại.", "Chỉnh.", "Đăng."])
         self.assertNotIn("<b>", out)
+
+
+class DiaryExcerptTests(unittest.TestCase):
+    def test_excerpt_is_the_opening_sentences_as_plain_text_within_the_limit(self):
+        text = "Fonder 1.0 is on the App Store. I sent it to [Apple](https://apple.com) on 25 November. " + "Then " * 30 + "end."
+        self.assertEqual(b.diary_excerpt(text), "Fonder 1.0 is on the App Store. I sent it to Apple on 25 November.")
+
+    def test_a_long_first_sentence_stands_alone_and_markup_goes(self):
+        self.assertEqual(b.diary_excerpt("It **shipped** with `code`. " + "x" * 120 + "."), "It shipped with code.")
+
+    def test_cards_carry_an_excerpt_in_each_language(self):
+        for lang in ("en", "vi"):
+            out = b.diary_cards_html(lang)
+            self.assertEqual(out.count('class="dc-excerpt"'), 3, lang)
+        self.assertIn("Fonder 1.0 ra mắt", b.diary_cards_html("vi"))
