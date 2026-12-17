@@ -77,6 +77,8 @@
     root.classList.remove('hero3d', 'hero3d-on');
     if (window.gsap) window.gsap.set('#ch0 .canister', { x: 0, rotation: 0 });
     if (window.gsap) window.gsap.set('#ch0 .leader', { scaleX: 1 });
+    const board = document.querySelector('#ch0 .board');
+    if (board) board.style.opacity = '';
     // The pin's reserved space shrinks with the class; let the triggers below re-measure.
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   };
@@ -89,19 +91,21 @@
 
   Home.chapters.load = (gsap) => {
     if (document.documentElement.classList.contains('hero3d')) {
-      const hero = { t: 0 };
-      gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=140%', scrub: 0.6, pin: '#ch0 .pin' } })
-        .to(hero, { t: 1, ease: 'none', duration: 1, onUpdate: () => { Home.heroT = hero.t; if (Home.hero3d) Home.hero3d.scroll(hero.t); } }, 0)
+      // The scene follows the timeline's own progress, read again after every refresh: a refresh (the
+      // App Store bar, late layout) re-renders the timeline, and a tweened value can be left at 0.
+      const push = (t) => { Home.heroT = t; if (Home.hero3d) Home.hero3d.scroll(t); };
+      // The first 22% pulls the canister out of the board; then strip, print and develop as before.
+      const tl = gsap.timeline({
+        onUpdate: () => push(tl.progress()),
+        scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=180%', scrub: 0.6, pin: '#ch0 .pin',
+          onRefresh: () => requestAnimationFrame(() => push(tl.progress())) },
+      });
+      tl.to({}, { duration: 1 }, 0)                      // the timeline is 1 long: its progress is the scene's
         .to('#ch0 .hint', { opacity: 0, duration: 0.15 }, 0)
-        .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.3 }, 0.4);
+        .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.23 }, 0.53);
       return;
     }
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=45%', scrub: 0.6, pin: '#ch0 .pin' } });
-    // The canister rolls in on load (a short intro, not scroll-bound), then the scroll pulls the leader.
-    gsap.to('#ch0 .canister', { x: 0, rotation: 0, duration: 1.4, ease: 'power3.out', delay: 0.2 });
-    tl.to('#ch0 .leader', { scaleX: 1, ease: 'none', duration: 1 })
-      .to('#ch0 .hint', { opacity: 0, duration: 0.3 }, 0)
-      .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.6 }, 0.5);
+    // Without the 3D the board is a still picture: nothing to pin or play.
   };
 
   Home.chapters.shoot = (gsap) => {

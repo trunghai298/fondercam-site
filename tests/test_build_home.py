@@ -215,6 +215,9 @@ class PageTests(unittest.TestCase):
             self.assertIn('August Roll 400 · Lost Summer Neg', page)
             self.assertIn('<script type="module" src="/home/hero3d.js', page)
             self.assertIn('/img/home/canisters/lost-summer-neg.webp', page)
+            # The board the canister is pulled out of: its slot in board pixels, and the empty slot it leaves.
+            self.assertRegex(page, r'<img class="board-photo"[^>]*width="1280" height="2186"[^>]*data-slot="770,1488.69,270">')
+            self.assertIn('<img class="board-slot" src="/img/home/board/board-slot.webp"', page)
 
     def test_hero3d_config_rejects_unknown_frame(self):
         cfg = json.loads((b.ROOT / "config.json").read_text())
