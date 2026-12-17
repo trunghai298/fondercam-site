@@ -27,7 +27,10 @@
 /* /films/: the film shelf. A wooden box of every film's canister, one link each. The rows of planks are
    the list's own background, a row tall, so every row (the last, part-filled one too) has its shelf;
    each film's name is printed on the plank's front edge under it. */
-.page-shelf{padding-bottom:24px}
+/* The section after the shelf starts with the site's light-leak join, a band reaching 90 px up into
+   this one: leave it room below the box, and let it fade up from this section's dark, not the paper. */
+.page-shelf{padding-bottom:120px}
+.page-shelf + .rc-cta{--prev-ground:var(--charcoal)}
 .page-shelf .wrap{display:grid;gap:18px}
 .shelf-box{--img:78px;--row:calc(var(--img) + 30px);--plank:24px;
   width:min(1080px, calc(100% - 24px));margin:34px auto 0;padding:14px 12px 12px;border-radius:6px;
