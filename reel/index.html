@@ -1717,7 +1717,7 @@ function showProgress(t) {
 
 $('make').onclick = async () => {
   pendingRestart = null;             // a pending restart must not play over the recording
-  if (locked()) return showGate();
+  if (locked()) { track('gate_make', { photos: photos.filter(p => !p.sample).length }); return showGate(); }
   if (S.effect === 'pieces' && cutting) { $('msg').textContent = 'still finding the things in your photos. try again in a moment.'; return; }
   if (sampleRun) { pause(); showSamples(); }
   if (sampleRun) {
