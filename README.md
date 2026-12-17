@@ -149,4 +149,4 @@ page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click
 gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
 `reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,
 `reel_spot_place`, `reel_window_tap`, `reel_window_corner`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
-`reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
+`reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_gate_make`, `reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
