@@ -319,27 +319,51 @@ html[lang=vi] .cap-t{text-transform:none}
 .compare-tag{position:absolute;bottom:10px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:4px}
 .compare-tag.before{left:10px}.compare-tag.after{right:10px}
 
-/* 2b · Film Roll: the app's roll counter, counting up beside the canister as the section passes, no pin. */
+/* 2b · Film Roll: the app's loading and developing, as the pinned section scrolls by (home.js,
+   roll3d.js). The roll's canister drops into the open camera back and its leader is drawn across
+   the gate; the door swings shut; the counter runs to 36; then, in the safelight, the canister goes
+   into the steel tank, the lid goes on and the tank is turned over twice. The art is the app's own
+   (Resources/Roll), placed with its numbers (RollArtLayout). The stage is 725 x 600: the back
+   (725 x 500) sits 50 down. Without motion it shows the roll loaded, the counter at 36. */
 .ch-roll{--ground:var(--charcoal);--prev-ground:var(--safelight);--accent:var(--amber)}
 .ch-roll .pin{justify-items:start;gap:28px;min-height:0;padding:72px 0 64px}
-@media (min-width:900px){ .ch-roll .pin{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center} }
-.roll-visual{display:grid;gap:18px;justify-items:start}
-@media (min-width:900px){ .roll-visual{justify-self:center} }
-.roll-counter{display:flex;align-items:center;gap:clamp(10px,3vw,22px)}
+html.motion .ch-roll .pin{min-height:100svh;align-content:center;padding:64px 0 40px;gap:20px}
+@media (min-width:900px){ .ch-roll .pin{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center;column-gap:56px} }
+.roll-visual{display:grid;gap:14px;justify-items:start;width:100%}
+.roll-stage{position:relative;width:100%;max-width:560px;aspect-ratio:725/600}
+.roll-stage>*{position:absolute;margin:0}
+.roll-stage img{display:block;width:100%;height:auto;background:none}
+.roll-glow{inset:-12% -20%;z-index:0;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse 48% 46% at 50% 56%,rgba(190,34,26,.42),rgba(150,20,16,.14) 55%,transparent 75%)}
+.roll-back,.roll-door{left:0;top:8.333%;width:100%;height:83.333%;z-index:1}
+.roll-door{z-index:4;opacity:0;clip-path:inset(28.2% 2.2% 18% 3.6%);transform-origin:3.6% 50%;backface-visibility:hidden}
+.roll-leader{left:21.67%;top:38.54%;width:57.5%;height:29.21%;z-index:2;
+  background:repeating-linear-gradient(90deg,rgba(236,222,196,.62) 0 5px,transparent 5px 12px) 0 9%/100% 7% no-repeat,
+    repeating-linear-gradient(90deg,rgba(236,222,196,.62) 0 5px,transparent 5px 12px) 0 91%/100% 7% no-repeat,
+    linear-gradient(#2e1c10,#56361f 50%,#2e1c10);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 42%,100% 100%,0 100%)}
+.roll-canister{left:.83%;top:38.04%;width:29.17%!important;z-index:3}
+html.roll3d-on .roll-canister{visibility:hidden}
+.roll3d-canvas{left:-20%;top:-50%;width:140%;height:160%;z-index:3;pointer-events:none}
+.roll-tank{left:39%;top:40%;width:22%;height:41.07%;z-index:1;opacity:0;transform-origin:50% 29.86%}
+.roll-tank-front{z-index:4;clip-path:polygon(0 8.1%,5% 8.1%,5.00% 8.10%,6.53% 9.50%,11.03% 10.80%,18.18% 11.92%,27.50% 12.78%,38.35% 13.32%,50.00% 13.50%,61.65% 13.32%,72.50% 12.78%,81.82% 11.92%,88.97% 10.80%,93.47% 9.50%,95.00% 8.10%,100% 8.1%,100% 100%,0 100%)}
+.roll-tank-lid{z-index:5}
+.roll-tank-lid img{position:absolute;left:-6.1%;top:-40.3%;width:112.2%}
+.roll-meta{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
 .roll-count{display:grid;justify-items:end;gap:8px;margin:0}
-.roll-num{font:500 clamp(64px,16vw,110px)/0.9 var(--mono);letter-spacing:.04em;color:var(--ink);
+.roll-num{font:500 clamp(56px,12vw,96px)/0.9 var(--mono);letter-spacing:.04em;color:var(--ink);
   font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;transform-origin:right center;transition:color .3s}
 .roll-num.is-amber{color:var(--amber)}
 .roll-of,.roll-last{font:500 13px var(--mono);letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
 .roll-last{display:none;color:var(--amber);text-transform:uppercase}
 .roll-count.is-last .roll-of{display:none}
 .roll-count.is-last .roll-last{display:block}
-.roll-can{width:clamp(76px,19vw,128px);height:auto;background:none}
-.roll-develop{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 20px;border:1.5px solid var(--amber);border-radius:99px;
+.roll-develop{display:inline-flex;align-items:center;min-height:40px;margin:0 0 4px;padding:0 20px;border:1.5px solid var(--amber);border-radius:99px;
   color:var(--amber);font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;
   background:repeating-linear-gradient(90deg,rgba(225,173,102,.14) 0 1px,transparent 1px 8px)}
 html.motion .roll-develop{opacity:.25}
 html.motion .roll-develop.is-on{opacity:1}
+@media (max-width:899px){ html.motion .ch-roll .pin{padding-top:72px} .roll-stage{max-width:min(100%,58svh)} .roll-num{font-size:clamp(48px,13vw,72px)} }
 
 /* 3 · Prints */
 .ch-prints{--ground:var(--paper);--prev-ground:var(--charcoal);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
@@ -442,6 +466,7 @@ html.motion .roll-develop.is-on{opacity:1}
 html.pins.hero3d #ch0 .pin{margin-bottom:180vh}
 html.pins #ch1 .pin{margin-bottom:160vh}
 html.pins #ch2 .pin{margin-bottom:120vh}
+html.pins #ch2b .pin{margin-bottom:240vh}
 html.pins #ch3 .pin{margin-bottom:100vh}
 
 /* Start states: only while motion runs (set in the head, taken off by home.js if it cannot run; never with no JS or Reduce Motion). */

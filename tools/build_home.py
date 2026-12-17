@@ -403,6 +403,18 @@ def hero3d_values(cfg, root=ROOT):
     return {"hero3d_attrs_html": attrs, "hero3d_caption": f"{names[develop]} · {films[film]}"}
 
 
+# The film loaded in the Film Roll chapter: its canister drops into the camera back, then into the
+# tank (home/roll3d.js draws it in 3D from the same files the film pages use).
+ROLL_FILM = "amber-neg"
+
+
+def roll_film(root=ROOT):
+    for f in (f"img/films/{ROLL_FILM}.webp", f"img/films3d/{ROLL_FILM}.json", f"img/films3d/{ROLL_FILM}.webp"):
+        if not (root / f).exists():
+            raise BuildError(f"the Film Roll chapter's canister needs {f}")
+    return ROLL_FILM
+
+
 def render_page(template, strings, cfg, lang):
     en_home, vi_home = "https://fondercam.online/", "https://fondercam.online/vi/"
     values = dict(strings)
@@ -436,6 +448,7 @@ def render_page(template, strings, cfg, lang):
         "rteaser_compare_html": rteaser_compare_html(strings, load_occasions(), lang),
         "diary_cards_html": diary_cards_html(lang),
         "app_ld_html": app_ld_html(strings, cfg, lang, en_home if lang == "en" else vi_home),
+        "roll_film": roll_film(),
         **hero3d_values(cfg),
     })
     return fill(template, values)

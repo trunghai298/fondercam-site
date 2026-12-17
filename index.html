@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="/home/app-banner.css">
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=14">
+<link rel="stylesheet" href="/home/home.css?v=15">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
@@ -67,8 +67,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js?v=3"></script>
+<script defer src="/home/home.js?v=4"></script>
 <script type="module" src="/home/hero3d.js?v=3"></script>
+<script type="module" src="/home/roll3d.js?v=1"></script>
 <script defer src="/home/consent.js"></script>
 <script type="application/ld+json">
 {
@@ -321,11 +322,20 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <p>Load 12, 24 or 36 exposures. Take the picture and move on. No deleting the bad ones. No taking twelve versions of the good ones. Finish your roll. Then see what you got.</p>
       </div>
       <div class="roll-visual" aria-hidden="true">
-        <div class="roll-counter">
-          <p class="roll-count"><span class="roll-num is-amber">36</span><span class="roll-of">/ 36</span><span class="roll-last">Last frame</span></p>
-          <img class="roll-can" src="/img/films/tungsten-cine.webp" width="320" height="320" alt="" aria-hidden="true">
+        <div class="roll-stage">
+          <div class="roll-glow"></div>
+          <div class="roll-tank"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <img class="roll-back" src="/img/home/roll/camera-back-open.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-leader"></div>
+          <img class="roll-canister" src="/img/films/amber-neg.webp" width="320" height="320" alt="" aria-hidden="true" loading="lazy" decoding="async" data-film="amber-neg">
+          <img class="roll-door" src="/img/home/roll/camera-back-closed.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-tank roll-tank-front"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="roll-tank roll-tank-lid"><img src="/img/home/roll/tank-lid.webp" width="760" height="640" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
         </div>
-        <p class="roll-develop">Develop</p>
+        <div class="roll-meta">
+          <p class="roll-count"><span class="roll-num is-amber">36</span><span class="roll-of">/ 36</span><span class="roll-last">Last frame</span></p>
+          <p class="roll-develop">Develop</p>
+        </div>
       </div>
     </div>
   </section>

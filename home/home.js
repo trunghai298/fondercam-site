@@ -281,24 +281,41 @@
   };
 
   Home.chapters.roll = (gsap) => {
-    // The Film Roll counter, counting up as the section passes, the way the app's counter beside
-    // the canister does (RollCounter): amber for the last three frames and when the roll is full,
-    // with a small swell on each of those frames, and LAST FRAME in place of "/ 36" on frame 35.
-    // Timeline units 0–6 step through STEPS (one unit each), 6–7 is the Develop moment.
-    // Without motion the section simply shows its end state: 36 of 36, Develop lit.
+    // Film Roll, pinned: the app's loading and developing (Roll/RollLoading, Roll/DarkroomScene).
+    // Timeline units: 0–1.5 the canister drops into the camera back's chamber, turning to face out;
+    // 1.5–2.4 its leader is drawn across the gate; 2.4–3.2 the door swings shut; 3.2–6.2 the counter
+    // runs to 36 as the app's does beside the canister (amber for the last three frames, a small
+    // swell on each, LAST FRAME on 35); 6.2–6.9 the safelight comes on and the camera gives way to
+    // the steel tank; 6.5–8.1 the canister stands beside it, is carried over the opening and lowered
+    // in behind the front wall; 8.0–8.4 the lid goes on; 8.5–9.5 two inversions, lifted, turned over
+    // about the tank's middle and back (DarkroomTimeline.tank(inversion:)); 9.6 Develop lights.
+    // The flat canister is what moves; roll3d.js lays the 3D one over it and turns it by Home.roll.spin.
+    // Without motion the section shows the roll loaded, 36 of 36, Develop lit.
+    const stage = document.querySelector('#ch2b .roll-stage');
     const count = document.querySelector('#ch2b .roll-count');
     const num = count.querySelector('.roll-num');
     const develop = document.querySelector('#ch2b .roll-develop');
+    const can = stage.querySelector('.roll-canister');
+    const leader = stage.querySelector('.roll-leader');
+    const door = stage.querySelector('.roll-door');
+    const camera = stage.querySelectorAll('.roll-back, .roll-door, .roll-leader');
+    const tanks = stage.querySelectorAll('.roll-tank');
+    const front = stage.querySelector('.roll-tank-front');
+    const lid = stage.querySelector('.roll-tank-lid');
+    const glow = stage.querySelector('.roll-glow');
+    const roll = Home.roll = { spin: -Math.PI * 2 };
     const EXPOSURES = 36;
     const STEPS = [1, 12, 24, 33, 34, 35, 36];
+    const COUNT_AT = 3.2, COUNT_FOR = 3, DEVELOP_AT = 9.6;
     let tl = null;
     let shown = '';
     const update = () => {
       if (!tl) return;
       const t = tl.time();
-      const v = STEPS[Math.min(STEPS.length - 1, Math.max(0, Math.floor(t)))];
+      const v = t < COUNT_AT ? 0
+        : STEPS[Math.min(STEPS.length - 1, Math.floor((t - COUNT_AT) / (COUNT_FOR / STEPS.length)))];
       const remaining = EXPOSURES - v;
-      const amber = remaining <= 3;
+      const amber = v > 0 && remaining <= 3;
       const s = String(v).padStart(2, '0');
       if (s !== shown) {
         const first = shown === '';
@@ -308,13 +325,55 @@
       }
       num.classList.toggle('is-amber', amber);
       count.classList.toggle('is-last', remaining === 1);
-      develop.classList.toggle('is-on', t >= STEPS.length);
+      develop.classList.toggle('is-on', t >= DEVELOP_AT);
     };
     tl = gsap.timeline({
-      scrollTrigger: { trigger: '#ch2b .roll-visual', start: 'top 85%', end: 'top 25%', scrub: 0.6 },
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch2b', start: 'top top', end: '+=240%', scrub: 0.6, pin: '#ch2b .pin' },
       onUpdate: update,
     });
-    tl.to({}, { duration: STEPS.length + 1 });
+    // Positions in % of the stage (725 x 600): the chamber, beside the tank, over its opening, inside.
+    const AT = {
+      above: { left: '.83%', top: '-24%', width: '29.17%' },
+      chamber: { left: '.83%', top: '38.04%', width: '29.17%' },
+      beside: { left: '7%', top: '35.86%', width: '31.8%' },
+      over: { left: '37.8%', top: '13.5%', width: '24.4%' },
+      inside: { left: '37.8%', top: '47%', width: '24.4%' },
+    };
+    tl.set(can, { ...AT.above, opacity: 0 }, 0)
+      .set(leader, { width: '0%' }, 0)
+      .set(door, { opacity: 1, rotationY: -112, transformPerspective: 1400 }, 0)
+      .set(tanks, { opacity: 0, y: 30, rotation: 0 }, 0)
+      .set(roll, { spin: -Math.PI * 2 }, 0)
+      // Load: the canister drops into the chamber, turning to face out.
+      .to(can, { opacity: 1, duration: 0.4 }, 0)
+      .to(can, { ...AT.chamber, duration: 1.5, ease: 'power2.out' }, 0)
+      .to(roll, { spin: 0, duration: 1.5, ease: 'power2.out' }, 0)
+      .to(leader, { width: '57.5%', duration: 0.9, ease: 'power1.inOut' }, 1.5)
+      .to(door, { rotationY: 0, duration: 0.8, ease: 'power2.in' }, 2.4)
+      .set(can, { opacity: 0 }, 3.2)
+      // The darkroom: the camera goes, the tank comes up under the safelight.
+      .to(camera, { opacity: 0, xPercent: -6, duration: 0.7, ease: 'power1.in' }, 6.2)
+      .to(glow, { opacity: 1, duration: 0.7 }, 6.2)
+      .to([tanks[0], lid], { opacity: (i) => (i ? 0 : 1), y: 0, duration: 0.6, ease: 'power2.out' }, 6.3)
+      .set(front, { opacity: 0, y: 0 }, 6.3)
+      .set(roll, { spin: -Math.PI }, 6.5)
+      .set(can, { ...AT.beside }, 6.5)
+      .to(can, { opacity: 1, duration: 0.3 }, 6.5)
+      .to(can, { ...AT.over, duration: 0.8, ease: 'power1.inOut' }, 6.8)
+      .to(roll, { spin: 0, duration: 0.8, ease: 'power1.inOut' }, 6.8)
+      .set(front, { opacity: 1 }, 7.6)
+      .to(can, { ...AT.inside, duration: 0.5, ease: 'power1.in' }, 7.6)
+      .set(can, { opacity: 0 }, 8.1)
+      .fromTo(lid, { opacity: 0, yPercent: -25 }, { opacity: 1, yPercent: 0, duration: 0.4, ease: 'power2.in', immediateRender: false }, 8.0);
+    // Two inversions: lifted, turned over about the tank's middle and back, set down.
+    for (const at of [8.5, 9.0]) {
+      tl.to(tanks, { y: -10, duration: 0.05 }, at)
+        .to(tanks, { rotation: 180, duration: 0.2, ease: 'sine.inOut' }, at + 0.05)
+        .to(tanks, { rotation: 0, duration: 0.2, ease: 'sine.inOut' }, at + 0.25)
+        .to(tanks, { y: 0, duration: 0.05 }, at + 0.45);
+    }
+    tl.to({}, { duration: 0.4 }, DEVELOP_AT);
     update();
   };
 
