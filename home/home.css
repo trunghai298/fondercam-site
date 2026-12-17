@@ -361,8 +361,20 @@ html.motion .roll-develop.is-on{opacity:1}
 .rteaser-lines li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .rt-occ{font:400 22px var(--hand);color:var(--pencil)}
 .rt-name{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
-.swatch-line{margin:4px 0 6px;display:flex;gap:5px}
-.swatch-line i{width:26px;height:17px;border-radius:4px;border:1px solid rgba(31,26,20,.18)}
+/* One recipe's before/after on the Recipes page's same frame (the Develop slider), and the way on to
+   the recipes and to the film shelf. Side by side from 900 px. */
+.rteaser-copy,.rteaser-more{display:grid;gap:14px;justify-items:start}
+.rteaser-compare{margin:6px 0 4px;width:100%;max-width:640px}
+.rteaser-compare figcaption{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.rteaser-compare figcaption a{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
+.rteaser-compare figcaption span{font:400 20px var(--hand);color:var(--pencil)}
+.rteaser-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:4px 0 0}
+.rteaser-shelf{color:var(--paper-ink);font-weight:500}
+@media (min-width:900px){
+  .ch-recipes-teaser .pin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"copy compare" "more compare";
+    column-gap:56px;align-items:start}
+  .rteaser-copy{grid-area:copy}.rteaser-more{grid-area:more}.rteaser-compare{grid-area:compare;align-self:center;margin:0}
+}
 
 /* 3c · Diary teaser: same paper strip as the recipes teaser, entry cards from the diary itself. */
 .ch-diary-teaser{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
