@@ -81,16 +81,22 @@
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   };
 
+  // The hero pins just under the sticky nav (and the notch), not under it at the very top, so the kicker stays in view.
+  const underNav = () => {
+    const nav = document.querySelector('.site-nav');
+    return nav ? `top ${(parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight}px` : 'top top';
+  };
+
   Home.chapters.load = (gsap) => {
     if (document.documentElement.classList.contains('hero3d')) {
       const hero = { t: 0 };
-      gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: 'top top', end: '+=140%', scrub: 0.6, pin: '#ch0 .pin' } })
+      gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=140%', scrub: 0.6, pin: '#ch0 .pin' } })
         .to(hero, { t: 1, ease: 'none', duration: 1, onUpdate: () => { Home.heroT = hero.t; if (Home.hero3d) Home.hero3d.scroll(hero.t); } }, 0)
         .to('#ch0 .hint', { opacity: 0, duration: 0.15 }, 0)
         .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.3 }, 0.4);
       return;
     }
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: 'top top', end: '+=45%', scrub: 0.6, pin: '#ch0 .pin' } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=45%', scrub: 0.6, pin: '#ch0 .pin' } });
     // The canister rolls in on load (a short intro, not scroll-bound), then the scroll pulls the leader.
     gsap.to('#ch0 .canister', { x: 0, rotation: 0, duration: 1.4, ease: 'power3.out', delay: 0.2 });
     tl.to('#ch0 .leader', { scaleX: 1, ease: 'none', duration: 1 })

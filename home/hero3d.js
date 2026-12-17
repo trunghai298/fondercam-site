@@ -117,14 +117,15 @@ async function start() {
       g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(x, y, fw, fh);
       g.globalCompositeOperation = 'multiply'; g.fillStyle = '#e99a58'; g.fillRect(x, y, fw, fh);
       g.restore();
-      g.fillStyle = '#f3cf77'; g.font = `600 ${Math.round(H * 0.06)}px "Bricolage Grotesque", sans-serif`; g.textBaseline = 'alphabetic';
-      g.fillText(String(i + 1), x + H * 0.03, H - H * 0.035); g.fillText(`▶${i + 1}A`, x + fw * 0.55, H - H * 0.035);
+      g.fillStyle = '#f3cf77'; g.font = `600 ${Math.round(H * 0.05)}px "Bricolage Grotesque", sans-serif`; g.textBaseline = 'alphabetic';
+      g.fillText(String(i + 1), x + H * 0.03, H * 0.895); g.fillText(`▶${i + 1}A`, x + fw * 0.55, H * 0.895);
     });
-    g.fillStyle = '#f3cf77'; g.font = `600 ${Math.round(H * 0.06)}px "Bricolage Grotesque", sans-serif`;
-    for (let d = LEADER + 0.5; d < STRIP_L - 0.5; d += 2.2) g.fillText(`${filmName}`, X(d), H * 0.105);
+    // Edge print sits between the sprocket holes (0.028–0.09 H) and the frames (from 0.157 H).
+    g.fillStyle = '#f3cf77'; g.font = `600 ${Math.round(H * 0.05)}px "Bricolage Grotesque", sans-serif`;
+    for (let d = LEADER + 0.5; d < STRIP_L - 0.5; d += 2.2) g.fillText(`${filmName}`, X(d), H * 0.148);
     g.globalCompositeOperation = 'destination-out';
-    const pitch = 4.75 / 35 * H, hw = pitch * 0.42, hh = H * 0.07;
-    for (let x = X(LEADER * 0.95) - hw; x > 0; x -= pitch) for (const y of [H * 0.045, H - H * 0.045 - hh]) { g.beginPath(); g.roundRect(x, y, hw, hh, 3); g.fill(); }
+    const pitch = 4.75 / 35 * H, hw = pitch * 0.42, hh = H * 0.062;
+    for (let x = X(LEADER * 0.95) - hw; x > 0; x -= pitch) for (const y of [H * 0.028, H - H * 0.028 - hh]) { g.beginPath(); g.roundRect(x, y, hw, hh, 3); g.fill(); }
     return c;
   }
   const stripTex = tex(stripCanvas());
@@ -149,6 +150,9 @@ async function start() {
   const print = new THREE.Group(); scene.add(print);
   const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.08 * 2 / 3 + 0.08), new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.7 }));
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 2 / 3), photoMat); photo.position.z = 0.002;
+  // Lifted off the strip and towards the camera, the print always draws over the strip and canister:
+  // sharing their depth let the strip's twist slice through its corner and show it through the holes.
+  for (const [m, order] of [[paper, 10], [photo, 11]]) { m.material.depthTest = false; m.material.depthWrite = false; m.renderOrder = order; }
   print.add(paper, photo);
 
   // ---------- layout: lay the canister over the poster, size everything from it ----------
@@ -167,10 +171,18 @@ async function start() {
     stripH = canH * 0.6;
     shadow.scale.set(canH * 0.75, canH * 1.05, 1); shadow.position.set(rest.x, rest.y - canH * 0.11, -bodyR * canH);
     // The print: in the empty right half on a wide screen, over the canister and dimmed headline on a phone.
-    const wide = W >= 900;
-    printW = wide ? Math.min(460, W * 0.32) : Math.min(W * 0.82, 380);
-    // Wide: against the right edge, under the strip. Phone: under the canister, over the dimmed headline.
-    printAt.set(wide ? W / 2 - printW * 0.6 - 56 : 0, wide ? H * 0.04 : H / 2 - (pr.bottom - cr.top) - printW * 0.38 - 16, canH * 0.2);
+    if (W >= 900) {
+      // Wide: the empty right half, under the strip.
+      printW = Math.min(460, W * 0.32);
+      printAt.set(W / 2 - printW * 0.6 - 56, H * 0.04, canH * 0.2);
+    } else {
+      // Phone: below the headline (which has moved up 40 px by then), over the dimmed lead, sized so
+      // the print and its caption end above the button. Offsets are from the pin, which the canvas fills.
+      const h1 = pin.querySelector('h1'), cta = pin.querySelector('.cta-line');
+      const top = h1.offsetTop + h1.offsetHeight - 40 + 18, room = cta.offsetTop - 40 - top - 30;
+      printW = Math.max(150, Math.min(W * 0.62, 300, room / 0.8));   // the paper is 0.8 of its width tall
+      printAt.set(0, H / 2 - (top + printW * 0.4), canH * 0.2);
+    }
     render();
   }
 
@@ -212,6 +224,8 @@ async function start() {
     // The print: lifts off frame DEV, grows to its place, develops.
     const lift = eInOut(seg(p, 0.5, 0.78));
     print.visible = lift > 0;
+    const z = lift > 0 ? '2' : '';
+    if (canvas.style.zIndex !== z) canvas.style.zIndex = z;
     if (print.visible) {
       const d = Math.max(0, out - (LEADER + (DEV + 0.5) * PITCH));
       const from = pathPoint(d, 0.5, new THREE.Vector3());

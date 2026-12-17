@@ -447,5 +447,5 @@ html.motion.hero3d .canister{transform:none}
 html.hero3d .leader{display:none}
 html.hero3d-on .hero3d-canvas{opacity:1}
 html.hero3d-on .canister{opacity:0;transition:opacity .35s ease}
-html.hero3d .hero3d-caption{display:block;position:absolute;top:0;left:calc(50% - 50vw);z-index:1;margin:0;opacity:0;pointer-events:none;white-space:nowrap;
+html.hero3d .hero3d-caption{display:block;position:absolute;top:0;left:calc(50% - 50vw);z-index:3;margin:0;opacity:0;pointer-events:none;white-space:nowrap;
   font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
