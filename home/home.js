@@ -378,12 +378,55 @@
   };
 
   Home.chapters.prints = (gsap) => {
+    // Prints, pinned. Timeline units: 0–1 the two strips are hung up under the safelight; 1.2–4.8
+    // their frames come up one by one, negative to positive; 5.2–6.2 the lights come on (the dark
+    // room fades, the copy turns back to paper ink, the red goes off the strips); 6.4–8.9 each frame
+    // lifts off its strip, turning upright, and lands as its print in the fan; 7.4–8.9 each strip is
+    // taken down once its frames are off. A print flies from where its frame hangs: both are measured by layout
+    // offsets inside the stage (transforms ignored), again on every refresh.
+    const sec = document.querySelector('#ch3');
+    const stage = sec.querySelector('.prints-stage');
+    const strips = gsap.utils.toArray('#ch3 .strip');
+    const frames = gsap.utils.toArray('#ch3 .sframe');
     const cards = gsap.utils.toArray('#ch3 .print-card');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch3', start: 'top top', end: '+=100%', scrub: 0.6, pin: '#ch3 .pin' } });
-    // The envelope slides away and the prints fan out from a stack.
-    tl.from(cards, { y: 160, rotation: 0, opacity: 0, stagger: 0.12, duration: 0.5, ease: 'power2.out' })
-      .to('#ch3 .envelope', { yPercent: 100, duration: 0.4 }, 0)
-      .from('#ch3 .contact', { y: 60, opacity: 0, duration: 0.4 }, '>-0.1');
+    const negs = frames.map((f) => f.querySelector('.sneg'));
+    const byIndex = (i) => frames.find((f) => Number(f.dataset.i) === i);
+    const pos = (el) => {
+      let x = 0, y = 0;
+      for (let e = el; e && e !== stage; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    // Where card i starts: centred on its frame, scaled so its picture's long side matches the frame's,
+    // and turned a quarter as the frame lies along the strip.
+    const from = (i) => {
+      const f = pos(byIndex(i)), c = pos(cards[i]);
+      const s = f.h / Math.max(1, c.w - 16);
+      return { x: f.x + f.w / 2 - (c.x + c.w / 2), y: f.y + f.h / 2 - (c.y + c.h / 2), scale: s };
+    };
+    const tilt = (i) => (i - 2.5) * 1.6;
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch3', start: 'top top', end: '+=200%', scrub: 0.6, pin: '#ch3 .pin', invalidateOnRefresh: true },
+    });
+    tl.fromTo(sec, { '--ink': '#f3efe8', '--muted': '#cdbfb0' }, { '--ink': '#f3efe8', '--muted': '#cdbfb0', duration: 0.01 }, 0)
+      .fromTo(strips, { yPercent: -18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.out' }, 0)
+      .set(cards, { opacity: 0 }, 0)
+      .set(negs, { opacity: 1 }, 0);
+    // The frames come up, Dusk's roll first, then Toffee Neg's.
+    frames.forEach((f, k) => tl.to(f.querySelector('.sneg'), { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 1.2 + k * 0.6));
+    // Lights on.
+    tl.to('#ch3 .prints-dark', { opacity: 0, duration: 1 }, 5.2)
+      .to(sec, { '--ink': '#1f1a14', '--muted': '#5d5246', duration: 1 }, 5.2)
+      .to('#ch3 .strip .safe', { opacity: 0, duration: 1 }, 5.2);
+    // Each frame lifts off as its print.
+    cards.forEach((card, i) => {
+      const at = 6.4 + i * 0.3;
+      tl.fromTo(card, { x: () => from(i).x, y: () => from(i).y, scale: () => from(i).scale, rotation: 90, opacity: 0 },
+        { x: 0, y: 0, scale: 1, rotation: tilt(i), opacity: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, at)
+        .to(byIndex(i), { opacity: 0, duration: 0.25 }, at);
+    });
+    tl.to(strips, { yPercent: -12, opacity: 0, duration: 0.8, stagger: 0.7, ease: 'power1.in' }, 7.4)
+      .to({}, { duration: 0.8 }, 9.2);
   };
 
   Home.chapters.ticket = (gsap) => {

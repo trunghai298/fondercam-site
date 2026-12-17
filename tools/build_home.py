@@ -199,6 +199,27 @@ def fan_html(s, root=ROOT):
     return "".join(items)
 
 
+def strips_html(root=ROOT):
+    """Chapter 3's two rolls as negative strips hung to dry, one strip per film, frames in
+    FAN_PRINTS order (home.js develops them one by one and lifts each off as its print). Each
+    frame is its print's picture turned on its side along the strip, with a negative of it over
+    it (the same file, inverted and masked orange in CSS), so the strips cost no extra bytes."""
+    rolls = {}
+    for i, (fid, film) in enumerate(FAN_PRINTS):
+        rolls.setdefault(film, []).append((i, fid))
+    out = []
+    for film, frames in rolls.items():
+        cells = []
+        for i, fid in frames:
+            src = f"/img/home/prints/{fid}.jpg"
+            w, h = jpeg_size(root / src.lstrip("/"))
+            img = lazy_img(src, w, h)
+            cells.append(f'<span class="sframe" data-i="{i}">{img}<span class="sneg">{img}</span></span>')
+        edge = html.escape(f"FONDER {film.upper()}")
+        out.append(f'<div class="strip"><span class="clip"></span><span class="edge">{edge}</span>{"".join(cells)}<span class="safe"></span></div>')
+    return "".join(out)
+
+
 def ticket_lines_html(s):
     """The closing ticket's receipt: chapter 3's prints counted by film, then the total."""
     counts = collections.Counter(film for _, film in FAN_PRINTS)
@@ -434,6 +455,7 @@ def render_page(template, strings, cfg, lang):
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),
         "fan_html": fan_html(strings),
+        "strips_html": strips_html(),
         "ticket_lines_html": ticket_lines_html(strings),
         "sheet_html": sheet_html(),
         "font_preload_html": font_preload_html(lang),
