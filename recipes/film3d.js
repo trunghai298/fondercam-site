@@ -1,10 +1,11 @@
 // A film page's canister in 3D: the same mesh and label as the app (home/canister3d.js), laid
 // exactly over the page's canister image. It turns once to show it is real, then you can drag or
-// swipe it round its vertical axis, with a little inertia, to read the back of the label.
+// swipe it round its vertical axis, with a little inertia, to read the back of the label. At rest it
+// sways slowly either side of where it was left and floats gently, and stops while you hold it.
 //
 // The image stays the page's picture: the 3D loads when the browser is idle (or on the first touch
 // of the canister), only with motion allowed, WebGL2 and no Save-Data, and anything that fails, a
-// lost context included, leaves the image showing. Frames are drawn only while it moves.
+// lost context included, leaves the image showing. Frames are drawn only while it is on screen.
 import { addLights, loadImage, loadProfile, makeCanister } from '/home/canister3d.js';
 
 const wrap = document.querySelector('.film-canister-wrap');
@@ -57,14 +58,25 @@ async function start() {
     camera.aspect = W / H; camera.position.set(0, 0, H / 2 / Math.tan(FOV / 2 * Math.PI / 180)); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
     const a = profile.art, k = pr.height / a.size, canH = (a.bottom - a.top) * k;
     can.scale.setScalar(canH / 2);
-    can.position.set(pr.left - cr.left + a.centre * k - W / 2, H / 2 - (pr.top - cr.top + (a.top + a.bottom) / 2 * k), 0);
+    baseY = H / 2 - (pr.top - cr.top + (a.top + a.bottom) / 2 * k);
+    can.position.set(pr.left - cr.left + a.centre * k - W / 2, baseY, 0);
     render();
   }
 
   // Turning: one intro turn, then drag with inertia. Angles in radians about the vertical axis.
+  // At rest: a slow sway either side of where it was left and a gentle float, easing in once it
+  // settles and stopping the moment you take hold of it.
+  const SWAY = 0.26, SWAY_T = 8;                         // radians (about 15°) either way, seconds a full sway
+  const FLOAT = 0.018, FLOAT_T = 5;                      // share of the canister's height, seconds a full float
   let angle = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, raf = 0, intro = performance.now();
+  let idle = 0, sway = 0, lift = 0, last = 0, baseY = 0, onScreen = true;
   const INTRO = 1.6;
-  const render = () => { can.rotation.y = angle; renderer.render(scene, camera); };
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const render = () => {
+    can.rotation.y = angle + sway;
+    can.position.y = baseY + lift * FLOAT * can.scale.x * 2 * Math.sin(performance.now() / 1000 / FLOAT_T * Math.PI * 2);
+    renderer.render(scene, camera);
+  };
   function tick(now) {
     raf = 0;
     const s = (now - intro) / 1000;
@@ -73,14 +85,24 @@ async function start() {
     } else {
       if (intro) { intro = 0; angle = 0; }
       if (!dragging) { angle += vel; vel *= 0.94; }
+      if (dragging || Math.abs(vel) > 0.0004) idle = 0;
+      else if (!idle) { vel = 0; idle = now; }
     }
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+    const since = (now - idle) / 1000;
+    sway = idle ? SWAY * ease(Math.min(1, since / 1.5)) * Math.sin(since / SWAY_T * Math.PI * 2) : 0;
+    lift += ((idle ? 1 : 0) - lift) * (1 - Math.exp(-dt / (idle ? 0.6 : 0.2)));
+    if (lift < 0.01) lift = 0;                           // held: quite still within a few frames
     render();
-    if (intro || dragging || Math.abs(vel) > 0.0004) raf = requestAnimationFrame(tick);
-    else vel = 0;
+    if (onScreen) raf = requestAnimationFrame(tick);
+    else last = 0;
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  // Off screen it stops drawing, and picks up again when it comes back.
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) wake(); }).observe(wrap);
 
   canvas.addEventListener('pointerdown', (e) => {
+    angle += sway; sway = 0; idle = 0;                   // take it from where the sway had it
     dragging = true; intro = 0; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
     canvas.setPointerCapture(e.pointerId); wrap.classList.add('film3d-grab'); wake();
   });

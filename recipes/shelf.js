@@ -20,6 +20,10 @@ const FLY = 0.8;                                   // seconds, out of the slot o
 const LATE = 450;                                  // ms: assets slower than this skip the flight and turn in place
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+// At rest the canister is never quite still: a slow sway either side of where it was left and a
+// gentle float, both easing in once it settles and stopping the moment you take hold of it.
+const SWAY = 0.26, SWAY_T = 8;                     // radians (about 15°) either way, seconds a full sway
+const FLOAT = 0.018, FLOAT_T = 5;                  // share of the canister's height, seconds a full float
 
 function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
@@ -69,7 +73,7 @@ function putBack() {
   dialog.classList.add('closing');
   dialog.classList.toggle('quick', !flying);
   if (flying) {
-    s.a0 = s.angle; s.phase = 'out'; s.p0 = performance.now(); s.from = slotOf(s); s.dragging = false;
+    s.a0 = s.angle + s.sway; s.sway = 0; s.idle = 0; s.phase = 'out'; s.p0 = performance.now(); s.from = slotOf(s); s.dragging = false;
     s.li.classList.add('shelf-out'); wake();
   }
   else setTimeout(() => finish(s), reduced ? 0 : CLOSE);
@@ -154,6 +158,7 @@ async function start3d(s) {
   s.inPlace = performance.now() - s.t0 > LATE;                       // slow assets: turn in place, no flight
   s.from = s.inPlace ? s.to : slotOf(s);
   s.angle = 0; s.vel = 0; s.phase = 'in'; s.p0 = performance.now();
+  s.idle = 0; s.sway = 0; s.lift = 0; s.last = 0;
   s.card.classList.add('pick-3d');
   if (!s.inPlace) s.li.classList.add('shelf-out');
   // And once more when the card has stopped, in case the flight landed first.
@@ -182,6 +187,7 @@ function bindDrag(s) {
   let lastX = 0, lastT = 0;
   s.stage.addEventListener('pointerdown', (e) => {
     if (s.phase !== 'rest') return;
+    s.angle += s.sway; s.sway = 0; s.idle = 0;          // take it from where the sway had it
     s.dragging = true; s.vel = 0; lastX = e.clientX; lastT = e.timeStamp;
     s.stage.setPointerCapture(e.pointerId); wake();
   });
@@ -202,7 +208,7 @@ function frame(now) {
   raf = 0;
   const s = session;
   if (!s || !s.can || !engine) return;
-  let t, z = 0, more = true;
+  let t, z = 0;
   // The card rises into place as the canister flies (recipes/page.css, pick-in): keep the landing spot
   // on the card's picture as it moves, so the canister settles where the picture finally is.
   if (s.phase === 'in') { s.to = over(s.poster, s.profile); if (s.inPlace) s.from = s.to; }
@@ -220,15 +226,22 @@ function frame(now) {
   } else {
     t = 1;
     if (!s.dragging) { s.angle += s.vel; s.vel *= 0.94; }
-    more = s.dragging || Math.abs(s.vel) > 0.0004;
-    if (!more) { s.vel = 0; s.angle = ((s.angle % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI; }
+    if (s.dragging || Math.abs(s.vel) > 0.0004) s.idle = 0;
+    else if (!s.idle) { s.vel = 0; s.angle = ((s.angle % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI; s.idle = now; }
   }
-  const A = s.from, B = s.to;
-  s.can.position.set(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t, z);
-  s.can.scale.setScalar((A.h + (B.h - A.h) * t) / 2);
-  s.can.rotation.set(0.08 * Math.sin(t * Math.PI), s.angle, 0);
+  // Idle life: the sway starts from nothing where it settled; the float fades in and out with it.
+  const dt = s.last ? Math.min(0.1, (now - s.last) / 1000) : 0; s.last = now;
+  const since = (now - s.idle) / 1000;
+  s.sway = s.idle ? SWAY * ease(clamp(since / 1.5)) * Math.sin(since / SWAY_T * Math.PI * 2) : 0;
+  s.lift += ((s.idle ? 1 : 0) - s.lift) * (1 - Math.exp(-dt / (s.idle ? 0.6 : 0.2)));
+  if (s.lift < 0.01) s.lift = 0;                     // held: quite still within a few frames
+  const A = s.from, B = s.to, h = A.h + (B.h - A.h) * t;
+  const lift = s.lift * FLOAT * h * Math.sin(now / 1000 / FLOAT_T * Math.PI * 2);
+  s.can.position.set(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t + lift, z);
+  s.can.scale.setScalar(h / 2);
+  s.can.rotation.set(0.08 * Math.sin(t * Math.PI), s.angle + s.sway, 0);
   engine.renderer.render(engine.scene, engine.camera);
-  if (more) raf = requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);                // runs while the panel is open; finish() ends it
 }
 
 let rt = 0;
