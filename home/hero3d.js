@@ -8,7 +8,9 @@
 // WebGL2 exists, three.js loads after the page has painted, and any failure (no context, a lost
 // context, a missing file, an exception) hands back to the poster and the CSS leader through
 // FonderHome.heroFallback() without touching the other chapters. Frames are drawn only when
-// something moves: the scroll, the short intro turn, or the slow idle sway while the hero is in view.
+// something moves: the scroll, the short intro turn, a drag, or the idle sway and float while the
+// canister rests above the headline. Once it has landed there you can drag it round (sideways only:
+// vertical swipes still scroll), and it holds still while you do.
 import { addLights, loadImage, loadProfile, makeCanister } from './canister3d.js';
 
 const root = document.documentElement;
@@ -35,6 +37,10 @@ async function start() {
   const board = pin.querySelector('.board'), boardPhoto = board && board.querySelector('.board-photo');
   const slotArt = boardPhoto ? boardPhoto.dataset.slot.split(',').map(Number) : null;   // x, y, size in board px
   const PULL = board ? 0.22 : 0;                       // the share of the pin the pull takes
+  const REST = 0.1;                                    // then it rests (sway, float, drag) before the strip
+  // At rest: a slow sway either side of where it was left and a gentle float, as on the film pages.
+  const SWAY = 0.26, SWAY_T = 8;                       // radians (about 15°) either way, seconds a full sway
+  const FLOAT = 0.018, FLOAT_T = 5;                    // share of the canister's height, seconds a full float
   const film = canvas.dataset.film, frameIds = canvas.dataset.frames.split(','), developId = canvas.dataset.develop;
   const filmName = canvas.dataset.filmName.toUpperCase();
 
@@ -190,16 +196,27 @@ async function start() {
   }
 
   // ---------- one frame of the scene: intro (seconds since ready), scroll (0..1), idle sway ----------
-  let scroll = Home.heroT || 0, intro = 0, sway = 0, raf = 0, visible = true, ready = false, t0 = 0;
+  let scroll = Home.heroT || 0, intro = 0, raf = 0, visible = true, ready = false, t0 = 0;
+  // Rest: turn is where a drag left it (radians), idleAt when the sway last started, grabAt/grabLift
+  // let the float settle quickly once it is held.
+  let turn = 0, vel = 0, dragging = false, idleAt = 0, grabAt = 0, grabLift = 0, sway = 0, liftW = 0;
+  const wrapAngle = (a) => ((a % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+  // How much of the rest pose shows: 1 while it rests, back to the front before the strip starts.
+  const restShare = () => 1 - seg(scroll, PULL + REST * 0.75, PULL + REST);
+  const landed = () => (board ? scroll >= PULL : intro >= 1.8);
+  const canDrag = () => landed() && scroll < PULL + REST * 0.75;
   const DEV = 2;                                       // the developing frame's index on the strip
   function render() {
     if (!ready) return;
     // With the board: out of its slot towards you, one turn, to its place above the headline; the rest of
     // the pin then plays the strip and the print as p, 0..1. Without it: the intro turn on load.
-    const pull = board ? eInOut(seg(scroll, 0, PULL)) : 1, p = seg(scroll, PULL, 1);
+    const pull = board ? eInOut(seg(scroll, 0, PULL)) : 1, p = seg(scroll, PULL + REST, 1);
+    const now = performance.now(), held = pull * restShare();
+    if (idleAt) { const s = (now - idleAt) / 1000, w = eInOut(clamp(s / 1.5)); sway = SWAY * w * Math.sin(s / SWAY_T * Math.PI * 2); liftW = Math.max(w, grabLift * (1 - clamp((now - grabAt) / 250))); }
+    else { sway = 0; liftW = grabLift * (1 - clamp((now - grabAt) / 250)); }
     const spin = board ? 1 : eOut(seg(intro, 0, 1.8));
     can.rotation.set(0.04 * Math.sin(spin * Math.PI) + 0.1 * Math.sin(pull * Math.PI),
-      (1 - spin) * Math.PI * 2 + (board ? pull * Math.PI * 2 : 0) + sway * pull * (1 - seg(p, 0, 0.15)) - 0.28 * eInOut(seg(p, 0, 0.5)), 0);
+      (1 - spin) * Math.PI * 2 + (board ? pull * Math.PI * 2 : 0) + (turn + sway) * held - 0.28 * eInOut(seg(p, 0, 0.5)), 0);
     if (board) {
       can.position.lerpVectors(slotAt, rest, pull);
       can.position.y += Math.sin(pull * Math.PI) * arcY;
@@ -212,6 +229,7 @@ async function start() {
       can.position.copy(rest);
       can.scale.setScalar(canH / 2);
     }
+    can.position.y += held * liftW * FLOAT * canH * Math.sin(now / 1000 / FLOAT_T * Math.PI * 2);
     can.updateMatrixWorld();
     slit.set(bodyR + 0.02, -0.04, 0); can.localToWorld(slit);
 
@@ -246,16 +264,18 @@ async function start() {
     renderer.render(scene, camera);
   }
 
-  // The intro turn and the idle sway run on rAF only while the hero is on screen and at the top.
+  // The intro turn, a drag's inertia and the idle sway and float run on rAF only while the hero is on
+  // screen and the canister is out of the board and before the strip.
   function tick(now) {
     raf = 0;
     if (!visible || document.hidden) return;
-    const s = (now - t0) / 1000;
-    intro = s; sway = s > 1.8 ? 0.22 * Math.sin((s - 1.8) * 0.9) * Math.min(1, (s - 1.8) / 1.5) : 0;
+    intro = (now - t0) / 1000;
+    if (!dragging && vel) { turn += vel; vel *= 0.94; if (Math.abs(vel) < 0.0004) vel = 0; }
+    // The sway starts from nothing where it settled, the first time it lands and after each drag.
+    if (!idleAt && !dragging && !vel && landed()) { turn = wrapAngle(turn); idleAt = now; }
     render();
-    // The sway runs only once the canister is out of the board and before the strip comes.
-    const swaying = board ? scroll >= PULL && seg(scroll, PULL, 1) < 0.15 : s < 1.8 || scroll < 0.15;
-    if (swaying) raf = requestAnimationFrame(tick);
+    const resting = landed() && scroll < PULL + REST;
+    if (!board && intro < 1.8 || resting || dragging || vel) raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
 
@@ -266,7 +286,30 @@ async function start() {
   root.classList.add('hero3d-on');
   wake();
 
-  Home.hero3d = { scroll(t) { scroll = t; if (!raf) render(); wake(); } };
+  Home.hero3d = { scroll(t) { scroll = t; if (!raf) render(); wake(); grabbable(); } };
+
+  // Drag: the poster's box stays under the canvas where the canister rests, so it takes the pointer.
+  // Sideways only (touch-action: pan-y in home.css), and only while it rests above the headline.
+  let lastX = 0, lastT = 0;
+  const grip = poster.closest('.canister-wrap');
+  const grabbable = () => grip.classList.toggle('hero3d-grab', canDrag());
+  poster.draggable = false;
+  grip.addEventListener('pointerdown', (e) => {
+    if (!canDrag()) return;
+    e.preventDefault();
+    turn += sway; sway = 0; grabLift = liftW; grabAt = performance.now(); idleAt = 0;   // from where the sway had it
+    dragging = true; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
+    grip.setPointerCapture(e.pointerId); root.classList.add('hero3d-dragging'); wake();
+  });
+  grip.addEventListener('pointermove', (e) => {
+    if (!dragging) { grabbable(); return; }
+    const d = (e.clientX - lastX) / (canH * 0.235), dt = Math.max(1, e.timeStamp - lastT);   // a body radius ≈ 1 radian
+    turn += d; vel = d / dt * 16; lastX = e.clientX; lastT = e.timeStamp;
+  });
+  const release = () => { if (!dragging) return; dragging = false; root.classList.remove('hero3d-dragging'); wake(); };
+  grip.addEventListener('pointerup', release);
+  grip.addEventListener('pointercancel', release);
+  grip.addEventListener('pointerenter', grabbable);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { render(); wake(); } }).observe(pin);
   document.addEventListener('visibilitychange', wake);
   let rt = 0;
