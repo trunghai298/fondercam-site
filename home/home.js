@@ -416,12 +416,13 @@
 
   // The slider works with or without motion: it only sets a CSS variable.
   document.addEventListener('DOMContentLoaded', () => {
-    const box = document.querySelector('.compare');
-    const input = box && box.querySelector('input');
-    if (!input) return;
-    const set = () => box.style.setProperty('--split', `${input.value}%`);
-    input.addEventListener('input', set);
-    set();
+    for (const box of document.querySelectorAll('.compare')) {
+      const input = box.querySelector('input');
+      if (!input) continue;
+      const set = () => box.style.setProperty('--split', `${input.value}%`);
+      input.addEventListener('input', set);
+      set();
+    }
   });
 
   if (location.search.includes('probe=overflow')) {

@@ -291,6 +291,40 @@ def rteaser_lines_html(occasions, lang):
     return "".join(items)
 
 
+# The recipes teaser's before/after: one recipe's render of the Recipes page's same-frame scene
+# (img/recipes/scene, made by tools/build_recipes.py) against the plain capture.
+TEASER_COMPARE = "shoebox"
+
+
+def rteaser_compare_html(s, occasions, lang, root=ROOT):
+    base = Path(root)
+    cat = json.loads((base / "recipes/data/catalogue.json").read_text(encoding="utf-8"))
+    recipe = next((r for r in cat["recipes"] if r["id"] == TEASER_COMPARE), None)
+    if recipe is None:
+        raise BuildError(f"teaser compare recipe {TEASER_COMPARE!r} is not in the catalogue")
+    before, after = "/img/recipes/scene/no-look-1080.jpg", f"/img/recipes/scene/{TEASER_COMPARE}-1080.jpg"
+    for src in (before, after):
+        if not (base / src.lstrip("/")).exists():
+            raise BuildError(f"teaser compare image {src} does not exist (tools/build_recipes.py makes it)")
+    w, h = jpeg_size(base / after.lstrip("/"))
+    name = recipe["name"]
+    label = fill(s["rteaser_slider_label"], {"recipe": name})
+    occ = occasions.get(TEASER_COMPARE, {}).get("occasion_vi" if lang == "vi" else "occasion_en", "")
+    href = f'{"/vi" if lang == "vi" else ""}/recipes/{TEASER_COMPARE}/'
+    def img(src, cls, alt):
+        a = f'alt="{html.escape(alt)}"' + ("" if alt else ' aria-hidden="true"')
+        return (f'<img class="{cls}" hidden src="{LAZY_PLACEHOLDER}" data-src="{src}" width="{w}" height="{h}" {a}>'
+                f'<noscript><img class="{cls}" src="{src}" width="{w}" height="{h}" {a}></noscript>')
+    return (f'<figure class="rteaser-compare"><div class="compare" style="aspect-ratio:{w}/{h}">'
+            f'{img(before, "compare-before", "")}{img(after, "compare-after", label)}'
+            f'<label class="compare-label"><span class="sr-only">{html.escape(label)}</span>'
+            f'<input type="range" min="0" max="100" value="50" aria-label="{html.escape(label)}"></label>'
+            f'<span class="compare-tag before">{html.escape(s["rteaser_none"])}</span>'
+            f'<span class="compare-tag after">{html.escape(name)}</span></div>'
+            f'<figcaption><a href="{href}">{html.escape(name)}</a>'
+            f'{f" <span>{html.escape(occ)}</span>" if occ else ""}</figcaption></figure>')
+
+
 def diary_cards_html(lang="en", root=None, count=3):
     """The homepage diary block's cards: the latest entries' real dates and titles, read
     from the diary's own source files at build time (so a retitle shows up here too).
@@ -399,6 +433,7 @@ def render_page(template, strings, cfg, lang):
         "cam_shot_html": lazy_img(f"/img/home/still/{STILL_FRAMES[-1]}.jpg", 600, 900),
         "develop_total": str(DEVELOP_FRAMES),
         "rteaser_lines_html": rteaser_lines_html(load_occasions(), lang),
+        "rteaser_compare_html": rteaser_compare_html(strings, load_occasions(), lang),
         "diary_cards_html": diary_cards_html(lang),
         "app_ld_html": app_ld_html(strings, cfg, lang, en_home if lang == "en" else vi_home),
         **hero3d_values(cfg),

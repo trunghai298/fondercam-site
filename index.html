@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="/home/app-banner.css">
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=13">
+<link rel="stylesheet" href="/home/home.css?v=14">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
@@ -67,7 +67,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js?v=2"></script>
+<script defer src="/home/home.js?v=3"></script>
 <script type="module" src="/home/hero3d.js?v=3"></script>
 <script defer src="/home/consent.js"></script>
 <script type="application/ld+json">
@@ -350,12 +350,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   <section id="ch3b" class="chapter ch-recipes-teaser" data-chapter="ch3b_recipes">
     <div class="pin">
-      <p class="kicker">The recipes</p>
-      <h2>What a recipe is</h2>
-      <p class="rteaser-body">A film character plus the darkroom decisions around it. Every recipe Fonder ships, taken apart on one frame — and one scene developed through them all.</p>
-      <ul class="rteaser-lines"><li><span class="rt-occ">For nothing special.</span><span class="rt-name">Ordinary Day 200</span></li><li><span class="rt-occ">For days you&#x27;ll miss in December.</span><span class="rt-name">Summer Chrome</span></li><li><span class="rt-occ">For staying out too late.</span><span class="rt-name">Neon Night</span></li></ul>
-      <p class="swatch-line" aria-hidden="true"><i style="background:#30393c"></i><i style="background:#ad5545"></i><i style="background:#d9a074"></i><i style="background:#5d7d3c"></i><i style="background:#5f88c6"></i><i style="background:#e4d4c8"></i></p>
-      <a class="btn" href="/recipes/">Browse the recipes</a>
+      <div class="rteaser-copy">
+        <p class="kicker">The recipes</p>
+        <h2>What a recipe is</h2>
+        <p class="rteaser-body">A film character plus the darkroom decisions around it. Every recipe Fonder ships, taken apart on one frame — and one scene developed through them all.</p>
+      </div>
+      <figure class="rteaser-compare"><div class="compare" style="aspect-ratio:1080/720"><img class="compare-before" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/recipes/scene/no-look-1080.jpg" width="1080" height="720" alt="" aria-hidden="true"><noscript><img class="compare-before" src="/img/recipes/scene/no-look-1080.jpg" width="1080" height="720" alt="" aria-hidden="true"></noscript><img class="compare-after" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/recipes/scene/shoebox-1080.jpg" width="1080" height="720" alt="Compare the frame with no recipe and with Shoebox 400"><noscript><img class="compare-after" src="/img/recipes/scene/shoebox-1080.jpg" width="1080" height="720" alt="Compare the frame with no recipe and with Shoebox 400"></noscript><label class="compare-label"><span class="sr-only">Compare the frame with no recipe and with Shoebox 400</span><input type="range" min="0" max="100" value="50" aria-label="Compare the frame with no recipe and with Shoebox 400"></label><span class="compare-tag before">No recipe</span><span class="compare-tag after">Shoebox 400</span></div><figcaption><a href="/recipes/shoebox/">Shoebox 400</a> <span>For photos that should look found.</span></figcaption></figure>
+      <div class="rteaser-more">
+        <ul class="rteaser-lines"><li><span class="rt-occ">For nothing special.</span><span class="rt-name">Ordinary Day 200</span></li><li><span class="rt-occ">For days you&#x27;ll miss in December.</span><span class="rt-name">Summer Chrome</span></li><li><span class="rt-occ">For staying out too late.</span><span class="rt-name">Neon Night</span></li></ul>
+        <p class="rteaser-links"><a class="btn" href="/recipes/">Browse the recipes</a>
+          <a class="rteaser-shelf" href="/films/">Or browse them by film, on the film shelf →</a></p>
+      </div>
     </div>
   </section>
 
