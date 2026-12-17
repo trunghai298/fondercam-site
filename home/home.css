@@ -380,12 +380,28 @@ html.motion .roll-develop.is-on{opacity:1}
 .ch-ticket .pin{justify-items:center;gap:0;min-height:0;padding:72px 0 64px}  /* not pinned: no screen-tall box */
 /* The ticket feeds out of this slot under the printer bar; the slot clips it until it's printed. */
 .slot{margin-top:-9px;padding:0 14px 28px;overflow:hidden}
-.printer{position:relative;z-index:3;width:min(92vw,420px);height:18px;border-radius:9px;background:#2b2724}
+.printer{position:relative;z-index:3;width:min(92vw,420px);height:18px;border-radius:9px;background:#2b2724;
+  box-shadow:inset 0 -5px 0 #1a1714}
+/* The lab printer's light: lit while the ticket feeds (home.js adds .feeding). */
+.printer-led{position:absolute;right:16px;top:6px;width:6px;height:6px;border-radius:50%;background:#4a4237}
+.printer.feeding .printer-led{background:#8fd36a;box-shadow:0 0 6px #8fd36a}
 .ticket{width:min(88vw,380px);background:#fffdf7;color:var(--paper-ink);padding:26px 22px 30px;display:grid;gap:10px;text-align:center;
   box-shadow:0 12px 30px rgba(60,40,20,.25);
   -webkit-mask:radial-gradient(8px at 50% 100%,transparent 98%,#000) 50% 100%/18px 100% repeat-x;
   mask:radial-gradient(8px at 50% 100%,transparent 98%,#000) 50% 100%/18px 100% repeat-x}
-.ticket-no{font:500 13px var(--mono);letter-spacing:.2em;color:#7a6d5e;margin:0}
+/* A photo-lab receipt: the lab's name, the roll's number and time, the prints counted, a line, the badge. */
+.ticket-lab{font:700 13px var(--mono);letter-spacing:.24em;text-transform:uppercase;margin:0}
+.ticket .kicker{text-wrap:balance}
+.ticket-no{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.08em;color:#7a6d5e;margin:4px 0 0;
+  padding-bottom:10px;border-bottom:1px dashed #c9bba6;text-align:left}
+.ticket-no b{font-weight:700;color:var(--paper-ink);letter-spacing:.14em}
+.ticket-no>*{white-space:nowrap}
+.ticket-lines{list-style:none;margin:0;padding:0 0 10px;display:grid;gap:6px;font:500 13px var(--mono);border-bottom:1px dashed #c9bba6}
+.ticket-lines li{display:flex;gap:8px;align-items:baseline}
+.ticket-lines li span:first-child{flex:1;display:flex;gap:8px;text-align:left}
+.ticket-lines li span:first-child::after{content:"";flex:1;border-bottom:1px dotted #b8a992;translate:0 -4px}
+.ticket-total{font-weight:700;padding-top:4px}
+.ticket-line{font:700 22px/1.2 var(--display);margin:8px 0 0;text-wrap:balance}
 .action-title{font:700 26px/1.1 var(--display);margin:6px 0 0}
 .action-body{margin:0;color:#5d5246}
 .action-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 0}

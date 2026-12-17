@@ -54,7 +54,7 @@
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=12">
+<link rel="stylesheet" href="/home/home.css?v=13">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
@@ -68,7 +68,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js"></script>
+<script defer src="/home/home.js?v=2"></script>
 <script type="module" src="/home/hero3d.js?v=3"></script>
 <script defer src="/home/consent.js"></script>
 <script type="application/ld+json">
@@ -372,11 +372,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   <section id="ch4" class="chapter ch-ticket" data-chapter="ch4_ticket">
     <div class="pin">
-      <div class="printer" aria-hidden="true"></div>
+      <div class="printer" aria-hidden="true"><span class="printer-led"></span></div>
       <div class="slot">
       <article class="ticket">
+        <p class="ticket-lab">Phòng tráng Fonder</p>
         <p class="kicker">04 · Cuộn phim của bạn đã sẵn sàng</p>
-        <p class="ticket-no">Số 0001</p>
+        <p class="ticket-no"><span>Cuộn số <b class="roll-no">0001</b></span><time class="roll-when"></time></p>
+        <ul class="ticket-lines"><li><span>Dusk</span><span>3 ảnh in</span></li><li><span>Toffee Neg</span><span>3 ảnh in</span></li><li class="ticket-total"><span>Tổng</span><span>6 ảnh in</span></li></ul>
+        <p class="ticket-line">Máy ảnh film cho iPhone. Tải về miễn phí.</p>
         <div class="action" data-stage="appstore"><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-home&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Tải về trên App Store"></a></div>
       </article>
       </div>

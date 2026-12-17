@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 {{app_banner_head_html}}
 {{font_preload_html}}
-<link rel="stylesheet" href="/home/home.css?v=12">
+<link rel="stylesheet" href="/home/home.css?v=13">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
@@ -31,7 +31,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js"></script>
+<script defer src="/home/home.js?v=2"></script>
 <script type="module" src="/home/hero3d.js?v=3"></script>
 <script defer src="/home/consent.js"></script>
 {{app_ld_html}}
@@ -317,11 +317,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   <section id="ch4" class="chapter ch-ticket" data-chapter="ch4_ticket">
     <div class="pin">
-      <div class="printer" aria-hidden="true"></div>
+      <div class="printer" aria-hidden="true"><span class="printer-led"></span></div>
       <div class="slot">
       <article class="ticket">
+        <p class="ticket-lab">{{ch4_lab}}</p>
         <p class="kicker">{{ch4_kicker}}</p>
-        <p class="ticket-no">{{ch4_ticket_no}}</p>
+        <p class="ticket-no"><span>{{ch4_roll}} <b class="roll-no">0001</b></span><time class="roll-when"></time></p>
+        <ul class="ticket-lines">{{ticket_lines_html}}</ul>
+        <p class="ticket-line">{{ch4_line}}</p>
         <div class="action" data-stage="{{stage}}">{{action_html}}</div>
       </article>
       </div>
