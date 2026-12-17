@@ -58,11 +58,18 @@
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion', 'pins');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion', 'pins');
+  // The 3D hero (home/hero3d.js) opts in here, before paint, so the poster sits still from the first
+  // frame. A cheap check only; hero3d.js hands back to the poster if the context or anything else fails.
+  var c = navigator.connection;
+  if ('WebGL2RenderingContext' in window && !(c && c.saveData)) document.documentElement.classList.add('hero3d');
+}
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="/home/home.js"></script>
+<script type="module" src="/home/hero3d.js?v=1"></script>
 <script defer src="/home/consent.js"></script>
 <script type="application/ld+json">
 {
@@ -111,9 +118,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 <main>
   <section id="ch0" class="chapter ch-load" data-chapter="ch0_load">
     <div class="pin">
+      <canvas class="hero3d-canvas" aria-hidden="true" role="presentation" data-film="lost-summer-neg" data-film-name="Lost Summer Neg" data-frames="cityneg,siesta,augustroll,fogline,folio" data-develop="augustroll"></canvas>
+      <p class="hero3d-caption" aria-hidden="true">August Roll 400 · Lost Summer Neg</p>
       <p class="kicker">00 · Lắp phim</p>
       <div class="canister-wrap">
-        <picture><source srcset="/img/home/canisters/olive-neg.webp" type="image/webp"><img class="canister" src="/img/home/canisters/olive-neg.png" width="320" height="320" alt="Một hộp phim Fonder" fetchpriority="high"></picture>
+        <picture><source srcset="/img/home/canisters/lost-summer-neg.webp" type="image/webp"><img class="canister" src="/img/home/canisters/lost-summer-neg.png" width="320" height="320" alt="Một hộp phim Fonder" fetchpriority="high"></picture>
         <div class="leader" aria-hidden="true"></div>
       </div>
       <h1>Cảm giác chụp phim, không chỉ là màu phim.</h1>

@@ -337,6 +337,28 @@ def app_ld_html(strings, cfg, lang, home):
     return f'<script type="application/ld+json">\n{body}\n</script>'
 
 
+def hero3d_values(cfg, root=ROOT):
+    """The 3D hero's film, strip frames and developing frame (config.json "hero3d"), with names from
+    the recipes catalogue. The files themselves come from tools/build_canister3d.py."""
+    h = cfg.get("hero3d") or {}
+    cat = json.loads((root / "recipes/data/catalogue.json").read_text(encoding="utf-8"))
+    names = {r["id"]: r["name"] for r in cat["recipes"]}
+    films = {r["film"]["id"]: r["film"]["name"] for r in cat["recipes"]}
+    film, frames, develop = h["film"], h["frames"], h["develop"]
+    for rid in frames:
+        if rid not in names:
+            raise BuildError(f"config hero3d frame {rid!r} is not a recipe in the catalogue")
+    if develop not in frames:
+        raise BuildError("config hero3d develop must be one of its frames")
+    if frames.index(develop) != 2:
+        raise BuildError("config hero3d develop must be the third frame (hero3d.js lifts frame 3)")
+    if film not in films:
+        raise BuildError(f"config hero3d film {film!r} is not a film in the catalogue")
+    attrs = (f'data-film="{html.escape(film)}" data-film-name="{html.escape(films[film])}" '
+             f'data-frames="{html.escape(",".join(frames))}" data-develop="{html.escape(develop)}"')
+    return {"hero3d_attrs_html": attrs, "hero3d_caption": f"{names[develop]} · {films[film]}"}
+
+
 def render_page(template, strings, cfg, lang):
     en_home, vi_home = "https://fondercam.online/", "https://fondercam.online/vi/"
     values = dict(strings)
@@ -366,6 +388,7 @@ def render_page(template, strings, cfg, lang):
         "rteaser_lines_html": rteaser_lines_html(load_occasions(), lang),
         "diary_cards_html": diary_cards_html(lang),
         "app_ld_html": app_ld_html(strings, cfg, lang, en_home if lang == "en" else vi_home),
+        **hero3d_values(cfg),
     })
     return fill(template, values)
 
