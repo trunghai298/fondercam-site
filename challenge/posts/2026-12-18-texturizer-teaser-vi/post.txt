@@ -4,4 +4,4 @@ Mình tự làm app Texturizer:
 • iPhone 16, 17, Air: app thêm Texture vào ảnh, rồi chỉnh thẳng trong app Ảnh (Sửa → Phong cách).
 • iPhone đời cũ hơn: chỉnh ngay trong app, vẫn ra màu film + texture kiểu 18 Pro.
 
-Ảnh gốc giữ nguyên. Đang chờ Apple duyệt, ra mắt mình báo mọi người nha.
+Ảnh gốc giữ nguyên. App đã có trên App Store, tìm Texturizer nha.

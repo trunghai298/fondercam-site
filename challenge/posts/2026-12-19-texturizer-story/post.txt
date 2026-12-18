@@ -1,0 +1,7 @@
+Bộ Photographic Styles mới tưởng chỉ có trên iPhone 18 Pro. Mình mở thử trên 16 Pro thì thấy app Ảnh có sẵn rồi, chỉ là bị giấu đi 👀
+
+Nó chỉ hiện với ảnh có dữ liệu của 18 Pro, nên mình làm app Texturizer để thêm dữ liệu đó vào ảnh:
+• iPhone 16, 17, Air: thêm Texture rồi chỉnh trong app Ảnh (Sửa → Phong cách → Texture).
+• iPhone đời cũ hơn: chỉnh ngay trong app, vẫn ra màu film + grain.
+
+Ảnh gốc giữ nguyên. Link tải App Store ở bio mình nha.
