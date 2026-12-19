@@ -1003,6 +1003,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/bluehour/"/>
   </url>
   <url>
+    <loc>https://fondercam.online/recipes/petalpop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/petalpop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/petalpop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/petalpop/"/>
+  </url>
+  <url>
+    <loc>https://fondercam.online/vi/recipes/petalpop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/petalpop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/petalpop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/petalpop/"/>
+  </url>
+  <url>
+    <loc>https://fondercam.online/recipes/doodlepop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/doodlepop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/doodlepop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/doodlepop/"/>
+  </url>
+  <url>
+    <loc>https://fondercam.online/vi/recipes/doodlepop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/doodlepop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/doodlepop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/doodlepop/"/>
+  </url>
+  <url>
     <loc>https://fondercam.online/recipes/fondergreen/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/fondergreen/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/fondergreen/"/>
@@ -1073,30 +1097,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/slate-noir/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/slate-noir/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/slate-noir/"/>
-  </url>
-  <url>
-    <loc>https://fondercam.online/recipes/petalpop/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/petalpop/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/petalpop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/petalpop/"/>
-  </url>
-  <url>
-    <loc>https://fondercam.online/vi/recipes/petalpop/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/petalpop/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/petalpop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/petalpop/"/>
-  </url>
-  <url>
-    <loc>https://fondercam.online/recipes/doodlepop/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/doodlepop/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/doodlepop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/doodlepop/"/>
-  </url>
-  <url>
-    <loc>https://fondercam.online/vi/recipes/doodlepop/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/doodlepop/"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/doodlepop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/doodlepop/"/>
   </url>
   <url>
     <loc>https://fondercam.online/recipes/acid-clear/</loc>
