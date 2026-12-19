@@ -1832,8 +1832,7 @@
       "grain": {
         "strength": 33,
         "large": true
-      },
-      "incoming": ""
+      }
     },
     {
       "id": "doodlepop",
@@ -1856,8 +1855,7 @@
       "grain": {
         "strength": 33,
         "large": true
-      },
-      "incoming": ""
+      }
     },
     {
       "id": "acid-clear",
