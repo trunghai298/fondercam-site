@@ -1,0 +1,217 @@
+{
+  "note": "Extra carousel photos for a recipe's /r page, after the app's own sample (the app keeps one sample per recipe): the graded scenes of its daily post (tmp/<recipe>-post/after) and sample sets. 1200 px JPEG.",
+  "samples": {
+    "augustroll": [
+      {
+        "src": "/img/r/augustroll-s1.jpg",
+        "alt": "Harbour on August Roll 400."
+      },
+      {
+        "src": "/img/r/augustroll-s2.jpg",
+        "alt": "Street on August Roll 400."
+      },
+      {
+        "src": "/img/r/augustroll-s3.jpg",
+        "alt": "Beach on August Roll 400."
+      },
+      {
+        "src": "/img/r/augustroll-s4.jpg",
+        "alt": "Terrace on August Roll 400."
+      },
+      {
+        "src": "/img/r/augustroll-s5.jpg",
+        "alt": "Coast on August Roll 400."
+      }
+    ],
+    "fogline": [
+      {
+        "src": "/img/r/fogline-s1.jpg",
+        "alt": "Bridge on Fog Line 400."
+      },
+      {
+        "src": "/img/r/fogline-s2.jpg",
+        "alt": "Corner on Fog Line 400."
+      },
+      {
+        "src": "/img/r/fogline-s3.jpg",
+        "alt": "Lake on Fog Line 400."
+      },
+      {
+        "src": "/img/r/fogline-s4.jpg",
+        "alt": "Rooftops on Fog Line 400."
+      },
+      {
+        "src": "/img/r/fogline-s5.jpg",
+        "alt": "Avenue on Fog Line 400."
+      }
+    ],
+    "heatwave": [
+      {
+        "src": "/img/r/heatwave-s1.jpg",
+        "alt": "Street on Heatwave 200."
+      },
+      {
+        "src": "/img/r/heatwave-s2.jpg",
+        "alt": "Juice on Heatwave 200."
+      },
+      {
+        "src": "/img/r/heatwave-s3.jpg",
+        "alt": "Rooftop on Heatwave 200."
+      },
+      {
+        "src": "/img/r/heatwave-s4.jpg",
+        "alt": "Shopfront on Heatwave 200."
+      },
+      {
+        "src": "/img/r/heatwave-s5.jpg",
+        "alt": "Golden on Heatwave 200."
+      }
+    ],
+    "lanternstreet": [
+      {
+        "src": "/img/r/lanternstreet-s1.jpg",
+        "alt": "Hanoi on Lantern Street 800."
+      },
+      {
+        "src": "/img/r/lanternstreet-s2.jpg",
+        "alt": "Stall on Lantern Street 800."
+      },
+      {
+        "src": "/img/r/lanternstreet-s3.jpg",
+        "alt": "Scooter on Lantern Street 800."
+      },
+      {
+        "src": "/img/r/lanternstreet-s4.jpg",
+        "alt": "Shopfront on Lantern Street 800."
+      },
+      {
+        "src": "/img/r/lanternstreet-s5.jpg",
+        "alt": "Alley on Lantern Street 800."
+      }
+    ],
+    "lastexit": [
+      {
+        "src": "/img/r/lastexit-s1.jpg",
+        "alt": "Tunnel on Last Exit 800."
+      },
+      {
+        "src": "/img/r/lastexit-s2.jpg",
+        "alt": "Carpark on Last Exit 800."
+      },
+      {
+        "src": "/img/r/lastexit-s3.jpg",
+        "alt": "Underpass on Last Exit 800."
+      },
+      {
+        "src": "/img/r/lastexit-s4.jpg",
+        "alt": "Wedding on Last Exit 800."
+      },
+      {
+        "src": "/img/r/lastexit-s5.jpg",
+        "alt": "Ramp on Last Exit 800."
+      }
+    ],
+    "linen": [
+      {
+        "src": "/img/r/linen-s1.jpg",
+        "alt": "Hanoi street on Linen 160."
+      },
+      {
+        "src": "/img/r/linen-s2.jpg",
+        "alt": "Tea window on Linen 160."
+      },
+      {
+        "src": "/img/r/linen-s3.jpg",
+        "alt": "Lakeside on Linen 160."
+      },
+      {
+        "src": "/img/r/linen-s4.jpg",
+        "alt": "Night street on Linen 160."
+      },
+      {
+        "src": "/img/r/linen-s5.jpg",
+        "alt": "Noodle stall on Linen 160."
+      }
+    ],
+    "morningbus": [
+      {
+        "src": "/img/r/morningbus-s1.jpg",
+        "alt": "Bus on Morning Bus 400."
+      },
+      {
+        "src": "/img/r/morningbus-s2.jpg",
+        "alt": "Doorway on Morning Bus 400."
+      },
+      {
+        "src": "/img/r/morningbus-s3.jpg",
+        "alt": "Cafe on Morning Bus 400."
+      },
+      {
+        "src": "/img/r/morningbus-s4.jpg",
+        "alt": "Platform on Morning Bus 400."
+      },
+      {
+        "src": "/img/r/morningbus-s5.jpg",
+        "alt": "Sofa on Morning Bus 400."
+      }
+    ],
+    "snapshot": [
+      {
+        "src": "/img/r/snapshot-s1.jpg",
+        "alt": "Corner on Snapshot 400."
+      },
+      {
+        "src": "/img/r/snapshot-s2.jpg",
+        "alt": "Oranges on Snapshot 400."
+      },
+      {
+        "src": "/img/r/snapshot-s3.jpg",
+        "alt": "Bikes on Snapshot 400."
+      },
+      {
+        "src": "/img/r/snapshot-s4.jpg",
+        "alt": "Pool on Snapshot 400."
+      },
+      {
+        "src": "/img/r/snapshot-s5.jpg",
+        "alt": "Alley on Snapshot 400."
+      }
+    ],
+    "weekend": [
+      {
+        "src": "/img/r/weekend-s1.jpg",
+        "alt": "Train on Weekend 400."
+      },
+      {
+        "src": "/img/r/weekend-s2.jpg",
+        "alt": "Cafe on Weekend 400."
+      },
+      {
+        "src": "/img/r/weekend-s3.jpg",
+        "alt": "Picnic on Weekend 400."
+      },
+      {
+        "src": "/img/r/weekend-s4.jpg",
+        "alt": "Oldtown on Weekend 400."
+      },
+      {
+        "src": "/img/r/weekend-s5.jpg",
+        "alt": "Lake on Weekend 400."
+      }
+    ],
+    "daytrip": [
+      {
+        "src": "/img/r/daytrip-s1.jpg",
+        "alt": "A sample photo on Day Trip 400."
+      },
+      {
+        "src": "/img/r/daytrip-s2.jpg",
+        "alt": "A sample photo on Day Trip 400."
+      },
+      {
+        "src": "/img/r/daytrip-s3.jpg",
+        "alt": "A sample photo on Day Trip 400."
+      }
+    ]
+  }
+}

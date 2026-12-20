@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snapshot 400 · a Fonder recipe</title>
+<meta name="description" content="Memoir Chrome as a punchy drugstore roll. The darks are deep and dense, colour is pushed hard with orange strong and yellow tamed, and edges stay crisp under a coarse grain, like a bright day printed at the corner shop. Open the Snapshot 400 recipe in Fonder.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161412">
+<meta property="og:title" content="Snapshot 400 · a Fonder recipe">
+<meta property="og:description" content="Memoir Chrome as a punchy drugstore roll. The darks are deep and dense, colour is pushed hard with orange strong and yellow tamed, and edges stay crisp under a coarse grain, like a bright day printed at the corner shop. Open it in Fonder.">
+<meta property="og:image" content="https://fondercam.online/img/recipes/samples/snapshot.jpg">
+<meta property="og:url" content="https://fondercam.online/r/snapshot/">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin.woff2) format('woff2')}
+@font-face{font-family:'Be Vietnam Pro';font-weight:400;font-display:swap;src:url(/fonts/be-vietnam-pro-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Be Vietnam Pro';font-weight:500;font-display:swap;src:url(/fonts/be-vietnam-pro-500-latin.woff2) format('woff2')}
+:root{--ground:#161412;--ink:#f3efe8;--muted:#bdb4a8;--amber:#e1ad66;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--ground);color:var(--ink);font:400 17px/1.5 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:440px}
+.top{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.top img{width:28px;height:28px;border-radius:7px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:20px 0 22px}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;margin:20px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.carousel img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;scroll-snap-align:center}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 20px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,239,232,.3)}
+.dots i.on{background:var(--amber)}
+.kicker{margin:0;color:var(--amber);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:4px 0 6px;font:600 44px/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.line{margin:0 0 26px;color:var(--muted)}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:16px 18px;font-weight:500;font-size:17px}
+.open{background:var(--amber);color:#1c1a18}
+.store{margin-top:12px;border:1px solid rgba(243,239,232,.28);color:var(--ink)}
+.note{margin:22px 0 0;color:var(--muted);font-size:14px}
+.soon{margin:0;border:1px dashed rgba(225,173,102,.6);color:var(--amber)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/apple-touch-icon.png" width="28" height="28" alt="">Fonder</div>
+  <div class="carousel" aria-label="Six sample photos on Snapshot 400; swipe for more">
+    <img src="/img/recipes/samples/snapshot.jpg" width="800" height="533" alt="A sample photo on the Snapshot 400 recipe.">
+    <img src="/img/r/snapshot-s1.jpg" width="1200" height="800" alt="Corner on Snapshot 400." loading="lazy">
+    <img src="/img/r/snapshot-s2.jpg" width="1200" height="800" alt="Oranges on Snapshot 400." loading="lazy">
+    <img src="/img/r/snapshot-s3.jpg" width="1200" height="800" alt="Bikes on Snapshot 400." loading="lazy">
+    <img src="/img/r/snapshot-s4.jpg" width="1200" height="800" alt="Pool on Snapshot 400." loading="lazy">
+    <img src="/img/r/snapshot-s5.jpg" width="1200" height="800" alt="Alley on Snapshot 400." loading="lazy">
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="kicker">Recipe · Memoir Chrome</p>
+  <h1>Snapshot 400</h1>
+  <p class="line">Memoir Chrome as a punchy drugstore roll. The darks are deep and dense, colour is pushed hard with orange strong and yellow tamed, and edges stay crisp under a coarse grain, like a bright day printed at the corner shop.</p>
+  <a class="btn open" href="fonder://look/snapshot">Open in Fonder</a>
+  <a class="btn store" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=qr-snapshot&amp;mt=8">Get Fonder on the App Store</a>
+  <p class="note">Bright days, streets and colour. In dim light the darks close up quickly, so brighten the exposure a little.</p>
+</main>
+<script>
+const c=document.querySelector('.carousel'),d=document.querySelectorAll('.dots i');
+c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+</script>
+</body>
+</html>

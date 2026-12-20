@@ -1,0 +1,137 @@
+{
+  "note": "Hand-written /r pages: QR-first recipes the shipped app does not have yet (payload = the r of their fonder://recipe link), and drops. Wins over a catalogue recipe with the same id. opensIn: the version that ships it, shown as coming soon until then; null once it is out. openWith \"recipe\": keep the fonder://recipe link 1.8 and earlier read (they know no fonder://look).",
+  "pages": [
+    {
+      "id": "xmas26",
+      "name": "Xmas 26",
+      "line": "Gold lights, winter blue.",
+      "images": [
+        {
+          "src": "/img/r/xmas26.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A snow-covered town square at night, a tall tree lit gold against a deep blue sky."
+        }
+      ],
+      "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBYbWFzIDI2CkZyb206IEZvbmRlcgpTaGFyZWQ6IDIwMjYtMTItMDEKCkJhc2U6IEJhY2sgTG90IDgwMApEeW5hbWljIFJhbmdlOiAyMDAKSGlnaGxpZ2h0OiArMC41ClNoYWRvdzogKzEKQ29sb3I6ICsyCkNvbG9yIENocm9tZTogU3Ryb25nCkNvbG9yIENocm9tZSBCbHVlOiBXZWFrCldCOiBBdXRvIDUxMDBLIFIwIEIwCkNsYXJpdHk6IDAKU2hhcnBuZXNzOiAwCkdyYWluOiAyNSAvIFNtYWxsCkhhbGF0aW9uOiA3NQpTdGFyYnVyc3Q6IDQwClZpZ25ldHRlOiAxNQpTa2luOiA5MApDaGFyYWN0ZXI6IExhbnRlcm4gTmVnCkRyaWZ0OiAwCkJsZWVkOiAyCkNvbXByZXNzOiA1CkhTTCBSZWQ6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMTIgLyBMdW1pbmFuY2UgLTMKSFNMIE9yYW5nZTogSHVlIC02IC8gU2F0dXJhdGlvbiArNiAvIEx1bWluYW5jZSArNApIU0wgWWVsbG93OiBIdWUgLTggLyBTYXR1cmF0aW9uIDAgLyBMdW1pbmFuY2UgMApIU0wgR3JlZW46IEh1ZSAtMTUgLyBTYXR1cmF0aW9uICs4IC8gTHVtaW5hbmNlIC01CkhTTCBBcXVhOiBIdWUgKzkwIC8gU2F0dXJhdGlvbiAtNDAgLyBMdW1pbmFuY2UgKzE1CkhTTCBCbHVlOiBIdWUgKzE1IC8gU2F0dXJhdGlvbiAtMzUgLyBMdW1pbmFuY2UgKzIwCkN1cnZlOiAwLDggLyA2NCw2MSAvIDEyOCwxMjggLyAxOTEsMTk2IC8gMjU1LDI1MgpDdXJ2ZSBSZWQ6IDAsMCAvIDY0LDYwIC8gMTI4LDEyOCAvIDI1NSwyNTUKQ3VydmUgR3JlZW46IDAsMCAvIDY0LDYxIC8gMTI4LDEyNSAvIDI1NSwyNTUKQ3VydmUgQmx1ZTogMCwxMCAvIDY0LDY5IC8gMTI4LDEyOCAvIDIwNCwyMDEgLyAyNTUsMjUw",
+      "note": "Open in Fonder shows the recipe with all its settings. It's a Pro recipe: keeping it and shooting with it needs Fonder's one-time unlock.",
+      "lookID": "xmas-26",
+      "opensIn": null,
+      "openWith": "recipe"
+    },
+    {
+      "id": "petalpop",
+      "name": "Petal Pop 400",
+      "line": "Every photo comes back with flowers.",
+      "images": [
+        {
+          "src": "/img/r/petalpop-1.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A striped picnic blanket on the grass in sun, with drawn flowers round the edges of the photo."
+        },
+        {
+          "src": "/img/r/petalpop-2.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "Glasses raised over a table at night in flash, with drawn tulips hanging along the top of the photo."
+        },
+        {
+          "src": "/img/r/petalpop-3.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A bicycle against a pale pink wall in sun, with drawn flowers along the top and a little drawn garden along the bottom."
+        },
+        {
+          "src": "/img/r/petalpop-4.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A sunny lane under bougainvillea, with drawn stars and flowers in the corners of the photo."
+        },
+        {
+          "src": "/img/r/petalpop-5.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A beach seen from under a striped awning, with drawn flowers round the edges of the photo."
+        }
+      ],
+      "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBQZXRhbCBQb3AgNDAwCkZyb206IEZvbmRlcgpTaGFyZWQ6IDIwMjYtMTItMTEKCkJhc2U6IFBldGFsIFBvcCA0MDAKRHluYW1pYyBSYW5nZTogMTAwCkV4cG9zdXJlOiArMS8zCkhpZ2hsaWdodDogLTEKU2hhZG93OiAwCkNvbG9yOiArMgpDb2xvciBDaHJvbWU6IE9mZgpDb2xvciBDaHJvbWUgQmx1ZTogV2VhawpXQjogQXV0byBSMCBCMApDbGFyaXR5OiAwClNoYXJwbmVzczogMApHcmFpbjogMzMgLyBMYXJnZQpIYWxhdGlvbjogNgpWaWduZXR0ZTogNDAKQ2hhcmFjdGVyOiBQZXRhbCBQb3AgTmVnCkRyaWZ0OiAwCkJsZWVkOiA1CkNvbXByZXNzOiA1CkN1cnZlOiAwLDQgLyA2NCw3MyAvIDEyOCwxNDUgLyAyNTUsMjU1",
+      "note": "From Fonder 1.9, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Petal Pop Neg film, new in Fonder 1.9: keeping it and shooting with it needs Fonder's one-time unlock.",
+      "opensIn": "1.9"
+    },
+    {
+      "id": "stuccosun",
+      "name": "Stucco Sun 400",
+      "line": "Warm walls and deep blue skies on a sunny street.",
+      "images": [
+        {
+          "src": "/img/r/stuccosun-1.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A canal bridge with green railings over dark water, flats behind it, in hard sun under a blue sky."
+        },
+        {
+          "src": "/img/r/stuccosun-2.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A cream house with a red tiled roof and an old white car parked in front, in afternoon sun."
+        },
+        {
+          "src": "/img/r/stuccosun-3.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "Apricot flats with white balcony rails against a deep blue sky, a palm's shadow on the wall."
+        },
+        {
+          "src": "/img/r/stuccosun-4.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "Cream shopfronts with red-and-white striped awnings and a red scooter parked outside, in sun."
+        },
+        {
+          "src": "/img/r/stuccosun-5.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "A narrow side street of pale houses with green shutters, a white van parked down the end, half in shade."
+        }
+      ],
+      "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBTdHVjY28gU3VuIDQwMApGcm9tOiBGb25kZXIKU2hhcmVkOiAyMDI2LTEyLTExClNvdXJjZTogc3R1Y2Nvc3VuCgpCYXNlOiBTdHVjY28gU3VuIDQwMApEeW5hbWljIFJhbmdlOiAxMDAKSGlnaGxpZ2h0OiAtMQpTaGFkb3c6IDAKQ29sb3I6ICszCkNvbG9yIENocm9tZTogT2ZmCkNvbG9yIENocm9tZSBCbHVlOiBTdHJvbmcKV0I6IEF1dG8gNTIwMEsgUjAgQjAKQ2xhcml0eTogKzEKU2hhcnBuZXNzOiArMgpHcmFpbjogMjUgLyBTbWFsbApIYWxhdGlvbjogMApWaWduZXR0ZTogMApDaGFyYWN0ZXI6IERheSBUcmlwIE5lZwpEcmlmdDogMApCbGVlZDogNQpDb21wcmVzczogNQpIU0wgUmVkOiBIdWUgKzE1IC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzEwCkhTTCBPcmFuZ2U6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzE1CkhTTCBZZWxsb3c6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMTAgLyBMdW1pbmFuY2UgKzUKSFNMIEdyZWVuOiBIdWUgMCAvIFNhdHVyYXRpb24gKzEwIC8gTHVtaW5hbmNlIDAKSFNMIEFxdWE6IEh1ZSAwIC8gU2F0dXJhdGlvbiArODAgLyBMdW1pbmFuY2UgMApIU0wgQmx1ZTogSHVlIC04MCAvIFNhdHVyYXRpb24gKzM1IC8gTHVtaW5hbmNlIDAKQ3VydmU6IDAsNSAvIDY0LDU2IC8gMTI4LDEyMiAvIDIxNywyMTIgLyAyNTUsMjQyCkN1cnZlIFJlZDogMCw4IC8gMjU1LDI0NQpDdXJ2ZSBHcmVlbjogMCwzIC8gMjU1LDI0OQpDdXJ2ZSBCbHVlOiAwLDMgLyAyNTUsMjU1",
+      "note": "From Fonder 2.0, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Day Trip Neg film: keeping it and shooting with it needs Fonder's one-time unlock.",
+      "opensIn": "2.0"
+    },
+    {
+      "id": "harbour-chrome",
+      "name": "Harbour Chrome",
+      "kicker": "Recipe · Harbour Cool",
+      "line": "Water and sky come back as the hardest things in the frame: the sky deepening toward the top, cyans with an edge on them, whites left where they fell and the shadows given up without argument. Where Ha Noi Chrome reads this film flat at DR400, this reads it as a slide — DR200 with highlights +1 and shadows +2, saturation +2, both chrome controls strong so the saturated ends gain density instead of clipping, and the film's chroma ceiling opened from compress 6 to 4 so the boosted cyans have somewhere to go. Blue is held back two points at 5200 K instead of five. Clarity +2, sharpness +1, vignette 20.",
+      "note": "Sun on water, and daylight hard enough to survive being made harder. It has nothing to give a white overcast sky — that is what Ha Noi Chrome is for.",
+      "images": [
+        {
+          "src": "/img/r/harbour-chrome-1.jpg",
+          "alt": "A sample photo on the Harbour Chrome recipe."
+        }
+      ],
+      "payload": null,
+      "opensIn": null
+    },
+    {
+      "id": "pastel-push",
+      "name": "Pastel Push",
+      "kicker": "Recipe · Pastel Day",
+      "line": "The same chalk-pale palette taken two stops further: contrast where Pastel 100 has none, grain over the whole frame, and blacks that finally close under it. Highlights +2 and shadows +3 on DR100 against that recipe's -2 and -2, saturation +3 so the little colour this film leaves standing comes back up without changing which bands it drained, drift +2 to strengthen the pink it lays across the highlights, and the chroma ceiling opened from compress 6 to 4. The grain is the recipe's own, weak and large, and halation 30 puts a bloom on the bright end. White balance is untouched at 5700 K: the palette is the point.",
+      "note": "Flat light you want to make something of. Not for a gentle portrait — this is a large grain and it lands on skin.",
+      "images": [
+        {
+          "src": "/img/r/pastel-push-1.jpg",
+          "alt": "A sample photo on the Pastel Push recipe."
+        },
+        {
+          "src": "/img/r/pastel-push-2.jpg",
+          "alt": "A sample photo on the Pastel Push recipe."
+        }
+      ],
+      "payload": null,
+      "opensIn": null
+    }
+  ]
+}

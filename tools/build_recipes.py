@@ -36,6 +36,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+import build_recipe_pages
 from build_home import (FORBIDDEN as HOME_FORBIDDEN, APP_BANNER_HEAD, BuildError, app_banner_html,
                         banner_strings, jpeg_size, load_occasions)
 
@@ -1138,6 +1139,14 @@ def main(argv):
                                make_label_tr(lang, vi), cat_vi)
             check_page(page)
             pages[out] = page
+        # The /r/<id> pages behind recipe links and QRs, and the file that lets them open the app.
+        for out, page in build_recipe_pages.outputs(data).items():
+            if out.suffix == ".html":
+                check_page(page)
+            pages[out] = page
+        waiting = build_recipe_pages.unplaced(build_recipe_pages.load_samples(), data, build_recipe_pages.qr_entries())
+        if waiting:
+            print("build_recipes: carousel photos waiting for --sync to add their recipe: " + ", ".join(waiting))
         if "--check" in argv:
             check_images()
             for out, page in pages.items():
