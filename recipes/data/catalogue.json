@@ -1858,6 +1858,52 @@
       }
     },
     {
+      "id": "hollypop",
+      "name": "Holly Pop 400",
+      "film": {
+        "id": "petal-pop-neg",
+        "name": "Y2K Pop Neg",
+        "palette": [
+          "#34383a",
+          "#bd4542",
+          "#d8a174",
+          "#5f893f",
+          "#5ea4dd",
+          "#dcd7cf"
+        ],
+        "line": "A bright, punchy colour film whose roll comes with stickers already printed along the long edges of every frame, a different set for each recipe, so every photo gets one of its patterns, which you only see once it is taken. Reds, pinks and blues come out bold, skies go a deep clear blue and greens stay fresh, while skin keeps a clean, warm glow in daylight and under a flash. Over a bright sky the stickers turn pale and ghostly; over dark ground they come out vivid."
+      },
+      "description": "Y2K Pop Neg dressed for a bright Christmas morning. Reds come out crisp and greens true, string lights keep their colour and glow softly, and skin stays warm and natural, with clean whites and a fine grain. Every photo has Christmas stickers along its long edges, trees, gifts, reindeer, baubles and lights, printed on the roll before you shoot: one of twelve patterns, picked for you, that you see once the photo is taken.",
+      "guidance": "Christmas at home and at the market: the tree and its lights, presents, cocoa, stalls and streets at dusk. The stickers sit solid over the photo, on snow and bright windows too.",
+      "grain": {
+        "strength": 20,
+        "large": false
+      }
+    },
+    {
+      "id": "xmas90s",
+      "name": "90s Christmas",
+      "film": {
+        "id": "cream-neg",
+        "name": "Cream Neg",
+        "palette": [
+          "#394745",
+          "#ab6963",
+          "#c6a37d",
+          "#617f54",
+          "#949d9c",
+          "#d6dbd7"
+        ],
+        "line": "Made for faces, and measured from real portraits rather than set by hand. The blacks lift into a soft matte and the whites settle into cream, with a touch of teal in the darks. Skin turns from pink toward a calm peach without gaining any colour, so a face under a warm bulb or in shade comes out even and clean, while lips keep their coral."
+      },
+      "description": "Cream Neg dressed for a nineties Christmas at home. Skin comes out a warm, clear peach, bright under a flash and never orange, while white jumpers and walls stay cream. Reds deepen like glass baubles and the tree's greens stay rich and green, while the black lifts into a soft, warm haze instead of going inky. A coarse grain and a gentle glow round the fairy lights finish it, like a print from a roll shot on a pocket camera.",
+      "guidance": "Christmas at home: the tree, presents, jumpers, family and friends, faces and hands up close, with the flash on. It loves warm lamps and fairy lights. Outdoors on a grey winter day it still keeps skin warm, but it is at its best indoors after dark.",
+      "grain": {
+        "strength": 45,
+        "large": true
+      }
+    },
+    {
       "id": "acid-clear",
       "name": "Acid Clear 400",
       "drop": true,
@@ -1879,9 +1925,7 @@
       "grain": {
         "strength": 50,
         "large": true
-      },
-      "borrowed": "acid",
-      "incoming": "2026-12-17"
+      }
     },
     {
       "id": "fondergreen",
@@ -1905,8 +1949,7 @@
       "grain": {
         "strength": 25,
         "large": false
-      },
-      "borrowed": "sundayportrait"
+      }
     },
     {
       "id": "fondergold",
@@ -1930,8 +1973,7 @@
       "grain": {
         "strength": 25,
         "large": false
-      },
-      "borrowed": "sundayportrait"
+      }
     },
     {
       "id": "xmas-26",
