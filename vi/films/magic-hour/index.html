@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magic Hour — màu phim cho iPhone · Fonder</title>
+<meta name="description" content="Magic Hour, một màu phim trong Fonder cho iPhone: Vàng là màu mạnh nhất và ngả về cam, phủ lên một sắc ấm chạy xuyên suốt vùng tối, trung gian và vùng sáng…">
+<link rel="canonical" href="https://fondercam.online/vi/films/magic-hour/">
+<link rel="alternate" hreflang="en" href="https://fondercam.online/films/magic-hour/">
+<link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/films/magic-hour/">
+<link rel="alternate" hreflang="x-default" href="https://fondercam.online/films/magic-hour/">
+<meta property="og:title" content="Magic Hour — màu phim cho iPhone · Fonder">
+<meta property="og:description" content="Magic Hour, một màu phim trong Fonder cho iPhone: Vàng là màu mạnh nhất và ngả về cam, phủ lên một sắc ấm chạy xuyên suốt vùng tối, trung gian và vùng sáng…">
+<meta property="og:image" content="https://fondercam.online/img/recipes/samples/magic.jpg">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css?v=5">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
+<link rel="stylesheet" href="/recipes/page.css?v=6">
+<script defer src="/recipes/recipes.js"></script>
+<script defer src="/home/consent.js"></script>
+<script type="module" src="/recipes/film3d.js?v=2"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Trang chủ",
+        "item": "https://fondercam.online/vi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Film",
+        "item": "https://fondercam.online/vi/films/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Magic Hour",
+        "item": "https://fondercam.online/vi/films/magic-hour/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Tải về trên App Store</b><span>Máy ảnh màu phim cho iPhone</span></span><span class="app-banner-get">Tải về</span></a><button class="app-banner-close" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<header class="site-nav">
+  <a class="brand" href="/vi/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="/vi/recipes/">Công thức</a><a href="/vi/films/">Film</a><a href="/vi/diary/">Nhật ký</a><a class="nav-reel" href="/reel/">Reel</a><a href="/films/magic-hour/" hreflang="en" lang="en"><span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span></a></nav>
+</header>
+<main>
+  <section class="chapter page-main" data-chapter="page_film">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="/vi/">Trang chủ</a> / <a href="/vi/films/">Film</a> / <span aria-current="page">Magic Hour</span></nav>
+      <div class="film-hero">
+        <div class="film-canister-wrap"><img class="film-canister" src="/img/films/magic-hour.webp" width="320" height="320" alt="Một cuộn Magic Hour trong hộp phim" decoding="async" data-film="magic-hour"></div>
+        <div class="film-text">
+          <p class="kicker">Một màu phim trong Fonder</p>
+          <h1>Magic Hour</h1>
+          <p class="lead">Vàng là màu mạnh nhất và ngả về cam, phủ lên một sắc ấm chạy xuyên suốt vùng tối, trung gian và vùng sáng — lớp ám vàng kim mạnh nhất trong bộ. Da được chủ động kéo theo hướng ngược lại, ghìm bớt và ngả đỏ để khuôn mặt không bị cam quá mức. Xanh dương vẫn giữ sắc nhưng tối hơn, nên bầu trời sâu mà vẫn xanh.</p>
+          <p class="film-palette"><span class="palette" aria-hidden="true"><i style="background:#3f3937"></i><i style="background:#b74923"></i><i style="background:#e9a366"></i><i style="background:#6b7a2e"></i><i style="background:#5b7ebc"></i><i style="background:#e8d0b7"></i></span><span>Dải màu của nó: sáu màu ký ức chạy qua công thức riêng của màu phim này, đúng như ứng dụng vẽ.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter page-related" data-chapter="page_related">
+    <div class="wrap">
+      <h2>Các công thức trên Magic Hour</h2>
+      <div class="cards"><article class="recipe-card">
+        <a class="card-link" href="/vi/recipes/magic/"><img src="/img/recipes/samples/magic.jpg" width="800" height="533"
+          sizes="(min-width:1112px) 304px, (min-width:680px) 44vw, calc(100vw - 64px)" alt="Ảnh mẫu tráng bằng Magic Hour" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <p class="card-occasion">Cho lúc bạn muốn nán lại ngoài trời thêm năm phút.</p><h3><a href="/vi/recipes/magic/">Magic Hour</a></h3>
+          <p class="card-film">Magic Hour<span class="palette" aria-hidden="true"><i style="background:#3f3937"></i><i style="background:#b74923"></i><i style="background:#e9a366"></i><i style="background:#6b7a2e"></i><i style="background:#5b7ebc"></i><i style="background:#e8d0b7"></i></span></p>
+        </div></article></div>
+    </div>
+  </section>
+  <section class="chapter rc-cta" data-chapter="page_cta">
+    <div class="wrap">
+      <p class="lead">Fonder là ứng dụng máy ảnh phim cho iPhone, tải miễn phí. Magic Hour là một trong các màu phim của ứng dụng.</p>
+      <p><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-pages&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Tải về trên App Store"></a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Được Trung Hai tạo nên tại Hà Nội. Mọi bức ảnh trên trang này đều được xử lý bằng Fonder. Ảnh mẫu của các công thức chỉ mang tính minh họa; những ảnh còn lại do chính tác giả chụp.</p>
+  <nav><a href="/vi/">Trang chủ</a><a href="/vi/recipes/">Công thức</a><a href="/vi/diary/">Nhật ký</a><a href="/reel/">Reel</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/terms/">Điều khoản</a></nav>
+</footer>
+<div class="consent-bar" hidden>
+  <p>Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?</p>
+  <button class="consent-yes" type="button">Đồng ý</button>
+  <button class="consent-no" type="button">Không</button>
+</div>
+</body>
+</html>

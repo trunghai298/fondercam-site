@@ -313,8 +313,40 @@
       "guidance": "Ngay sau hoàng hôn cho đến khi trời gần tối hẳn: một ô cửa sổ, con đường, biển, thành phố nhìn từ trên cao. Dưới ánh sáng ban ngày, mọi thứ sẽ ngả xanh."
     },
     "petalpop": {
-      "description": "Petal Pop Neg nguyên bản, phù hợp với những ngày nắng và ảnh chụp flash. Màu sắc đậm và trong, bầu trời xanh sâu, làn da ấm và tươi. Mỗi tấm ảnh đều có hoa dọc hai cạnh dài, được in sẵn trên cuộn phim trước khi bạn chụp: một trong mười hai mẫu, được chọn sẵn cho bạn, và bạn chỉ thấy sau khi chụp.",
+      "description": "Y2K Pop Neg nguyên bản, phù hợp với những ngày nắng và ảnh chụp flash. Màu sắc đậm và trong, bầu trời xanh sâu, làn da ấm và tươi. Mỗi tấm ảnh đều có hoa dọc hai cạnh dài, được in sẵn trên cuộn phim trước khi bạn chụp: một trong mười hai mẫu, được chọn sẵn cho bạn, và bạn chỉ thấy sau khi chụp.",
       "guidance": "Ngày nắng đi chơi, bạn bè, dã ngoại, kỳ nghỉ và chụp flash buổi tối: bất cứ khung cảnh nào có màu sắc. Hoa hiện rõ nhất trên nền tối hơn và nhạt đi trên nền trời sáng, nên khi muốn hoa thật rực rỡ, hãy để một chút bóng râm hoặc cây xanh dọc hai cạnh ảnh."
+    },
+    "doodlepop": {
+      "description": "Y2K Pop Neg nguyên bản, phù hợp với những ngày nắng, những buổi tối đi chơi và ảnh chụp flash. Màu sắc đậm và trong, bầu trời xanh sâu, làn da ấm và tươi. Mỗi tấm ảnh đều có hình vẽ tay dọc hai cạnh dài, ngôi sao, trái tim, lấp lánh và nét nguệch ngoạc được in sẵn trên cuộn phim trước khi bạn chụp: một trong mười hai mẫu, được chọn sẵn cho bạn, và bạn chỉ thấy sau khi chụp.",
+      "guidance": "Bạn bè, những buổi tối đi chơi, tiệc tùng và chụp flash: bất cứ khung cảnh nào có năng lượng. Hình vẽ sáng rõ nhất trên nền tối hơn và nhạt đi trên nền trời sáng, nên khi muốn chúng thật rực rỡ, hãy để một chút bóng râm dọc hai cạnh ảnh."
+    },
+    "acid-clear": {
+      "description": "Acid Dusk 400 bỏ đi quầng sáng và vệt sáng. Màu vẫn được đẩy y như vậy: bầu trời chuyển từ xanh sang tím và hồng, đèn ngả cam, vùng tối gần như đen hẳn và pha chút xanh lạnh, cùng lớp hạt phim có màu. Nhưng đèn mạnh và vùng sáng gắt vẫn sạch, không bị loang trắng.",
+      "guidance": "Phù hợp với hoàng hôn và ban đêm có nguồn sáng mạnh trong khung hình: biển hiệu neon, cửa kính tiệm, bầu trời rực lúc mặt trời lặn. Muốn đèn tỏa sáng và để lại vệt thì chọn Acid Dusk 400."
+    },
+    "fondergreen": {
+      "description": "Cream Neg chỉnh cho trong trẻo và hơi mát, như một tấm ảnh chụp thường ngày. Màu xanh lá tươi và sáng lên, màu vàng ngả sang vàng óng, vùng tối sâu nhất hơi ngả xanh mòng két, vùng trắng vẫn sạch, cùng lớp hạt mịn và bốn góc chỉ tối đi một chút.",
+      "guidance": "Ánh sáng ban ngày có chút xanh lá hay vàng: con phố nhiều cây, công viên, khu chợ, một bức tường sơn màu, bạn bè đi chơi. Dưới ánh đèn vàng ảnh sẽ hơi lạnh, nên khi ở trong nhà hãy chọn Fonder Gold 200."
+    },
+    "fondergold": {
+      "description": "Cream Neg chỉnh cho mềm và ấm. Vùng trắng ngả kem, màu xanh lá dịu lại và hơi ngả ô liu, màu đỏ ngả sang san hô, bốn góc tối hơn một chút, để căn phòng, bàn ăn hay khuôn mặt hoà vào một tông ấm dịu dưới lớp hạt mịn.",
+      "guidance": "Ánh sáng ấm thường ngày: quán cà phê, căn phòng dưới ánh đèn, nắng cuối chiều, bạn bè quanh bàn. Trong bóng râm lạnh ngả xanh ảnh dễ bị đục, nên tìm chỗ có nắng hoặc ánh đèn."
+    },
+    "xmas-26": {
+      "description": "Ánh đèn Giáng sinh đúng như cách phim nhựa lưu giữ: mỗi bóng đèn đều tỏa quầng vàng ấm và lóe tia sao nhỏ, trong khi màn đêm xung quanh giữ trọn sắc xanh mùa đông sâu thẳm. Sắc đỏ và xanh lá thông tách bạch rõ ràng chứ không bị bệt vào nhau, màu da vẫn giữ được nét ấm áp dưới ánh đèn, còn hạt grain thì mịn màng. Tuyết và tường trắng vẫn giữ nguyên sắc trắng tinh khôi, để sáng hôm sau nhìn lại vẫn đậm chất mùa đông.",
+      "guidance": "Đèn dây trang trí, ánh nến, khung cửa kính tiệm phố và tuyết khi trời tối. Dưới nắng gắt, hiệu ứng quầng sáng sẽ lan rộng trên tuyết và tường trắng, nên hãy dành công thức này cho buổi tối nhé."
+    },
+    "harbour-chrome": {
+      "description": "Water and sky come back as the hardest things in the frame: the sky deepening toward the top, cyans with an edge on them, whites left where they fell and the shadows given up without argument. Where Ha Noi Chrome reads this film flat at DR400, this reads it as a slide — DR200 with highlights +1 and shadows +2, saturation +2, both chrome controls strong so the saturated ends gain density instead of clipping, and the film's chroma ceiling opened from compress 6 to 4 so the boosted cyans have somewhere to go. Blue is held back two points at 5200 K instead of five. Clarity +2, sharpness +1, vignette 20.",
+      "guidance": "Sun on water, and daylight hard enough to survive being made harder. It has nothing to give a white overcast sky — that is what Ha Noi Chrome is for."
+    },
+    "pastel-push": {
+      "description": "The same chalk-pale palette taken two stops further: contrast where Pastel 100 has none, grain over the whole frame, and blacks that finally close under it. Highlights +2 and shadows +3 on DR100 against that recipe's -2 and -2, saturation +3 so the little colour this film leaves standing comes back up without changing which bands it drained, drift +2 to strengthen the pink it lays across the highlights, and the chroma ceiling opened from compress 6 to 4. The grain is the recipe's own, weak and large, and halation 30 puts a bloom on the bright end. White balance is untouched at 5700 K: the palette is the point.",
+      "guidance": "Flat light you want to make something of. Not for a gentle portrait — this is a large grain and it lands on skin."
+    },
+    "slate-noir": {
+      "description": "Hard grey weather: a white sky with nothing in it, black road, corners closing in, and concrete, cloth and leaf all reduced to texture. Painted signs and skin are the only things left holding colour, skin being the one band this film protects. DR100 with highlights +2 and shadows +3 where Slate 100 sits open at DR400, saturation -4, and the film's chroma ceiling pulled from 0.221 down to 0.144 at compress 10 — which is what takes the rest of the frame to grey, the saturation control alone not being enough. Clarity +3 and sharpness +1 for the surfaces, vignette 35, halation 10.",
+      "guidance": "Weather with no sun in it, and subjects that survive being reduced to shape. It wastes a scene that was carrying its colour."
     }
   },
   "films": {
@@ -361,6 +393,6 @@
     "street-standard": "Cuộn phim đường phố, kiểu màu mà một chiếc máy ảnh nhỏ cho ra ảnh của chính nó, được đẩy lên cho thấy rõ. Màu vàng bị kéo xuống mạnh và ngả về cam, xanh lá và xanh lơ trầm lại, xanh dương và tím nhạt gần như xám, còn màu cam giữ trọn độ đậm, nên biển hiệu, ánh đèn và làn da nổi bật trên nền phố dịu và hơi lạnh. Vùng tối sâu hơn và phủ một chút ánh xám xanh, phần giữa trông đậm và rõ hơn.",
     "cream-neg": "Phù hợp với chụp người, được đo từ những bức chân dung thật chứ không chỉnh tay. Vùng tối được nâng lên thành một lớp mờ dịu, vùng sáng ngả màu kem, vùng tối có chút ánh xanh lơ. Làn da chuyển từ hồng sang màu đào dịu mà không đậm màu thêm, nên khuôn mặt dưới đèn vàng hay trong bóng râm vẫn đều và trong, còn môi vẫn giữ sắc san hô.",
     "day-trip-neg": "Được đo từ những bản scan thật của một cuộn phim màu phổ thông chụp trong một chuyến đi ngày nắng. Sắc xanh lá trong và tươi, ngả xanh lơ trong bóng râm và vàng-xanh ở chỗ nắng chiếu, mặt nước chuyển màu ngọc bích. Vùng tối được nâng nhẹ với chút ánh xanh lơ, làn da giữ màu đào ấm, và những chiếc lá sáng nhất vẫn giữ được độ bóng.",
-    "petal-pop-neg": "Một cuộn phim màu tươi sáng, rực rỡ, có hoa được in sẵn dọc hai cạnh dài của mỗi khung hình, nên mỗi tấm ảnh mang một trong mười hai mẫu hoa mà bạn chỉ thấy sau khi chụp. Đỏ, hồng và xanh dương lên màu đậm, bầu trời xanh trong và sâu, lá cây vẫn tươi, còn làn da giữ được vẻ ấm và sạch dưới nắng lẫn dưới đèn flash. Trên nền trời sáng, hoa nhạt đi và mờ ảo; trên nền tối, hoa hiện lên rực rỡ."
+    "petal-pop-neg": "Một cuộn phim màu tươi sáng, rực rỡ, có sticker được in sẵn dọc hai cạnh dài của mỗi khung hình, mỗi công thức một bộ khác nhau, nên mỗi tấm ảnh mang một mẫu trong bộ đó mà bạn chỉ thấy sau khi chụp. Đỏ, hồng và xanh dương lên màu đậm, bầu trời xanh trong và sâu, lá cây vẫn tươi, còn làn da giữ được vẻ ấm và sạch dưới nắng lẫn dưới đèn flash. Trên nền trời sáng, sticker nhạt đi và mờ ảo; trên nền tối, sticker hiện lên rực rỡ."
   }
 }

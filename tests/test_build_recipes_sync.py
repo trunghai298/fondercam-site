@@ -35,5 +35,16 @@ class HarnessTests(unittest.TestCase):
         self.assertIn('.target(name: "FilmKit"),', out)
 
 
+class DropTests(unittest.TestCase):
+    def test_grain_comes_from_the_recipe_text(self):
+        self.assertEqual(b.drop_grain("Base: X\nGrain: 50 / Large\nHalation: 0"), {"strength": 50, "large": True})
+        self.assertEqual(b.drop_grain("Grain: 20 / Small"), {"strength": 20, "large": False})
+        self.assertEqual(b.drop_grain("Base: X"), {"strength": 0, "large": False})
+
+    def test_flag_reads_its_value(self):
+        self.assertEqual(b.flag(["--sync", "--drops", "d.json"], "--drops"), "d.json")
+        self.assertIsNone(b.flag(["--drops"], "--drops"))
+
+
 if __name__ == "__main__":
     unittest.main()

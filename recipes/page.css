@@ -1,0 +1,106 @@
+/* One recipe or one film on its own page (tools/build_pages.py): the recipes page's cards, plus a few parts of its own. */
+.crumbs{margin:0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{color:inherit}
+.page-main h1{margin:0;font:700 clamp(34px,6vw,56px)/1.05 var(--display);letter-spacing:-.02em}
+.page-main .feature-body h1{font:600 32px var(--display);letter-spacing:-.01em;color:var(--paper-ink)}
+.page-main .feature>img{width:100%}
+.page-main .feature-best a{color:var(--paper-ink)}
+.page-main .feature-best .palette{margin-left:10px;vertical-align:middle}
+.page-main .note{margin:0;font-size:13px;color:#7a6e60}
+.film-palette{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.page-compare .compare{border-radius:4px;overflow:hidden}
+.card-link{display:block}
+/* A film page opens on the app's own canister for that film. */
+.film-hero{display:grid;gap:18px 40px;align-items:center}
+.film-text{display:grid;gap:22px;align-content:start}
+.film-canister{width:clamp(132px,34vw,220px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+@media (min-width:800px){ .film-hero{grid-template-columns:minmax(0,1fr) auto} .film-canister-wrap{order:2} }
+/* recipes/film3d.js: the 3D canister's canvas over the image, a little larger for the drop shadow.
+   It takes over once it has drawn; the image stays underneath as the fallback. */
+.film-canister-wrap{position:relative;justify-self:start;line-height:0}
+.film-canister-wrap .film-canister{display:block}
+.film3d{position:absolute;inset:-12%;width:124%;height:124%;opacity:0;transition:opacity .3s ease;
+  touch-action:pan-y;cursor:grab;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.film3d-grab .film3d{cursor:grabbing}
+.film3d-on .film3d{opacity:1}
+.film3d-on .film-canister{opacity:0;transition:opacity .3s ease}
+/* /films/: the film shelf. A wooden box of every film's canister, one link each. The rows of planks are
+   the list's own background, a row tall, so every row (the last, part-filled one too) has its shelf;
+   each film's name is printed on the plank's front edge under it. */
+/* The section after the shelf starts with the site's light-leak join, a band reaching 90 px up into
+   this one: leave it room below the box, and let it fade up from this section's dark, not the paper. */
+.page-shelf{padding-bottom:120px}
+.page-shelf + .rc-cta{--prev-ground:var(--charcoal)}
+.page-shelf .wrap{display:grid;gap:18px}
+.shelf-box{--img:78px;--row:calc(var(--img) + 30px);--plank:24px;
+  width:min(1080px, calc(100% - 24px));margin:34px auto 0;padding:14px 12px 12px;border-radius:6px;
+  background:linear-gradient(90deg,#3b281b,#5a3d29 18%,#4a3222 52%,#5d402b 84%,#3b281b);
+  box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,200,.18)}
+.shelf{list-style:none;margin:0;padding:0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--img) * .74),1fr));
+  grid-auto-rows:var(--row);border-radius:2px;box-shadow:inset 0 10px 24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.5);
+  background:
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--row) - var(--plank) - 4px),
+      #8a6446 calc(var(--row) - var(--plank) - 4px) calc(var(--row) - var(--plank)),
+      #5b3e2a calc(var(--row) - var(--plank)) calc(var(--row) - 3px),#24170f calc(var(--row) - 3px) var(--row)),
+    radial-gradient(120% 70% at 50% 0%,#2b211a,#15100c)}
+.shelf li{min-width:0}
+.shelf-can{position:relative;display:grid;grid-template-rows:1fr var(--plank);grid-template-columns:minmax(0,1fr);height:100%;justify-items:center;
+  color:inherit;text-decoration:none;outline:none}
+.shelf-img{align-self:end;width:var(--img);max-width:none;height:var(--img);margin-bottom:-2px;background:none;
+  filter:drop-shadow(0 6px 5px rgba(0,0,0,.55));transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.shelf-can:hover .shelf-img,.shelf-can:focus-visible .shelf-img{transform:translateY(-7px)}
+.shelf-can:focus-visible .shelf-name{outline:2px solid var(--amber);outline-offset:1px}
+.shelf-name{align-self:center;max-width:100%;max-height:100%;padding:0 2px;overflow:hidden;text-align:center;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font:600 7.5px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:rgba(255,236,210,.8)}
+.shelf-tag{position:absolute;top:4px;left:50%;translate:-50% 0;padding:2px 5px;border-radius:3px;white-space:nowrap;
+  background:var(--amber);color:var(--paper-ink);font:700 8px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.shelf-out .shelf-img{visibility:hidden}
+@media (min-width:700px){ .shelf-box{--img:116px;--plank:28px;padding:18px 18px 16px} .shelf-name{font-size:9.5px;letter-spacing:.05em} .shelf-tag{font-size:9px} }
+
+/* recipes/shelf.js: the film taken off the shelf. The dialog fills the screen so the 3D canister's
+   canvas, inside it, can start from the canister's place on the shelf; the card holds the text. */
+html.shelf-open{overflow:hidden}
+.shelf-pick{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;
+  background:transparent;color:var(--ink);overflow:auto}
+.shelf-pick[open]{display:grid;place-items:center}
+.shelf-pick::backdrop{background:rgba(10,8,6,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pick-dim .4s ease both}
+.pick-card{position:relative;z-index:1;width:min(760px,100%);display:grid;gap:8px 28px;padding:22px 22px 26px;border-radius:12px;
+  background:var(--plastic);box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:50% 60%;
+  animation:pick-in .5s cubic-bezier(.2,.8,.2,1) .08s both}
+/* Opening, with the canister's flight: the room dims and blurs, the card rises and settles, and its
+   text follows line by line. Closing (.closing, set by recipes/shelf.js): the card sinks away at once
+   and the room clears while the canister flies home; .quick when there is no canister to wait for. */
+@keyframes pick-dim{from{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
+@keyframes pick-in{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes pick-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pick-out{to{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes pick-clear{to{opacity:0}}
+.pick-text>*,.pick-close{animation:pick-up .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.2s + var(--i,0) * .05s)}
+.pick-text>:nth-child(2){--i:1} .pick-text>:nth-child(3){--i:2} .pick-text>:nth-child(4){--i:3}
+.pick-text>:nth-child(5){--i:4} .pick-text>:nth-child(6){--i:5} .pick-close{--i:3}
+.shelf-pick.closing .pick-card{animation:pick-out .3s cubic-bezier(.4,0,1,1) forwards}
+.shelf-pick.closing::backdrop{animation:pick-clear .6s ease .18s forwards}
+.shelf-pick.closing.quick::backdrop{animation-duration:.3s;animation-delay:0s}
+@media (prefers-reduced-motion:reduce){
+  .shelf-pick::backdrop,.pick-card,.pick-text>*,.pick-close,.shelf-pick.closing .pick-card,.shelf-pick.closing::backdrop{animation:none}
+}
+.pick-stage{position:relative;display:grid;justify-items:center;gap:6px;touch-action:pan-y}
+.pick-img{width:clamp(160px,46vw,240px);height:auto;background:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.pick-3d .pick-stage{cursor:grab}
+.pick-3d .pick-img{visibility:hidden}
+.pick-drag{margin:0;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);visibility:hidden}
+.pick-3d .pick-drag{visibility:visible}
+.pick-text{display:grid;gap:12px;align-content:start}
+.pick-text h2{margin:0;font:700 clamp(28px,5vw,40px)/1.05 var(--display);letter-spacing:-.02em}
+.pick-text .lead{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.pick-text h3{margin:6px 0 0;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pick-recipes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pick-recipes a{display:block;padding:6px 12px;border-radius:999px;background:#3a3633;color:var(--ink);font-size:14px;text-decoration:none}
+.pick-recipes a:hover{background:#4a4541}
+.pick-open{justify-self:start;margin-top:6px;padding:10px 18px;border-radius:999px;background:var(--amber);color:var(--paper-ink);
+  font-weight:600;text-decoration:none}
+.pick-close{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;
+  background:#3a3633;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.shelf-fly{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+@media (min-width:700px){ .pick-card{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:30px 34px 32px} }

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "chapter": "release",
+  "title": "Three weeks, nine updates",
+  "body": [
+    "Fonder 1.0 came out on 26 November. In the three weeks since, nine updates have followed, 1.1 to 1.8, and 1.9 came out on 19 December. This is what each one brought.",
+    {
+      "list": [
+        "**1.1:** seven new recipes on Memoir Chrome and Lost Summer Neg, among them Linen 160, Fog Line 400 and August Roll 400, and a What's new card after each update.",
+        "**1.1.1:** a card on the camera when a newer version is on the App Store.",
+        "**1.2:** load a roll with any recipe on its film, step a recipe's own exposure on the Exposure page, turn on notifications for new recipes, and send a feature request or a problem report from Settings.",
+        "**1.3:** Fonder opens on Home, with Open camera, a card for each way to shoot, recipes for your light, Creator picks and the Lab. If you'd rather start on the camera, choose it in Settings.",
+        "**1.4:** Half-Frame. Turn the dial to HALF to put two frames on one print. BKT became free for everyone, Camera moved to the middle of the tab bar, and the live picture now fills the camera screen around the frame, blurred and dimmed.",
+        "**1.5:** bigger reading text across the app.",
+        "**1.6:** a new film, Street Standard, with Pocket Street 200, free. Every film got a bold new canister and a film page where that canister turns in 3D, and a new film now arrives in a box you open on Home.",
+        "**1.7:** a new film, Cream Neg, with Sunday Portrait 400, and a new Fonder Pro screen.",
+        "**1.8:** a new film, Day Trip Neg, with Day Trip 400, plus Acid Dusk 400 and Blue Hour 800. Loading and developing a Film Roll became a small ceremony: the roll goes into an open camera back, and the finished roll is developed in a darkroom tank."
+      ]
+    },
+    "1.9 came out on 19 December: a new film, Y2K Pop Neg, with Petal Pop 400 and Doodle Pop 400 and their stickers; 90s Christmas, a free recipe for the holidays; favourite recipes with a heart; a date stamp in the editor; and recipe links that open straight in Fonder. A film is now free whenever any recipe on it is free.",
+    "The site changed too. [fondercam.online](/) now opens on the shelf of canisters from the app. Scroll, and one comes off it in 3D, the same model the app draws, and a strip of film and a print come out of it. Every film page has its canister in 3D to turn round, and a new page puts every film on one shelf: [the film shelf](/films/). Pick a canister and it comes off the shelf to show what the film does and the recipes built on it.",
+    "If something is missing or broken, Request a feature and Report a problem in Settings reach me directly."
+  ]
+}

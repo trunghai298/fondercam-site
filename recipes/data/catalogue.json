@@ -1816,7 +1816,7 @@
       "name": "Petal Pop 400",
       "film": {
         "id": "petal-pop-neg",
-        "name": "Petal Pop Neg",
+        "name": "Y2K Pop Neg",
         "palette": [
           "#34383a",
           "#bd4542",
@@ -1825,14 +1825,210 @@
           "#5ea4dd",
           "#dcd7cf"
         ],
-        "line": "A bright, punchy colour film whose roll comes with flowers already printed along the long edges of every frame, so each photo gets one of twelve flower patterns you only see once it is taken. Reds, pinks and blues come out bold, skies go a deep clear blue and greens stay fresh, while skin keeps a clean, warm glow in daylight and under a flash. Over a bright sky the flowers turn pale and ghostly; over dark ground they come out vivid."
+        "line": "A bright, punchy colour film whose roll comes with stickers already printed along the long edges of every frame, a different set for each recipe, so every photo gets one of its patterns, which you only see once it is taken. Reds, pinks and blues come out bold, skies go a deep clear blue and greens stay fresh, while skin keeps a clean, warm glow in daylight and under a flash. Over a bright sky the stickers turn pale and ghostly; over dark ground they come out vivid."
       },
-      "description": "Petal Pop Neg as it is, for bright days and flash. Colours come out bold and clean, skies deep blue and skin warm and fresh. Every photo has flowers along its long edges, printed on the roll before you shoot: one of twelve patterns, picked for you, that you see once the photo is taken.",
+      "description": "Y2K Pop Neg as it is, for bright days and flash. Colours come out bold and clean, skies deep blue and skin warm and fresh. Every photo has flowers along its long edges, printed on the roll before you shoot: one of twelve patterns, picked for you, that you see once the photo is taken.",
       "guidance": "Sunny days out, friends, picnics, holidays and flash at night: anything with colour in it. The flowers show strongest over darker ground and turn pale over a bright sky, so keep some shade or green along the edges when you want them vivid.",
       "grain": {
         "strength": 33,
         "large": true
       }
+    },
+    {
+      "id": "doodlepop",
+      "name": "Doodle Pop 400",
+      "film": {
+        "id": "petal-pop-neg",
+        "name": "Y2K Pop Neg",
+        "palette": [
+          "#34383a",
+          "#bd4542",
+          "#d8a174",
+          "#5f893f",
+          "#5ea4dd",
+          "#dcd7cf"
+        ],
+        "line": "A bright, punchy colour film whose roll comes with stickers already printed along the long edges of every frame, a different set for each recipe, so every photo gets one of its patterns, which you only see once it is taken. Reds, pinks and blues come out bold, skies go a deep clear blue and greens stay fresh, while skin keeps a clean, warm glow in daylight and under a flash. Over a bright sky the stickers turn pale and ghostly; over dark ground they come out vivid."
+      },
+      "description": "Y2K Pop Neg as it is, for bright days, nights out and flash. Colours come out bold and clean, skies deep blue and skin warm and fresh. Every photo has doodles along its long edges, stars, hearts, sparkles and squiggles printed on the roll before you shoot: one of twelve patterns, picked for you, that you see once the photo is taken.",
+      "guidance": "Friends, nights out, parties and flash: anything with energy in it. The doodles glow brightest over darker ground and turn pale over a bright sky, so keep some shade along the edges when you want them vivid.",
+      "grain": {
+        "strength": 33,
+        "large": true
+      }
+    },
+    {
+      "id": "acid-clear",
+      "name": "Acid Clear 400",
+      "drop": true,
+      "film": {
+        "id": "acid-cross",
+        "name": "Acid Cross",
+        "palette": [
+          "#2f2e38",
+          "#c45337",
+          "#e1b050",
+          "#1c895e",
+          "#6d7bc6",
+          "#dadbb1"
+        ],
+        "line": "Every colour has moved, and moved the same way round: grass toward blue-green, a red door toward orange, a blue wall toward purple. Magenta alone turns back against the others, which is what makes a picture read as a roll developed wrong rather than a deliberate look. Nothing here protects faces, and it is the hardest of the colour films, so skin moves and hardens with everything else."
+      },
+      "description": "Acid Dusk 400 without the glow. The same pushed dusk colour: a sky sliding from blue into violet and pink, lamps going orange, the dark closing almost to black with a cold blue in it, and the same coloured grain. Halation and the light trail are off, so bright lights and strong highlights stay clean instead of washing out.",
+      "guidance": "Dusk and night with strong lights in the frame: neon signs, shop windows, a bright sunset sky. When you want lights to glow and trail, pick Acid Dusk 400.",
+      "grain": {
+        "strength": 50,
+        "large": true
+      },
+      "borrowed": "acid",
+      "incoming": "2026-12-17"
+    },
+    {
+      "id": "fondergreen",
+      "name": "Fonder Green 200",
+      "drop": true,
+      "film": {
+        "id": "cream-neg",
+        "name": "Cream Neg",
+        "palette": [
+          "#394745",
+          "#ab6963",
+          "#c6a37d",
+          "#617f54",
+          "#949d9c",
+          "#d6dbd7"
+        ],
+        "line": "Made for faces, and measured from real portraits rather than set by hand. The blacks lift into a soft matte and the whites settle into cream, with a touch of teal in the darks. Skin turns from pink toward a calm peach without gaining any colour, so a face under a warm bulb or in shade comes out even and clean, while lips keep their coral."
+      },
+      "description": "Cream Neg made crisp and a little cool, the look of an everyday snapshot. Greens come up bright and fresh, yellows lean toward gold, the deepest shadows turn faintly teal and whites stay clean, under a fine grain with corners that darken only slightly.",
+      "guidance": "Daylight with something green or yellow in it: a tree-lined street, a park, a market, a painted wall, friends out for the day. Under a warm lamp it reads cool, so reach for Fonder Gold 200 indoors.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      },
+      "borrowed": "sundayportrait"
+    },
+    {
+      "id": "fondergold",
+      "name": "Fonder Gold 200",
+      "drop": true,
+      "film": {
+        "id": "cream-neg",
+        "name": "Cream Neg",
+        "palette": [
+          "#394745",
+          "#ab6963",
+          "#c6a37d",
+          "#617f54",
+          "#949d9c",
+          "#d6dbd7"
+        ],
+        "line": "Made for faces, and measured from real portraits rather than set by hand. The blacks lift into a soft matte and the whites settle into cream, with a touch of teal in the darks. Skin turns from pink toward a calm peach without gaining any colour, so a face under a warm bulb or in shade comes out even and clean, while lips keep their coral."
+      },
+      "description": "Cream Neg made soft and warm. Whites turn creamy, greens go quiet and a little olive, reds lean toward coral and the corners fall away a little more, so a room, a table or a face settles into one gentle warm tone under a fine grain.",
+      "guidance": "Warm, everyday light: a café, a lamp-lit room, late afternoon sun, friends around a table. In cold blue shade it can look muddy, so find the sun or a lamp.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      },
+      "borrowed": "sundayportrait"
+    },
+    {
+      "id": "xmas-26",
+      "name": "Xmas 26",
+      "drop": true,
+      "film": {
+        "id": "lantern-neg",
+        "name": "Lantern Neg",
+        "palette": [
+          "#044344",
+          "#a65a21",
+          "#ee974d",
+          "#008060",
+          "#0095b3",
+          "#e6cfb8"
+        ],
+        "line": "The night negative printed for the lamps: a deep sea-teal fills the dark and middle of the frame, so walls, streets and leaves turn the colour of a canal at dusk, while every lamp, sign and sunlit edge burns amber against it. Red leans toward orange and orange glows, so shop fronts and tail lights read like lanterns in the blue. Skin does not follow the room into teal; it turns warm gold, a lit face against a cool street. Purple and magenta are quieted almost away, and the whole picture sits soft and a little flat, like a film scene lit by the street itself. Where Tungsten Cine only hints at teal and orange, this one builds the whole frame out of them."
+      },
+      "description": "Christmas lights the way film remembers them: every bulb blooms gold and throws a small star, while the night around it stays a deep winter blue. Reds and pine greens are held apart so neither turns to mud, skin keeps its warmth under a lamp, and the grain stays fine. Snow and white walls stay white, so the morning after still looks like winter.",
+      "guidance": "String lights, candles, shop windows and snow after dark. In bright sun the glow spreads over snow and white walls, so keep it for the evening.",
+      "grain": {
+        "strength": 25,
+        "large": false
+      }
+    },
+    {
+      "id": "harbour-chrome",
+      "name": "Harbour Chrome",
+      "drop": true,
+      "film": {
+        "id": "harbour-cool",
+        "name": "Harbour Cool",
+        "palette": [
+          "#333a3f",
+          "#ac545c",
+          "#cb9c72",
+          "#3e8256",
+          "#2792c6",
+          "#ded7c9"
+        ],
+        "line": "Cyan runs to its limit and brightens, and blue is turned toward it and deepened, so water and sky end up the strongest and most coloured things in the frame. Orange, yellow and purple are each pulled back, and nothing protects skin, so a face goes quiet with them. The tone is barely touched — the colour does all the work."
+      },
+      "description": "Water and sky come back as the hardest things in the frame: the sky deepening toward the top, cyans with an edge on them, whites left where they fell and the shadows given up without argument. Where Ha Noi Chrome reads this film flat at DR400, this reads it as a slide — DR200 with highlights +1 and shadows +2, saturation +2, both chrome controls strong so the saturated ends gain density instead of clipping, and the film's chroma ceiling opened from compress 6 to 4 so the boosted cyans have somewhere to go. Blue is held back two points at 5200 K instead of five. Clarity +2, sharpness +1, vignette 20.",
+      "guidance": "Sun on water, and daylight hard enough to survive being made harder. It has nothing to give a white overcast sky — that is what Ha Noi Chrome is for.",
+      "grain": {
+        "strength": 0,
+        "large": false
+      }
+    },
+    {
+      "id": "pastel-push",
+      "name": "Pastel Push",
+      "drop": true,
+      "film": {
+        "id": "pastel-day",
+        "name": "Pastel Day",
+        "palette": [
+          "#393b3d",
+          "#a66457",
+          "#cca28c",
+          "#6b8055",
+          "#87a0d2",
+          "#d7ced5"
+        ],
+        "line": "Everything lifted slightly and drained unevenly: green goes furthest, then purple, magenta, red and blue, while yellow is left almost alone — so a yellow wall keeps its colour while the rest of the frame goes to chalk. The bright end is tinted pink and fades away. The dark end is left completely untouched, which is what keeps it from going milky the way Dream Haze does."
+      },
+      "description": "The same chalk-pale palette taken two stops further: contrast where Pastel 100 has none, grain over the whole frame, and blacks that finally close under it. Highlights +2 and shadows +3 on DR100 against that recipe's -2 and -2, saturation +3 so the little colour this film leaves standing comes back up without changing which bands it drained, drift +2 to strengthen the pink it lays across the highlights, and the chroma ceiling opened from compress 6 to 4. The grain is the recipe's own, weak and large, and halation 30 puts a bloom on the bright end. White balance is untouched at 5700 K: the palette is the point.",
+      "guidance": "Flat light you want to make something of. Not for a gentle portrait — this is a large grain and it lands on skin.",
+      "grain": {
+        "strength": 0,
+        "large": false
+      }
+    },
+    {
+      "id": "slate-noir",
+      "name": "Slate Noir",
+      "drop": true,
+      "film": {
+        "id": "overcast",
+        "name": "Overcast",
+        "palette": [
+          "#333d44",
+          "#a4565a",
+          "#c89971",
+          "#4a7f53",
+          "#79b5e4",
+          "#cfd5d6"
+        ],
+        "line": "Colour taken out rather than pushed: purple, cyan, blue and green all drained back, and both ends of the picture faded. Blue is the one thing lightened, so a flat white sky stays pale instead of turning leaden, and a single cool tint runs right through. Skin keeps more colour here than on any other film — the only thing allowed to, and the reason it reads as weather rather than as a fault."
+      },
+      "description": "Hard grey weather: a white sky with nothing in it, black road, corners closing in, and concrete, cloth and leaf all reduced to texture. Painted signs and skin are the only things left holding colour, skin being the one band this film protects. DR100 with highlights +2 and shadows +3 where Slate 100 sits open at DR400, saturation -4, and the film's chroma ceiling pulled from 0.221 down to 0.144 at compress 10 — which is what takes the rest of the frame to grey, the saturation control alone not being enough. Clarity +3 and sharpness +1 for the surfaces, vignette 35, halation 10.",
+      "guidance": "Weather with no sun in it, and subjects that survive being reduced to shape. It wastes a scene that was carrying its colour.",
+      "grain": {
+        "strength": 0,
+        "large": false
+      },
+      "borrowed": "slate"
     }
   ],
   "scene": [

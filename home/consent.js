@@ -44,7 +44,8 @@ box-shadow:0 10px 30px rgba(0,0,0,.35);font:400 15px/1.4 "Be Vietnam Pro",ui-san
 .consent-bar button{min-height:40px;font:inherit;border-radius:99px;cursor:pointer}
 .consent-yes{padding:0 18px;background:#1f1a14;color:#fffdf7;border:0}
 .consent-no{padding:0 6px;background:none;border:0;color:#1f1a14;text-decoration:underline}
-.consent-bar button:focus-visible{outline:2px solid #9a6a2c;outline-offset:3px}`;
+.consent-bar button:focus-visible{outline:2px solid #9a6a2c;outline-offset:3px}
+footer::after{content:"";display:block;height:var(--consent-room,0px)}`;
 
   function ask() {
     const bar = document.querySelector('.consent-bar');
@@ -53,8 +54,17 @@ box-shadow:0 10px 30px rgba(0,0,0,.35);font:400 15px/1.4 "Be Vietnam Pro",ui-san
     style.textContent = CSS;
     document.head.appendChild(style);
     bar.hidden = false;
-    bar.querySelector('.consent-yes').addEventListener('click', () => { remember('yes'); bar.hidden = true; load(); rewatch(); });
-    bar.querySelector('.consent-no').addEventListener('click', () => { remember('no'); bar.hidden = true; });
+    // While the banner is up, the page's footer gets room under it, so the footer can still scroll
+    // clear of the fixed banner (on the homepage, of the whole bar stack it sits in).
+    const room = () => {
+      const box = bar.closest('.bars') || bar;
+      document.documentElement.style.setProperty('--consent-room', bar.hidden ? '0px' : `${Math.ceil(box.getBoundingClientRect().height) + 24}px`);
+    };
+    room();
+    addEventListener('resize', room);
+    const close = () => { bar.hidden = true; room(); removeEventListener('resize', room); };
+    bar.querySelector('.consent-yes').addEventListener('click', () => { remember('yes'); close(); load(); rewatch(); });
+    bar.querySelector('.consent-no').addEventListener('click', () => { remember('no'); close(); });
   }
 
   // The homepage's events. Listeners attach on every visit and call `track`, which is a no-op

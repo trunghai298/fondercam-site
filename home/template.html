@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{meta_title}}</title>
 <meta name="description" content="{{meta_description}}">
+<meta name="google-site-verification" content="QZeQXr7Tow_AfftvY2BM6m3cOHYpeQGaQo8zPVUv9_E">
 <link rel="canonical" href="{{canonical}}">
 <link rel="alternate" hreflang="en" href="https://fondercam.online/">
 <link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/">
@@ -16,16 +17,25 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 {{app_banner_head_html}}
 {{font_preload_html}}
-<link rel="stylesheet" href="/home/home.css?v=4">
+<link rel="stylesheet" href="/home/home.css?v=19">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion', 'pins');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion', 'pins');
+  // The 3D hero (home/hero3d.js) opts in here, before paint, so the poster sits still from the first
+  // frame. A cheap check only; hero3d.js hands back to the poster if the context or anything else fails.
+  var c = navigator.connection;
+  if ('WebGL2RenderingContext' in window && !(c && c.saveData)) document.documentElement.classList.add('hero3d');
+}
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js"></script>
+<script defer src="/home/home.js?v=8"></script>
+<script type="module" src="/home/hero3d.js?v=3"></script>
+<script type="module" src="/home/roll3d.js?v=1"></script>
 <script defer src="/home/consent.js"></script>
+{{app_ld_html}}
 </head>
 <body data-lang="{{lang}}">
 <div class="bars">
@@ -42,21 +52,31 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </div>
 {{app_banner_html}}
 <header class="site-nav">
-  <a class="brand" href="{{home_href}}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
+  <a class="brand" href="{{home_href}}"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
   <nav>
     <a href="{{recipes_href}}">{{nav_recipes}}</a>
+    <a href="{{films_href}}">{{nav_films}}</a>
     <a href="{{diary_href}}">{{nav_diary}}</a>
-    <a href="/reel/">{{nav_reel}}</a>
-    <a href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}">{{lang_switch_label}}</a>
+    <a class="nav-reel" href="/reel/">{{nav_reel}}</a>
+    <a href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}"><span class="lang-long">{{lang_switch_label}}</span><span class="lang-short" aria-hidden="true">{{alt_lang_code}}</span></a>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="{{sound_on}}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><g class="waves"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><g class="mute"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
   </nav>
 </header>
 <main>
   <section id="ch0" class="chapter ch-load" data-chapter="ch0_load">
     <div class="pin">
+      <canvas class="hero3d-canvas" aria-hidden="true" role="presentation" {{hero3d_attrs_html}}></canvas>
+      <p class="hero3d-caption" aria-hidden="true">{{hero3d_caption}}</p>
       <p class="kicker">{{ch0_kicker}}</p>
       <div class="canister-wrap">
-        <picture><source srcset="/img/home/canisters/olive-neg.webp" type="image/webp"><img class="canister" src="/img/home/canisters/olive-neg.png" width="320" height="320" alt="{{alt_canister}}" fetchpriority="high"></picture>
+        <!-- The board: every film in its wooden box (the all-films post's board, with Y2K Pop Neg
+             on the bottom shelf since 1.9). home/hero3d.js pulls Lost Summer Neg out of it: data-slot is that canister's
+             square of art in board pixels; .board-slot is the empty slot it leaves behind. -->
+        <div class="board" aria-hidden="true"><div class="board-img">
+          <img class="board-photo" src="/img/home/board/board-640.webp" srcset="/img/home/board/board-640.webp 640w, /img/home/board/board-1024.webp 1024w" sizes="(min-width:1200px) 360px, 130vw" width="1280" height="2186" alt="" aria-hidden="true" fetchpriority="high" data-slot="770,1488.69,270">
+          <img class="board-slot" src="/img/home/board/board-slot.webp" width="128" height="264" alt="" aria-hidden="true">
+        </div></div>
+        <picture><img class="canister" src="/img/home/canisters/lost-summer-neg.webp" width="320" height="320" alt="{{alt_canister}}"></picture>
         <div class="leader" aria-hidden="true"></div>
       </div>
       <h1>{{ch0_title}}</h1>
@@ -70,7 +90,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <div class="pin">
       <p class="kicker">{{why_kicker}}</p>
       <h2>{{why_title}}</h2>
-      <p class="why-cycle">{{why_cycle}}</p>
+      <p class="why-cycle">{{why_cycle_html}}</p>
+      <p class="why-count" aria-hidden="true">IMG_0001</p>
       <p class="why-line">{{why_line}}</p>
     </div>
   </section>
@@ -128,11 +149,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
             <div class="cam-controls">
               <div class="cam-actions">
                 <svg class="ci"><use href="#ci-bolt"/></svg>
-                <p class="cam-pill"><span class="pill-on">{{cam_still}}</span><span>{{cam_roll}}</span></p>
                 <svg class="ci"><use href="#ci-menu"/></svg>
               </div>
               <div class="cam-bottom">
                 <div class="cam-recent">{{cam_recent_html}}</div>
+                <svg class="cam-dial" viewBox="-80 -80 160 160">
+                  <circle class="dial-ticks" r="45.5" pathLength="60" transform="rotate(-90)"/>
+                  <path class="dial-notch" d="M-4 -77H4L0 -71Z"/>
+                  <text transform="rotate(-72)" y="-57" opacity=".93">HALF</text>
+                  <text transform="rotate(-36)" y="-57">BKT</text>
+                  <text class="dial-on" y="-57">{{cam_still}}</text>
+                  <text transform="rotate(36)" y="-57">{{cam_roll}}</text>
+                </svg>
                 <i class="cam-shutter"></i>
                 <div class="cam-can"><i class="can-body can-1"></i><i class="can-body can-2"></i><i class="can-body can-3"></i><i class="can-body can-4"></i></div>
               </div>
@@ -241,38 +269,58 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         <p>{{roll_body}}</p>
       </div>
       <div class="roll-visual" aria-hidden="true">
-        <p class="roll-count"><span class="roll-num">01</span><span class="roll-cap">{{roll_exposures_left}}</span></p>
-        <p class="roll-develop">{{roll_develop}}</p>
+        <div class="roll-stage">
+          <div class="roll-glow"></div>
+          <div class="roll-tank"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <img class="roll-back" src="/img/home/roll/camera-back-open.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-leader"></div>
+          <img class="roll-canister" src="/img/films/{{roll_film}}.webp" width="320" height="320" alt="" aria-hidden="true" loading="lazy" decoding="async" data-film="{{roll_film}}">
+          <img class="roll-door" src="/img/home/roll/camera-back-closed.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-tank roll-tank-front"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="roll-tank roll-tank-lid"><img src="/img/home/roll/tank-lid.webp" width="760" height="640" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="roll-meta">
+          <p class="roll-count"><span class="roll-num is-amber">36</span><span class="roll-of">/ 36</span><span class="roll-last">{{roll_last_frame}}</span></p>
+          <p class="roll-develop">{{roll_develop}}</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="ch3" class="chapter ch-prints" data-chapter="ch3_prints">
     <div class="pin">
+      <div class="prints-dark" aria-hidden="true"></div>
       <div class="copy">
         <p class="kicker">{{ch3_kicker}}</p>
         <h2>{{ch3_title}}</h2>
         <p class="copy-lead">{{ch3_lead}}</p>
         <p>{{ch3_body}}</p>
       </div>
-      <div class="envelope" aria-hidden="true"></div>
-      <ul class="fan">{{fan_html}}</ul>
-      <figure class="contact">
-        <img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/contact.jpg" width="1600" height="1100" alt="{{alt_ch3_contact}}">
-        <noscript><img src="/img/home/contact.jpg" width="1600" height="1100" alt="{{alt_ch3_contact}}"></noscript>
-        <figcaption>{{ch3_contact_caption}}</figcaption>
-      </figure>
+      <div class="prints-stage">
+        <div class="strips" aria-hidden="true">{{strips_html}}</div>
+        <ul class="fan">{{fan_html}}</ul>
+      </div>
     </div>
+    <figure class="contact">
+      <img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/contact.jpg" width="1600" height="1100" alt="{{alt_ch3_contact}}">
+      <noscript><img src="/img/home/contact.jpg" width="1600" height="1100" alt="{{alt_ch3_contact}}"></noscript>
+      <figcaption>{{ch3_contact_caption}}</figcaption>
+    </figure>
   </section>
 
   <section id="ch3b" class="chapter ch-recipes-teaser" data-chapter="ch3b_recipes">
     <div class="pin">
-      <p class="kicker">{{rteaser_kicker}}</p>
-      <h2>{{rteaser_title}}</h2>
-      <p class="rteaser-body">{{rteaser_body}}</p>
-      <ul class="rteaser-lines">{{rteaser_lines_html}}</ul>
-      <p class="swatch-line" aria-hidden="true"><i style="background:#30393c"></i><i style="background:#ad5545"></i><i style="background:#d9a074"></i><i style="background:#5d7d3c"></i><i style="background:#5f88c6"></i><i style="background:#e4d4c8"></i></p>
-      <a class="btn" href="{{recipes_href}}">{{rteaser_link}}</a>
+      <div class="rteaser-copy">
+        <p class="kicker">{{rteaser_kicker}}</p>
+        <h2>{{rteaser_title}}</h2>
+        <p class="rteaser-body">{{rteaser_body}}</p>
+      </div>
+      {{rteaser_compare_html}}
+      <div class="rteaser-more">
+        <ul class="rteaser-lines">{{rteaser_lines_html}}</ul>
+        <p class="rteaser-links"><a class="btn" href="{{recipes_href}}">{{rteaser_link}}</a>
+          <a class="rteaser-shelf" href="{{films_href}}">{{rteaser_films}}</a></p>
+      </div>
     </div>
   </section>
 
@@ -288,11 +336,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 
   <section id="ch4" class="chapter ch-ticket" data-chapter="ch4_ticket">
     <div class="pin">
-      <div class="printer" aria-hidden="true"></div>
+      <div class="printer" aria-hidden="true"><span class="printer-led"></span></div>
       <div class="slot">
       <article class="ticket">
+        <p class="ticket-lab">{{ch4_lab}}</p>
         <p class="kicker">{{ch4_kicker}}</p>
-        <p class="ticket-no">{{ch4_ticket_no}}</p>
+        <p class="ticket-no"><span>{{ch4_roll}} <b class="roll-no">0001</b></span><time class="roll-when"></time></p>
+        <ul class="ticket-lines">{{ticket_lines_html}}</ul>
+        <p class="ticket-line">{{ch4_line}}</p>
         <div class="action" data-stage="{{stage}}">{{action_html}}</div>
       </article>
       </div>
@@ -301,7 +352,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </main>
 <footer class="site-footer">
   <p>{{footer_line}}</p>
-  <nav><a href="{{recipes_href}}">{{nav_recipes}}</a><a href="{{diary_href}}">{{nav_diary}}</a><a href="/reel/">{{nav_reel}}</a><a href="/privacy/">{{nav_privacy}}</a><a href="/terms/">{{nav_terms}}</a><a href="{{support_href}}">{{nav_support}}</a></nav>
+  <nav><a href="{{recipes_href}}">{{nav_recipes}}</a><a href="{{diary_href}}">{{nav_diary}}</a><a href="/reel/">{{nav_reel}}</a><a href="{{privacy_href}}">{{nav_privacy}}</a><a href="/terms/">{{nav_terms}}</a><a href="{{support_href}}">{{nav_support}}</a></nav>
 </footer>
 </body>
 </html>

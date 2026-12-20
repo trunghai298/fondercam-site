@@ -154,7 +154,11 @@ def catalogue_entries(catalogue, extra=None, scenes=None):
     scenes = scene_ids() if scenes is None else scenes
     entries = []
     for r in catalogue["recipes"]:
-        images = [{"src": f"/img/recipes/samples/{r['id']}.jpg", "alt": f"A sample photo on the {r['name']} recipe."}]
+        # A drop with no sample of its own shows the one it borrows from a recipe on the same film.
+        lender = next((x for x in catalogue["recipes"] if x["id"] == r.get("borrowed")), None)
+        images = [{"src": f"/img/recipes/samples/{lender['id']}.jpg",
+                   "alt": f"A sample photo on {lender['name']}, on the same film as {r['name']}."} if lender else
+                  {"src": f"/img/recipes/samples/{r['id']}.jpg", "alt": f"A sample photo on the {r['name']} recipe."}]
         if r["id"] in scenes:
             images.append({"src": f"/img/recipes/scene/{r['id']}-1080.jpg",
                            "alt": f"The same city view as every recipe on the recipes page, through {r['name']}."})

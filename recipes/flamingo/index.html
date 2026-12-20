@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flamingo 200 — a film recipe for iPhone · Fonder</title>
+<meta name="description" content="Flamingo 200, a film recipe in Fonder on Dusk: A tropical coast at sundown with the colour turned up: hot pink and gold in the sky, magenta in the clouds, a…">
+<link rel="canonical" href="https://fondercam.online/recipes/flamingo/">
+<link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/flamingo/">
+<link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/flamingo/">
+<link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/flamingo/">
+<meta property="og:title" content="Flamingo 200 — a film recipe for iPhone · Fonder">
+<meta property="og:description" content="Flamingo 200, a film recipe in Fonder on Dusk: A tropical coast at sundown with the colour turned up: hot pink and gold in the sky, magenta in the clouds, a…">
+<meta property="og:image" content="https://fondercam.online/img/recipes/samples/flamingo.jpg">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css?v=5">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
+<link rel="stylesheet" href="/recipes/page.css?v=6">
+<script defer src="/recipes/recipes.js"></script>
+<script defer src="/home/consent.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://fondercam.online/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Recipes",
+        "item": "https://fondercam.online/recipes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Flamingo 200",
+        "item": "https://fondercam.online/recipes/flamingo/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<header class="site-nav">
+  <a class="brand" href="/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="/recipes/">Recipes</a><a href="/films/">Films</a><a href="/diary/">Diary</a><a class="nav-reel" href="/reel/">Reel</a><a href="/vi/recipes/flamingo/" hreflang="vi" lang="vi"><span class="lang-long">Tiếng Việt</span><span class="lang-short" aria-hidden="true">VI</span></a></nav>
+</header>
+<main>
+  <section class="chapter page-main" data-chapter="page_recipe">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/recipes/">Recipes</a> / <span aria-current="page">Flamingo 200</span></nav>
+      <article class="feature">
+        <img src="/img/recipes/samples/flamingo.jpg" width="800" height="533" alt="Sample image developed with Flamingo 200" decoding="async">
+        <div class="feature-body">
+          <p class="feature-kind">A Fonder recipe</p>
+          <h1>Flamingo 200</h1>
+          
+          <p class="feature-intro">A tropical coast at sundown with the colour turned up: hot pink and gold in the sky, magenta in the clouds, a deep teal sea and blue in the dark. Lit signs keep their own colour, bright lights wear a soft glow, and faces stay warm without turning orange. Where Dusk 400 keeps the hour after sunset quiet, this one makes it loud.</p>
+          <p class="feature-best"><b>Built on the film</b> — <a href="/films/dusk/">Dusk</a><span class="palette" aria-hidden="true"><i style="background:#363b41"></i><i style="background:#ab5258"></i><i style="background:#cc9779"></i><i style="background:#438156"></i><i style="background:#5377b3"></i><i style="background:#e0d0d6"></i></span></p>
+          <p class="feature-best">All the work is at the violet end: purples turn toward blue and gain weight, magentas turn toward red and gain more, while reds, oranges and greens are trimmed away. Blue darkens and goes further toward purple low down, so the top of a sky separates from the bottom of it. The dark parts turn blue-violet against pink highlights, and faces cool along with the frame.</p>
+          <p class="feature-when"><b>Grain 25 · small</b> — a light grain that reads as film</p>
+          <p class="feature-when"><b>Try it when</b> — Sunsets, beaches, palms and signs at dusk. In flat midday light it turns a pale sky pinkish white, so keep it for low sun and after.</p>
+          <p class="note">The sample image is an illustration developed with Flamingo 200.</p>
+          <p class="feature-links"><a href="/recipes/#rc4">See every recipe</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="chapter page-related" data-chapter="page_related">
+    <div class="wrap">
+      <h2>Other recipes on Dusk</h2>
+      <div class="cards"><article class="recipe-card">
+        <a class="card-link" href="/recipes/dusk/"><img src="/img/recipes/samples/dusk.jpg" width="800" height="450"
+          sizes="(min-width:1112px) 304px, (min-width:680px) 44vw, calc(100vw - 64px)" alt="Sample image developed with Dusk 400" loading="lazy" decoding="async"></a>
+        <div class="card-body">
+          <p class="card-occasion">For twenty minutes after sunset.</p><h3><a href="/recipes/dusk/">Dusk 400</a></h3>
+          <p class="card-film">Dusk<span class="palette" aria-hidden="true"><i style="background:#363b41"></i><i style="background:#ab5258"></i><i style="background:#cc9779"></i><i style="background:#438156"></i><i style="background:#5377b3"></i><i style="background:#e0d0d6"></i></span></p>
+        </div></article></div>
+    </div>
+  </section>
+  <section class="chapter rc-cta" data-chapter="page_cta">
+    <div class="wrap">
+      <p class="lead">Fonder is a film camera app for iPhone, free to download. Flamingo 200 is one of its recipes.</p>
+      <p><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-pages&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Download on the App Store"></a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Made in Hà Nội by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner&#x27;s own frames.</p>
+  <nav><a href="/">Home</a><a href="/recipes/">Recipes</a><a href="/diary/">Diary</a><a href="/reel/">Reel</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+</footer>
+<div class="consent-bar" hidden>
+  <p>This site uses Google Analytics to count visits. OK?</p>
+  <button class="consent-yes" type="button">OK</button>
+  <button class="consent-no" type="button">No thanks</button>
+</div>
+</body>
+</html>

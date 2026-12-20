@@ -1,0 +1,7 @@
+Photographic Styles mới chỉ có trên iPhone 18 Pro, giờ iPhone đời thấp hơn cũng dùng được 📱🎞️
+
+Mình tự làm app Texturizer:
+• iPhone 16, 17, Air: app thêm Texture vào ảnh, rồi chỉnh thẳng trong app Ảnh (Sửa → Phong cách).
+• iPhone đời cũ hơn: chỉnh ngay trong app, vẫn ra màu film + texture kiểu 18 Pro.
+
+Ảnh gốc giữ nguyên. App đã có trên App Store, tìm Texturizer nha.

@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fonder — a film camera for iPhone</title>
-<meta name="description" content="Fonder is a film camera for iPhone: 42 films, recipes you set like a camera, and Film Roll — shoot a roll, then develop it.">
+<meta name="description" content="Fonder is a film camera for iPhone: 40+ films, recipes you set like a camera, and Film Roll — shoot a roll, then develop it.">
+<meta name="google-site-verification" content="QZeQXr7Tow_AfftvY2BM6m3cOHYpeQGaQo8zPVUv9_E">
 <link rel="canonical" href="https://fondercam.online/">
 <link rel="alternate" hreflang="en" href="https://fondercam.online/">
 <link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/">
 <link rel="alternate" hreflang="x-default" href="https://fondercam.online/">
 <meta property="og:title" content="Fonder — a film camera for iPhone">
-<meta property="og:description" content="Fonder is a film camera for iPhone: 42 films, recipes you set like a camera, and Film Roll — shoot a roll, then develop it.">
+<meta property="og:description" content="Fonder is a film camera for iPhone: 40+ films, recipes you set like a camera, and Film Roll — shoot a roll, then develop it.">
 <meta property="og:image" content="https://fondercam.online/img/home/og.jpg">
 <link rel="icon" href="/icon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -52,16 +53,43 @@
 <link rel="stylesheet" href="/home/app-banner.css">
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home/home.css?v=4">
+<link rel="stylesheet" href="/home/home.css?v=19">
 <script>
 // Before first paint: when motion will run, its start states apply now (not after load), and each
 // pinned chapter reserves its scroll length until home.js swaps that for the real pin (no shift).
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion', 'pins');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion', 'pins');
+  // The 3D hero (home/hero3d.js) opts in here, before paint, so the poster sits still from the first
+  // frame. A cheap check only; hero3d.js hands back to the poster if the context or anything else fails.
+  var c = navigator.connection;
+  if ('WebGL2RenderingContext' in window && !(c && c.saveData)) document.documentElement.classList.add('hero3d');
+}
 </script>
 <script defer src="/vendor/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="/vendor/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/home/home.js"></script>
+<script defer src="/home/home.js?v=8"></script>
+<script type="module" src="/home/hero3d.js?v=3"></script>
+<script type="module" src="/home/roll3d.js?v=1"></script>
 <script defer src="/home/consent.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Fonder",
+  "operatingSystem": "iOS",
+  "applicationCategory": "PhotographyApplication",
+  "description": "Fonder is a film camera for iPhone: 40+ films, recipes you set like a camera, and Film Roll — shoot a roll, then develop it.",
+  "inLanguage": "en",
+  "url": "https://fondercam.online/",
+  "image": "https://fondercam.online/icon.png",
+  "downloadUrl": "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=site-home&mt=8",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body data-lang="en">
 <div class="bars">
@@ -78,21 +106,31 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 </div>
 <aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
 <header class="site-nav">
-  <a class="brand" href="/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
+  <a class="brand" href="/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
   <nav>
     <a href="/recipes/">Recipes</a>
+    <a href="/films/">Films</a>
     <a href="/diary/">Diary</a>
-    <a href="/reel/">Reel</a>
-    <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    <a class="nav-reel" href="/reel/">Reel</a>
+    <a href="/vi/" hreflang="vi" lang="vi"><span class="lang-long">Tiếng Việt</span><span class="lang-short" aria-hidden="true">VI</span></a>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound on" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><g class="waves"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><g class="mute"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
   </nav>
 </header>
 <main>
   <section id="ch0" class="chapter ch-load" data-chapter="ch0_load">
     <div class="pin">
+      <canvas class="hero3d-canvas" aria-hidden="true" role="presentation" data-film="lost-summer-neg" data-film-name="Lost Summer Neg" data-frames="cityneg,siesta,augustroll,fogline,folio" data-develop="augustroll"></canvas>
+      <p class="hero3d-caption" aria-hidden="true">August Roll 400 · Lost Summer Neg</p>
       <p class="kicker">00 · Load</p>
       <div class="canister-wrap">
-        <picture><source srcset="/img/home/canisters/olive-neg.webp" type="image/webp"><img class="canister" src="/img/home/canisters/olive-neg.png" width="320" height="320" alt="A Fonder film canister" fetchpriority="high"></picture>
+        <!-- The board: every film in its wooden box (the all-films post's board, with Y2K Pop Neg
+             on the bottom shelf since 1.9). home/hero3d.js pulls Lost Summer Neg out of it: data-slot is that canister's
+             square of art in board pixels; .board-slot is the empty slot it leaves behind. -->
+        <div class="board" aria-hidden="true"><div class="board-img">
+          <img class="board-photo" src="/img/home/board/board-640.webp" srcset="/img/home/board/board-640.webp 640w, /img/home/board/board-1024.webp 1024w" sizes="(min-width:1200px) 360px, 130vw" width="1280" height="2186" alt="" aria-hidden="true" fetchpriority="high" data-slot="770,1488.69,270">
+          <img class="board-slot" src="/img/home/board/board-slot.webp" width="128" height="264" alt="" aria-hidden="true">
+        </div></div>
+        <picture><img class="canister" src="/img/home/canisters/lost-summer-neg.webp" width="320" height="320" alt="A Fonder film canister"></picture>
         <div class="leader" aria-hidden="true"></div>
       </div>
       <h1>The feeling of film, not just the look.</h1>
@@ -106,7 +144,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
     <div class="pin">
       <p class="kicker">Why Fonder</p>
       <h2>Phone cameras became nearly perfect. Somewhere along the way, taking photos became less exciting.</h2>
-      <p class="why-cycle">Shoot. Check. Delete. Reshoot. Edit. Post.</p>
+      <p class="why-cycle"><span class="wc">Shoot.</span><span class="wa" aria-hidden="true">→</span><span class="wc">Check.</span><span class="wa" aria-hidden="true">→</span><span class="wc">Delete.</span><span class="wa" aria-hidden="true">→</span><span class="wc">Reshoot.</span><span class="wa" aria-hidden="true">→</span><span class="wc">Edit.</span><span class="wa" aria-hidden="true">→</span><span class="wc">Post.</span><span class="wa wl" aria-hidden="true">↺</span></p>
+      <p class="why-count" aria-hidden="true">IMG_0001</p>
       <p class="why-line">Fonder slows that down. Pick a film, trust the frame, and keep living.</p>
     </div>
   </section>
@@ -117,7 +156,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         <p class="kicker">01 · Shoot</p>
         <h2>Pick a film. Then forget about it.</h2>
         <p class="copy-lead">Load the look you want before the moment happens. Set it once. Then shoot.</p>
-        <p>Still mode opens on a recipe, with the white balance and exposure in the corners of the frame. Pick a recipe, or any of 42 films, then set it like a camera: white balance, dynamic range, grain, colour. Still and Roll.</p>
+        <p>Still mode opens on a recipe, with the white balance and exposure in the corners of the frame. Pick a recipe, or any of 40+ films, then set it like a camera: white balance, dynamic range, grain, colour. Still and Roll.</p>
         <p class="modes"><span>Still</span><span>Roll</span></p>
       </div>
       <div class="phone phone-cam" role="img" aria-label="Fonder&#x27;s camera in Still mode on an iPhone: choosing a recipe from the strip, then setting white balance and grain from the controls, the viewfinder changing with each">
@@ -164,11 +203,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
             <div class="cam-controls">
               <div class="cam-actions">
                 <svg class="ci"><use href="#ci-bolt"/></svg>
-                <p class="cam-pill"><span class="pill-on">Still</span><span>Roll</span></p>
                 <svg class="ci"><use href="#ci-menu"/></svg>
               </div>
               <div class="cam-bottom">
                 <div class="cam-recent"><img class="rc-old" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/develop/f05.jpg" width="240" height="160" alt="" aria-hidden="true"><noscript><img class="rc-old" src="/img/home/develop/f05.jpg" width="240" height="160" alt="" aria-hidden="true"></noscript><img class="rc-new" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/still/07-grain.jpg" width="600" height="900" alt="" aria-hidden="true"><noscript><img class="rc-new" src="/img/home/still/07-grain.jpg" width="600" height="900" alt="" aria-hidden="true"></noscript></div>
+                <svg class="cam-dial" viewBox="-80 -80 160 160">
+                  <circle class="dial-ticks" r="45.5" pathLength="60" transform="rotate(-90)"/>
+                  <path class="dial-notch" d="M-4 -77H4L0 -71Z"/>
+                  <text transform="rotate(-72)" y="-57" opacity=".93">HALF</text>
+                  <text transform="rotate(-36)" y="-57">BKT</text>
+                  <text class="dial-on" y="-57">Still</text>
+                  <text transform="rotate(36)" y="-57">Roll</text>
+                </svg>
                 <i class="cam-shutter"></i>
                 <div class="cam-can"><i class="can-body can-1"></i><i class="can-body can-2"></i><i class="can-body can-3"></i><i class="can-body can-4"></i></div>
               </div>
@@ -277,38 +323,58 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         <p>Load 12, 24 or 36 exposures. Take the picture and move on. No deleting the bad ones. No taking twelve versions of the good ones. Finish your roll. Then see what you got.</p>
       </div>
       <div class="roll-visual" aria-hidden="true">
-        <p class="roll-count"><span class="roll-num">01</span><span class="roll-cap">exposures left</span></p>
-        <p class="roll-develop">Develop</p>
+        <div class="roll-stage">
+          <div class="roll-glow"></div>
+          <div class="roll-tank"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <img class="roll-back" src="/img/home/roll/camera-back-open.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-leader"></div>
+          <img class="roll-canister" src="/img/films/amber-neg.webp" width="320" height="320" alt="" aria-hidden="true" loading="lazy" decoding="async" data-film="amber-neg">
+          <img class="roll-door" src="/img/home/roll/camera-back-closed.webp" width="725" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="roll-tank roll-tank-front"><img src="/img/home/roll/tank.webp" width="466" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="roll-tank roll-tank-lid"><img src="/img/home/roll/tank-lid.webp" width="760" height="640" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="roll-meta">
+          <p class="roll-count"><span class="roll-num is-amber">36</span><span class="roll-of">/ 36</span><span class="roll-last">Last frame</span></p>
+          <p class="roll-develop">Develop</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="ch3" class="chapter ch-prints" data-chapter="ch3_prints">
     <div class="pin">
+      <div class="prints-dark" aria-hidden="true"></div>
       <div class="copy">
         <p class="kicker">03 · Prints</p>
         <h2>Two rolls, one afternoon.</h2>
         <p class="copy-lead">Nothing important happened. That’s why you’ll be glad you photographed it.</p>
         <p>Load a roll, shoot it blind, then develop it all at once — with a border and a date stamp if you like.</p>
       </div>
-      <div class="envelope" aria-hidden="true"></div>
-      <ul class="fan"><li class="print-card" style="--i:0"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/01.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/01.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:1"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/02.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/02.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:2"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/03.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/03.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:3"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/04.jpg" width="900" height="600" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/04.jpg" width="900" height="600" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li><li class="print-card" style="--i:4"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/05.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/05.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li><li class="print-card" style="--i:5"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/06.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/06.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li></ul>
-      <figure class="contact">
-        <img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/contact.jpg" width="1600" height="1100" alt="A contact sheet of a developed roll">
-        <noscript><img src="/img/home/contact.jpg" width="1600" height="1100" alt="A contact sheet of a developed roll"></noscript>
-        <figcaption>A developed roll, straight from Film Roll.</figcaption>
-      </figure>
+      <div class="prints-stage">
+        <div class="strips" aria-hidden="true"><div class="strip"><span class="clip"></span><span class="edge">FONDER DUSK</span><span class="sframe" data-i="0"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/01.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/01.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/01.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/01.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript></span></span><span class="sframe" data-i="1"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/02.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/02.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/02.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/02.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript></span></span><span class="sframe" data-i="2"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/03.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/03.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/03.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/03.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript></span></span><span class="safe"></span></div><div class="strip"><span class="clip"></span><span class="edge">FONDER TOFFEE NEG</span><span class="sframe" data-i="3"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/04.jpg" width="900" height="600" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/04.jpg" width="900" height="600" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/04.jpg" width="900" height="600" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/04.jpg" width="900" height="600" alt="" aria-hidden="true"></noscript></span></span><span class="sframe" data-i="4"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/05.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/05.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/05.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/05.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript></span></span><span class="sframe" data-i="5"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/06.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/06.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript><span class="sneg"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/06.jpg" width="900" height="675" alt="" aria-hidden="true"><noscript><img src="/img/home/prints/06.jpg" width="900" height="675" alt="" aria-hidden="true"></noscript></span></span><span class="safe"></span></div></div>
+        <ul class="fan"><li class="print-card" style="--i:0"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/01.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/01.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:1"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/02.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/02.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:2"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/03.jpg" width="900" height="675" alt="A print from a Dusk roll"><noscript><img src="/img/home/prints/03.jpg" width="900" height="675" alt="A print from a Dusk roll"></noscript><span class="pencil">Dusk</span></li><li class="print-card" style="--i:3"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/04.jpg" width="900" height="600" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/04.jpg" width="900" height="600" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li><li class="print-card" style="--i:4"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/05.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/05.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li><li class="print-card" style="--i:5"><img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/prints/06.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"><noscript><img src="/img/home/prints/06.jpg" width="900" height="675" alt="A print from a Toffee Neg roll"></noscript><span class="pencil">Toffee Neg</span></li></ul>
+      </div>
     </div>
+    <figure class="contact">
+      <img hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/home/contact.jpg" width="1600" height="1100" alt="A contact sheet of a developed roll">
+      <noscript><img src="/img/home/contact.jpg" width="1600" height="1100" alt="A contact sheet of a developed roll"></noscript>
+      <figcaption>A developed roll, straight from Film Roll.</figcaption>
+    </figure>
   </section>
 
   <section id="ch3b" class="chapter ch-recipes-teaser" data-chapter="ch3b_recipes">
     <div class="pin">
-      <p class="kicker">The recipes</p>
-      <h2>What a recipe is</h2>
-      <p class="rteaser-body">A film character plus the darkroom decisions around it. Every recipe Fonder ships, taken apart on one frame — and one scene developed through them all.</p>
-      <ul class="rteaser-lines"><li><span class="rt-occ">For nothing special.</span><span class="rt-name">Ordinary Day 200</span></li><li><span class="rt-occ">For days you&#x27;ll miss in December.</span><span class="rt-name">Summer Chrome</span></li><li><span class="rt-occ">For staying out too late.</span><span class="rt-name">Neon Night</span></li></ul>
-      <p class="swatch-line" aria-hidden="true"><i style="background:#30393c"></i><i style="background:#ad5545"></i><i style="background:#d9a074"></i><i style="background:#5d7d3c"></i><i style="background:#5f88c6"></i><i style="background:#e4d4c8"></i></p>
-      <a class="btn" href="/recipes/">Browse the recipes</a>
+      <div class="rteaser-copy">
+        <p class="kicker">The recipes</p>
+        <h2>What a recipe is</h2>
+        <p class="rteaser-body">A film character plus the darkroom decisions around it. Every recipe Fonder ships, taken apart on one frame — and one scene developed through them all.</p>
+      </div>
+      <figure class="rteaser-compare"><div class="compare" style="aspect-ratio:1080/720"><img class="compare-before" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/recipes/scene/no-look-1080.jpg" width="1080" height="720" alt="" aria-hidden="true"><noscript><img class="compare-before" src="/img/recipes/scene/no-look-1080.jpg" width="1080" height="720" alt="" aria-hidden="true"></noscript><img class="compare-after" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/img/recipes/scene/shoebox-1080.jpg" width="1080" height="720" alt="Compare the frame with no recipe and with Shoebox 400"><noscript><img class="compare-after" src="/img/recipes/scene/shoebox-1080.jpg" width="1080" height="720" alt="Compare the frame with no recipe and with Shoebox 400"></noscript><label class="compare-label"><span class="sr-only">Compare the frame with no recipe and with Shoebox 400</span><input type="range" min="0" max="100" value="50" aria-label="Compare the frame with no recipe and with Shoebox 400"></label><span class="compare-tag before">No recipe</span><span class="compare-tag after">Shoebox 400</span></div><figcaption><a href="/recipes/shoebox/">Shoebox 400</a> <span>For photos that should look found.</span></figcaption></figure>
+      <div class="rteaser-more">
+        <ul class="rteaser-lines"><li><span class="rt-occ">For nothing special.</span><span class="rt-name">Ordinary Day 200</span></li><li><span class="rt-occ">For days you&#x27;ll miss in December.</span><span class="rt-name">Summer Chrome</span></li><li><span class="rt-occ">For staying out too late.</span><span class="rt-name">Neon Night</span></li></ul>
+        <p class="rteaser-links"><a class="btn" href="/recipes/">Browse the recipes</a>
+          <a class="rteaser-shelf" href="/films/">Or browse them by film, on the film shelf →</a></p>
+      </div>
     </div>
   </section>
 
@@ -317,18 +383,21 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
       <p class="kicker">The diary</p>
       <h2>Building Fonder in public</h2>
       <p class="rteaser-body">Notes from making the films, breaking things, fixing them, and trying to make an iPhone feel a little more like a camera again.</p>
-      <ul class="diary-cards"><li><a href="/diary/#2026-11-26-fonder-is-out"><span class="dc-date">26 November 2026</span><span class="dc-title">Fonder is out</span></a></li><li><a href="/diary/#2026-11-20-twelve-richer-recipes"><span class="dc-date">20 November 2026</span><span class="dc-title">Twelve recipes with more weight</span></a></li><li><a href="/diary/#2026-11-19-mode-dial"><span class="dc-date">19 November 2026</span><span class="dc-title">A mode dial round the shutter</span></a></li></ul>
+      <ul class="diary-cards"><li><a href="/diary/#2026-12-18-three-weeks-nine-updates"><span class="dc-date">18 December 2026</span><span class="dc-title">Three weeks, nine updates</span><span class="dc-excerpt">Fonder 1.0 came out on 26 November.</span></a></li><li><a href="/diary/#2026-11-26-fonder-is-out"><span class="dc-date">26 November 2026</span><span class="dc-title">Fonder is out</span><span class="dc-excerpt">Fonder 1.0 is on the App Store.</span></a></li><li><a href="/diary/#2026-11-20-twelve-richer-recipes"><span class="dc-date">20 November 2026</span><span class="dc-title">Twelve recipes with more weight</span><span class="dc-excerpt">I felt the recipes looked a bit pale.</span></a></li></ul>
       <a class="btn" href="/diary/">Read the development diary →</a>
     </div>
   </section>
 
   <section id="ch4" class="chapter ch-ticket" data-chapter="ch4_ticket">
     <div class="pin">
-      <div class="printer" aria-hidden="true"></div>
+      <div class="printer" aria-hidden="true"><span class="printer-led"></span></div>
       <div class="slot">
       <article class="ticket">
+        <p class="ticket-lab">Fonder Photo Lab</p>
         <p class="kicker">04 · Your roll is ready</p>
-        <p class="ticket-no">No. 0001</p>
+        <p class="ticket-no"><span>Roll No. <b class="roll-no">0001</b></span><time class="roll-when"></time></p>
+        <ul class="ticket-lines"><li><span>Dusk</span><span>3 prints</span></li><li><span>Toffee Neg</span><span>3 prints</span></li><li class="ticket-total"><span>Total</span><span>6 prints</span></li></ul>
+        <p class="ticket-line">A film camera for iPhone. Free to download.</p>
         <div class="action" data-stage="appstore"><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-home&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Download on the App Store"></a></div>
       </article>
       </div>

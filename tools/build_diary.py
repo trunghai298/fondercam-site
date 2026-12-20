@@ -197,14 +197,14 @@ PAGE_EN = {
 # Chrome that never came from the diary export: nav labels, the language toggle and the
 # consent banner, following the homepage's own strings for each language.
 CHROME = {
-    "en": {"nav_diary": "Diary", "nav_privacy": "Privacy", "nav_terms": "Terms",
+    "en": {"nav_diary": "Diary", "nav_films": "Films", "films_href": "/films/", "nav_recipes": "Recipes", "recipes_href": "/recipes/", "nav_reel": "Reel", "nav_privacy": "Privacy", "nav_terms": "Terms",
            "toggle_label": "Tiếng Việt", "toggle_href": "/vi/diary/", "toggle_lang": "vi",
-           "home_href": "/",
+           "home_href": "/", "privacy_href": "/privacy/",
            "consent_text": "This site uses Google Analytics to count visits. OK?",
            "consent_ok": "OK", "consent_no": "No thanks"},
-    "vi": {"nav_diary": "Nhật ký", "nav_privacy": "Quyền riêng tư", "nav_terms": "Điều khoản",
+    "vi": {"nav_diary": "Nhật ký", "nav_films": "Film", "films_href": "/vi/films/", "nav_recipes": "Công thức", "recipes_href": "/vi/recipes/", "nav_reel": "Reel", "nav_privacy": "Quyền riêng tư", "nav_terms": "Điều khoản",
            "toggle_label": "English", "toggle_href": "/diary/", "toggle_lang": "en",
-           "home_href": "/vi/",
+           "home_href": "/vi/", "privacy_href": "/vi/privacy/",
            "consent_text": "Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?",
            "consent_ok": "Đồng ý", "consent_no": "Không"},
 }
@@ -265,14 +265,14 @@ def render(chapters, entries, lang, vi):
 {APP_BANNER_HEAD}
 <link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>{vn_preload}
-<link rel="stylesheet" href="/diary/diary.css">
+<link rel="stylesheet" href="/diary/diary.css?v=3">
 <script defer src="/home/consent.js"></script>
 </head>
 <body>
 {app_banner_html(banner_strings(lang))}
 <header class="site-nav">
-  <a class="brand" href="{ch["home_href"]}"><img src="/icon.png" width="28" height="28" alt="" aria-hidden="true">Fonder</a>
-  <nav><a href="{self_href}" aria-current="page">{html.escape(ch["nav_diary"])}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}">{html.escape(ch["toggle_label"])}</a></nav>
+  <a class="brand" href="{ch["home_href"]}"><img src="/icon.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="{ch["recipes_href"]}">{html.escape(ch["nav_recipes"])}</a><a href="{ch["films_href"]}">{html.escape(ch["nav_films"])}</a><a href="{self_href}" aria-current="page">{html.escape(ch["nav_diary"])}</a><a class="nav-reel" href="/reel/">{html.escape(ch["nav_reel"])}</a><a href="{ch["toggle_href"]}" hreflang="{ch["toggle_lang"]}" lang="{ch["toggle_lang"]}"><span class="lang-long">{html.escape(ch["toggle_label"])}</span><span class="lang-short" aria-hidden="true">{ch["toggle_lang"].upper()}</span></a></nav>
 </header>
 <main>
   <header class="intro-head">
@@ -300,7 +300,7 @@ def render(chapters, entries, lang, vi):
 </main>
 <footer class="site-footer">
   <p>{html.escape(p("page.footer"))}</p>
-  <nav><a href="{self_href}">{html.escape(ch["nav_diary"])}</a><a href="/privacy/">{html.escape(ch["nav_privacy"])}</a><a href="/terms/">{html.escape(ch["nav_terms"])}</a></nav>
+  <nav><a href="{self_href}">{html.escape(ch["nav_diary"])}</a><a href="{ch["privacy_href"]}">{html.escape(ch["nav_privacy"])}</a><a href="/terms/">{html.escape(ch["nav_terms"])}</a></nav>
 </footer>
 <div class="consent-bar" hidden>
   <p>{html.escape(ch["consent_text"])}</p>

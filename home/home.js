@@ -4,7 +4,7 @@
   window.FonderHome = Home;
 
   const noop = () => {};
-  Home.chapters = { load: noop, shoot: noop, develop: noop, roll: noop, prints: noop, ticket: noop };
+  Home.chapters = { load: noop, why: noop, shoot: noop, develop: noop, roll: noop, prints: noop, diary: noop, ticket: noop };
   // Replaced with real players once the sound toggle wires up (only when motion is on); until
   // then, and always when sound is off, these are safe no-ops.
   Home.playAdvance = noop;
@@ -68,13 +68,80 @@
     bar.querySelector('.lang-bar-yes').addEventListener('click', remember);
   });
 
+  // With the 3D hero (html.hero3d, set in the head; home/hero3d.js), the pin is longer and drives
+  // the scene through Home.hero3d.scroll(); the canister and leader tweens are its job. If the 3D
+  // cannot run, heroFallback() puts the poster and the leader in their end states and the pin stays.
+  Home.heroT = 0;
+  Home.heroFallback = () => {
+    const root = document.documentElement;
+    root.classList.remove('hero3d', 'hero3d-on');
+    if (window.gsap) window.gsap.set('#ch0 .canister', { x: 0, rotation: 0 });
+    if (window.gsap) window.gsap.set('#ch0 .leader', { scaleX: 1 });
+    const board = document.querySelector('#ch0 .board');
+    if (board) board.style.opacity = '';
+    // The pin's reserved space shrinks with the class; let the triggers below re-measure.
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+
+  // The hero pins just under the sticky nav (and the notch), not under it at the very top, so the kicker stays in view.
+  const navBottom = () => {
+    const nav = document.querySelector('.site-nav');
+    return nav ? (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight : 0;
+  };
+  const underNav = () => `top ${navBottom()}px`;
+
   Home.chapters.load = (gsap) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch0', start: 'top top', end: '+=45%', scrub: 0.6, pin: '#ch0 .pin' } });
-    // The canister rolls in on load (a short intro, not scroll-bound), then the scroll pulls the leader.
-    gsap.to('#ch0 .canister', { x: 0, rotation: 0, duration: 1.4, ease: 'power3.out', delay: 0.2 });
-    tl.to('#ch0 .leader', { scaleX: 1, ease: 'none', duration: 1 })
-      .to('#ch0 .hint', { opacity: 0, duration: 0.3 }, 0)
-      .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.6 }, 0.5);
+    if (document.documentElement.classList.contains('hero3d')) {
+      // The scene follows the timeline's own progress, read again after every refresh: a refresh (the
+      // App Store bar, late layout) re-renders the timeline, and a tweened value can be left at 0.
+      const push = (t) => { Home.heroT = t; if (Home.hero3d) Home.hero3d.scroll(t); };
+      // The first 22% pulls the canister out of the board; then strip, print and develop as before.
+      const tl = gsap.timeline({
+        onUpdate: () => push(tl.progress()),
+        scrollTrigger: { trigger: '#ch0', start: underNav, invalidateOnRefresh: true, end: '+=180%', scrub: 0.6, pin: '#ch0 .pin',
+          onRefresh: () => requestAnimationFrame(() => push(tl.progress())) },
+      });
+      tl.to({}, { duration: 1 }, 0)                      // the timeline is 1 long: its progress is the scene's
+        .to('#ch0 .hint', { opacity: 0, duration: 0.15 }, 0)
+        .to('#ch0 h1, #ch0 .lead', { y: -40, opacity: 0.2, duration: 0.23 }, 0.53);
+      return;
+    }
+    // Without the 3D the board is a still picture: nothing to pin or play.
+  };
+
+  Home.chapters.why = (gsap) => {
+    // Why Fonder, pinned. Units 0–7: the phone loop goes round three times, each word lighting in
+    // turn and each lap faster, while the camera roll's file counter races up. 7–8: the loop stops
+    // on its first word (shoot), the rest dim, and the counter turns into a film counter, frame 1
+    // of 36. 7.6–9: Fonder's line comes up. The words' colours are read from the page's CSS.
+    const words = gsap.utils.toArray('#ch0b .wc');
+    const arrows = gsap.utils.toArray('#ch0b .wa');
+    const count = document.querySelector('#ch0b .why-count');
+    if (!words.length || !count) return;
+    const css = getComputedStyle(words[0]);
+    const dim = css.color;
+    const lit = getComputedStyle(document.querySelector('#ch0b')).getPropertyValue('--accent').trim() || '#e1ad66';
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch0b', start: 'top top', end: '+=140%', scrub: 0.5, pin: '#ch0b .pin' },
+    });
+    const laps = 3, steps = laps * words.length;
+    let t = 0;
+    for (let k = 0; k < steps; k++) {
+      const d = 0.62 - (0.46 * k) / (steps - 1);   // each step shorter: the loop speeds up
+      const w = words[k % words.length];
+      tl.to(w, { color: lit, duration: d * 0.35 }, t).to(w, { color: dim, duration: d * 0.65 }, t + d * 0.35);
+      t += d;
+    }
+    const shots = { n: 1 };
+    const pad = (n) => String(Math.round(n)).padStart(4, '0');
+    tl.fromTo(shots, { n: 1 }, { n: 248, duration: t, ease: 'power2.in',
+      onUpdate: () => { count.textContent = 'IMG_' + pad(shots.n); count.classList.remove('film'); } }, 0)
+      .set(count, { textContent: '01 / 36', className: 'why-count film' }, t + 0.2)
+      .to(words[0], { color: lit, duration: 0.4 }, t + 0.1)
+      .to(words.slice(1).concat(arrows), { opacity: 0.22, duration: 0.6 }, t + 0.1)
+      .fromTo('#ch0b .why-line', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, t + 0.6)
+      .to({}, { duration: 0.6 }, t + 1.6);
   };
 
   Home.chapters.shoot = (gsap) => {
@@ -196,6 +263,7 @@
   };
 
   Home.chapters.develop = (gsap) => {
+    const wide = matchMedia('(min-width:900px)').matches;
     // Fonder's Developing screen on the phone. Timeline units: 0–10 develops the roll (the
     // percentage, the stage bar and the frames, one by one), 10–10.6 swaps to the Developed
     // screen, and the rest holds it. Only opacity and transforms are tweened; the counters are
@@ -223,7 +291,10 @@
       fillTpl(footLine, n);
     };
     tl = gsap.timeline({
-      scrollTrigger: { trigger: '#ch2 .phone', start: 'center center', end: '+=120%', scrub: 0.6, pin: '#ch2 .pin' },
+      // Wide screens pin the whole section just under the nav (home.css sizes it to fit there); narrow
+      // ones pin with the phone's top under the nav, the comparison below it (sized to fit on most phones).
+      scrollTrigger: { trigger: wide ? '#ch2 .pin' : '#ch2 .phone', start: wide ? underNav : () => `top ${navBottom() + 12}px`,
+        invalidateOnRefresh: true, end: '+=120%', scrub: 0.6, pin: '#ch2 .pin' },
       onUpdate: update,
     });
     tl.to('#ch2 .app-bar-fill', { scaleX: 1, duration: DEV, ease: 'none' }, 0);
@@ -250,44 +321,173 @@
   };
 
   Home.chapters.roll = (gsap) => {
-    // The Film Roll counter, counting down as the section passes — text only, no pin.
-    // Timeline units 0–5 step through STEPS (one unit each), 5–6 is the Develop moment.
-    // Without motion the section simply shows its end state: 01 left, Develop lit.
-    const num = document.querySelector('#ch2b .roll-num');
+    // Film Roll, pinned: the app's loading and developing (Roll/RollLoading, Roll/DarkroomScene).
+    // Timeline units: 0–1.5 the canister drops into the camera back's chamber, turning to face out;
+    // 1.5–2.4 its leader is drawn across the gate; 2.4–3.2 the door swings shut; 3.2–6.2 the counter
+    // runs to 36 as the app's does beside the canister (amber for the last three frames, a small
+    // swell on each, LAST FRAME on 35); 6.2–6.9 the safelight comes on and the camera gives way to
+    // the steel tank; 6.5–8.1 the canister stands beside it, is carried over the opening and lowered
+    // in behind the front wall; 8.0–8.4 the lid goes on; 8.5–9.5 two inversions, lifted, turned over
+    // about the tank's middle and back (DarkroomTimeline.tank(inversion:)); 9.6 Develop lights.
+    // The flat canister is what moves; roll3d.js lays the 3D one over it and turns it by Home.roll.spin.
+    // Without motion the section shows the roll loaded, 36 of 36, Develop lit.
+    const stage = document.querySelector('#ch2b .roll-stage');
+    const count = document.querySelector('#ch2b .roll-count');
+    const num = count.querySelector('.roll-num');
     const develop = document.querySelector('#ch2b .roll-develop');
-    const STEPS = [24, 17, 8, 3, 1];
+    const can = stage.querySelector('.roll-canister');
+    const leader = stage.querySelector('.roll-leader');
+    const door = stage.querySelector('.roll-door');
+    const camera = stage.querySelectorAll('.roll-back, .roll-door, .roll-leader');
+    const tanks = stage.querySelectorAll('.roll-tank');
+    const front = stage.querySelector('.roll-tank-front');
+    const lid = stage.querySelector('.roll-tank-lid');
+    const glow = stage.querySelector('.roll-glow');
+    const roll = Home.roll = { spin: -Math.PI * 2 };
+    const EXPOSURES = 36;
+    const STEPS = [1, 12, 24, 33, 34, 35, 36];
+    const COUNT_AT = 3.2, COUNT_FOR = 3, DEVELOP_AT = 9.6;
     let tl = null;
     let shown = '';
     const update = () => {
       if (!tl) return;
       const t = tl.time();
-      const v = STEPS[Math.min(STEPS.length - 1, Math.max(0, Math.floor(t)))];
+      const v = t < COUNT_AT ? 0
+        : STEPS[Math.min(STEPS.length - 1, Math.floor((t - COUNT_AT) / (COUNT_FOR / STEPS.length)))];
+      const remaining = EXPOSURES - v;
+      const amber = v > 0 && remaining <= 3;
       const s = String(v).padStart(2, '0');
-      if (s !== shown) { shown = s; num.textContent = s; }
-      num.classList.toggle('is-low', v <= 3);         // the last frames pulse, like the app
-      develop.classList.toggle('is-on', t >= 5);
+      if (s !== shown) {
+        const first = shown === '';
+        shown = s;
+        num.textContent = s;
+        if (amber && !first && num.animate) num.animate([{ scale: 1 }, { scale: 1.14 }, { scale: 1 }], { duration: 440, easing: 'ease-out' });
+      }
+      num.classList.toggle('is-amber', amber);
+      count.classList.toggle('is-last', remaining === 1);
+      develop.classList.toggle('is-on', t >= DEVELOP_AT);
     };
     tl = gsap.timeline({
-      scrollTrigger: { trigger: '#ch2b .roll-visual', start: 'top 85%', end: 'top 25%', scrub: 0.6 },
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch2b', start: 'top top', end: '+=240%', scrub: 0.6, pin: '#ch2b .pin' },
       onUpdate: update,
     });
-    tl.to({}, { duration: 6 });
+    // Positions in % of the stage (725 x 600): the chamber, beside the tank, over its opening, inside.
+    const AT = {
+      above: { left: '.83%', top: '-24%', width: '29.17%' },
+      chamber: { left: '.83%', top: '38.04%', width: '29.17%' },
+      beside: { left: '7%', top: '35.86%', width: '31.8%' },
+      over: { left: '37.8%', top: '13.5%', width: '24.4%' },
+      inside: { left: '37.8%', top: '47%', width: '24.4%' },
+    };
+    tl.set(can, { ...AT.above, opacity: 0 }, 0)
+      .set(leader, { width: '0%' }, 0)
+      .set(door, { opacity: 1, rotationY: -112, transformPerspective: 1400 }, 0)
+      .set(tanks, { opacity: 0, y: 30, rotation: 0 }, 0)
+      .set(roll, { spin: -Math.PI * 2 }, 0)
+      // Load: the canister drops into the chamber, turning to face out.
+      .to(can, { opacity: 1, duration: 0.4 }, 0)
+      .to(can, { ...AT.chamber, duration: 1.5, ease: 'power2.out' }, 0)
+      .to(roll, { spin: 0, duration: 1.5, ease: 'power2.out' }, 0)
+      .to(leader, { width: '57.5%', duration: 0.9, ease: 'power1.inOut' }, 1.5)
+      .to(door, { rotationY: 0, duration: 0.8, ease: 'power2.in' }, 2.4)
+      .set(can, { opacity: 0 }, 3.2)
+      // The darkroom: the camera goes, the tank comes up under the safelight.
+      .to(camera, { opacity: 0, xPercent: -6, duration: 0.7, ease: 'power1.in' }, 6.2)
+      .to(glow, { opacity: 1, duration: 0.7 }, 6.2)
+      .to([tanks[0], lid], { opacity: (i) => (i ? 0 : 1), y: 0, duration: 0.6, ease: 'power2.out' }, 6.3)
+      .set(front, { opacity: 0, y: 0 }, 6.3)
+      .set(roll, { spin: -Math.PI }, 6.5)
+      .set(can, { ...AT.beside }, 6.5)
+      .to(can, { opacity: 1, duration: 0.3 }, 6.5)
+      .to(can, { ...AT.over, duration: 0.8, ease: 'power1.inOut' }, 6.8)
+      .to(roll, { spin: 0, duration: 0.8, ease: 'power1.inOut' }, 6.8)
+      .set(front, { opacity: 1 }, 7.6)
+      .to(can, { ...AT.inside, duration: 0.5, ease: 'power1.in' }, 7.6)
+      .set(can, { opacity: 0 }, 8.1)
+      .fromTo(lid, { opacity: 0, yPercent: -25 }, { opacity: 1, yPercent: 0, duration: 0.4, ease: 'power2.in', immediateRender: false }, 8.0);
+    // Two inversions: lifted, turned over about the tank's middle and back, set down.
+    for (const at of [8.5, 9.0]) {
+      tl.to(tanks, { y: -10, duration: 0.05 }, at)
+        .to(tanks, { rotation: 180, duration: 0.2, ease: 'sine.inOut' }, at + 0.05)
+        .to(tanks, { rotation: 0, duration: 0.2, ease: 'sine.inOut' }, at + 0.25)
+        .to(tanks, { y: 0, duration: 0.05 }, at + 0.45);
+    }
+    tl.to({}, { duration: 0.4 }, DEVELOP_AT);
     update();
   };
 
   Home.chapters.prints = (gsap) => {
+    // Prints, pinned. Timeline units: 0–1 the two strips are hung up under the safelight; 1.2–4.8
+    // their frames come up one by one, negative to positive; 5.2–6.2 the lights come on (the dark
+    // room fades, the copy turns back to paper ink, the red goes off the strips); 6.4–8.9 each frame
+    // lifts off its strip, turning upright, and lands as its print in the fan; 7.4–8.9 each strip is
+    // taken down once its frames are off. A print flies from where its frame hangs: both are measured by layout
+    // offsets inside the stage (transforms ignored), again on every refresh.
+    const sec = document.querySelector('#ch3');
+    const stage = sec.querySelector('.prints-stage');
+    const strips = gsap.utils.toArray('#ch3 .strip');
+    const frames = gsap.utils.toArray('#ch3 .sframe');
     const cards = gsap.utils.toArray('#ch3 .print-card');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ch3', start: 'top top', end: '+=100%', scrub: 0.6, pin: '#ch3 .pin' } });
-    // The envelope slides away and the prints fan out from a stack.
-    tl.from(cards, { y: 160, rotation: 0, opacity: 0, stagger: 0.12, duration: 0.5, ease: 'power2.out' })
-      .to('#ch3 .envelope', { yPercent: 100, duration: 0.4 }, 0)
-      .from('#ch3 .contact', { y: 60, opacity: 0, duration: 0.4 }, '>-0.1');
+    const negs = frames.map((f) => f.querySelector('.sneg'));
+    const byIndex = (i) => frames.find((f) => Number(f.dataset.i) === i);
+    const pos = (el) => {
+      let x = 0, y = 0;
+      for (let e = el; e && e !== stage; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    // Where card i starts: centred on its frame, scaled so its picture's long side matches the frame's,
+    // and turned a quarter as the frame lies along the strip.
+    const from = (i) => {
+      const f = pos(byIndex(i)), c = pos(cards[i]);
+      const s = f.h / Math.max(1, c.w - 16);
+      return { x: f.x + f.w / 2 - (c.x + c.w / 2), y: f.y + f.h / 2 - (c.y + c.h / 2), scale: s };
+    };
+    const tilt = (i) => (i - 2.5) * 1.6;
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#ch3', start: 'top top', end: '+=200%', scrub: 0.6, pin: '#ch3 .pin', invalidateOnRefresh: true },
+    });
+    tl.fromTo(sec, { '--ink': '#f3efe8', '--muted': '#cdbfb0' }, { '--ink': '#f3efe8', '--muted': '#cdbfb0', duration: 0.01 }, 0)
+      .fromTo(strips, { yPercent: -18, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.out' }, 0)
+      .set(cards, { opacity: 0 }, 0)
+      .set(negs, { opacity: 1 }, 0);
+    // The frames come up, Dusk's roll first, then Toffee Neg's.
+    frames.forEach((f, k) => tl.to(f.querySelector('.sneg'), { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 1.2 + k * 0.6));
+    // Lights on.
+    tl.to('#ch3 .prints-dark', { opacity: 0, duration: 1 }, 5.2)
+      .to(sec, { '--ink': '#1f1a14', '--muted': '#5d5246', duration: 1 }, 5.2)
+      .to('#ch3 .strip .safe', { opacity: 0, duration: 1 }, 5.2);
+    // Each frame lifts off as its print.
+    cards.forEach((card, i) => {
+      const at = 6.4 + i * 0.3;
+      tl.fromTo(card, { x: () => from(i).x, y: () => from(i).y, scale: () => from(i).scale, rotation: 90, opacity: 0 },
+        { x: 0, y: 0, scale: 1, rotation: tilt(i), opacity: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, at)
+        .to(byIndex(i), { opacity: 0, duration: 0.25 }, at);
+    });
+    tl.to(strips, { yPercent: -12, opacity: 0, duration: 0.8, stagger: 0.7, ease: 'power1.in' }, 7.4)
+      .to({}, { duration: 0.8 }, 9.2);
+  };
+
+  Home.chapters.diary = (gsap) => {
+    // The diary's pages are taped up one by one as the section comes in: each drops a little,
+    // turned further, and settles at its own tilt (the CSS --tilt). Not pinned; scrubbed.
+    const cards = gsap.utils.toArray('#ch3c .diary-cards li');   // the li, so the a's own tilt and hover stay CSS's
+    if (!cards.length) return;
+    gsap.from(cards, {
+      y: -36, opacity: 0, rotation: (i) => [-7, 6, -4][i % 3], stagger: 0.25, ease: 'power2.out',
+      scrollTrigger: { trigger: '#ch3c .diary-cards', start: 'top 92%', end: 'top 45%', scrub: 0.5 },
+    });
   };
 
   Home.chapters.ticket = (gsap) => {
-    // The ticket feeds out from under the printer, gliding with the scroll.
-    gsap.timeline({ scrollTrigger: { trigger: '#ch4', start: 'top 85%', end: 'bottom bottom', scrub: 1 } })
-      .to('#ch4 .ticket', { yPercent: 0, y: 0, duration: 1, ease: 'power1.out' });
+    // The ticket feeds out from under the printer in short steps, like a lab's receipt printer,
+    // with the scroll; the printer's light is on while it moves.
+    const printer = document.querySelector('#ch4 .printer');
+    let idle = 0;
+    gsap.timeline({ scrollTrigger: { trigger: '#ch4', start: 'top 85%', end: 'bottom bottom', scrub: 0.4 },
+      onUpdate: () => { printer.classList.add('feeding'); clearTimeout(idle); idle = setTimeout(() => printer.classList.remove('feeding'), 220); } })
+      .to('#ch4 .ticket', { yPercent: 0, y: 0, duration: 1, ease: 'steps(16)' });
   };
 
   // Chapter images load as their chapter approaches — independent of motion/Reduce Motion,
@@ -330,6 +530,24 @@
 
   document.addEventListener('DOMContentLoaded', start);
 
+  // The closing ticket is this visitor's own roll: a number kept from their first visit, and the
+  // time they reached it. Without script it reads No. 0001 and no time.
+  document.addEventListener('DOMContentLoaded', () => {
+    const no = document.querySelector('#ch4 .roll-no'), when = document.querySelector('#ch4 .roll-when');
+    if (!no) return;
+    let n = '';
+    try { n = localStorage.getItem('fonder-roll-no') || ''; } catch (e) { /* storage blocked: a new number each visit */ }
+    if (!/^\d{4}$/.test(n)) {
+      n = String(1000 + Math.floor(Math.random() * 9000));
+      try { localStorage.setItem('fonder-roll-no', n); } catch (e) {}
+    }
+    no.textContent = n;
+    // Printed the way a lab's machine stamps it, the same in every language: 2026-12-18 21:47.
+    const d = new Date(), z = (v) => String(v).padStart(2, '0');
+    when.dateTime = d.toISOString();
+    when.textContent = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  });
+
   // Sound toggle: only offered once motion (and start()) has run, so it must be registered after start().
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.querySelector('.sound-toggle');
@@ -351,12 +569,13 @@
 
   // The slider works with or without motion: it only sets a CSS variable.
   document.addEventListener('DOMContentLoaded', () => {
-    const box = document.querySelector('.compare');
-    const input = box && box.querySelector('input');
-    if (!input) return;
-    const set = () => box.style.setProperty('--split', `${input.value}%`);
-    input.addEventListener('input', set);
-    set();
+    for (const box of document.querySelectorAll('.compare')) {
+      const input = box.querySelector('input');
+      if (!input) continue;
+      const set = () => box.style.setProperty('--split', `${input.value}%`);
+      input.addEventListener('input', set);
+      set();
+    }
   });
 
   if (location.search.includes('probe=overflow')) {

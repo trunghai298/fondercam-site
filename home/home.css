@@ -48,6 +48,14 @@ a{color:var(--accent);text-underline-offset:3px}
 /* Narrow phones: the Vietnamese labels are longer, so the nav tightens rather than breaking a label in two. */
 @media (max-width:400px){ .site-nav nav{gap:12px} }
 @media (max-width:380px){ .site-nav{padding-inline:12px} .site-nav nav{gap:10px;font-size:13px} .brand{gap:8px} }
+/* Phones: the bar holds the icon, Recipes, Films, Diary and a two-letter language switch. The word
+   "Fonder" and the long language name stay for screen readers; Reel stays in the footer. */
+.lang-short{display:none}
+@media (max-width:600px){
+  .brand-word,.lang-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .lang-short{display:inline}
+  .site-nav .nav-reel{display:none}
+}
 @media (max-width:340px){ .brand{font-size:0;gap:0} }  /* the mark alone; the name stays in the link for screen readers */
 .sound-toggle{display:grid;place-items:center;width:36px;height:36px;padding:0;color:var(--muted);background:none;border:1px solid rgba(255,255,255,.2);border-radius:99px;cursor:pointer}
 .sound-toggle[hidden]{display:grid!important;visibility:hidden}  /* keeps its box until home.js offers it: no nav shift */
@@ -93,10 +101,18 @@ h2{font-size:clamp(34px,7vw,72px);line-height:1}
 .ch-why .pin{justify-items:start;gap:16px;min-height:0;padding:72px 0 64px}
 .ch-why h2{font-size:clamp(26px,4.6vw,44px);max-width:26ch}
 .why-cycle{margin:0;font:500 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.why-cycle{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em .6em}
+.why-cycle .wa{opacity:.45}
+.why-count{display:none}
+/* With motion the section pins and the loop plays (home.js): bigger words, the roll's file counter. */
+html.motion .ch-why .pin{min-height:100svh;align-content:center}
+html.motion .why-cycle{font-size:clamp(14px,2.3vw,26px);margin-top:10px}
+html.motion .why-count{display:block;margin:0;font:500 13px var(--mono);letter-spacing:.22em;color:var(--muted)}
+html.motion .why-count.film{color:var(--accent)}
 .why-line{margin:0;font-size:clamp(18px,2.8vw,24px);max-width:36ch}
 .canister-wrap{position:relative;width:min(40vw,200px)}
 .canister{width:100%;aspect-ratio:1/1;background:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
-.leader{position:absolute;left:80%;top:52%;width:min(44vw,300px);aspect-ratio:8/3;translate:0 -50%;transform-origin:left center;
+.leader{position:absolute;left:85%;top:52%;width:min(44vw,300px);aspect-ratio:8/3;translate:0 -50%;transform-origin:left center;
   background:url(/img/home/film-strip.svg) left center/auto 100% repeat-x;
   -webkit-mask:linear-gradient(90deg,#000 85%,transparent);
   mask:linear-gradient(90deg,#000 85%,transparent)}
@@ -151,17 +167,17 @@ html[lang=vi] .cap-t{text-transform:none}
 .vf-flash{position:absolute;inset:0;background:#fff;opacity:0}
 .cam-controls{position:absolute;left:0;right:0;top:calc(737 * var(--u))}
 .cam-actions{display:flex;align-items:center;justify-content:space-between;height:calc(48 * var(--u));padding:0 calc(38 * var(--u))}
-.cam-pill{position:relative;display:grid;grid-template-columns:repeat(2,1fr);width:calc(180 * var(--u));height:calc(42 * var(--u));align-items:center;text-align:center;
-  border:1px solid var(--c-hair);border-radius:99px;font-size:max(9px,calc(11 * var(--u)));letter-spacing:.16em;color:var(--c-muted);white-space:nowrap}
-html[lang=en] .cam-pill{text-transform:uppercase}
-html[lang=vi] .cam-pill{letter-spacing:.04em}
-.pill-on{color:var(--amber);position:relative}
-.pill-on::before{content:"";position:absolute;left:calc(3 * var(--u));right:calc(1 * var(--u));top:50%;height:calc(34 * var(--u));translate:0 -50%;border:1.5px solid var(--amber);border-radius:99px;
-  background:repeating-linear-gradient(90deg,rgba(225,173,102,.16) 0 1px,transparent 1px calc(3 * var(--u)))}
 .cam-bottom{position:relative;height:calc(90 * var(--u))}
 .cam-recent{position:absolute;left:calc(30 * var(--u));top:calc(21 * var(--u));width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:calc(4 * var(--u));overflow:hidden;background:#2a2826;border:1px solid var(--c-hair)}
 .cam-recent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none}
 .cam-recent .rc-old{opacity:0}
+/* The mode dial round the shutter, at rest on STILL, as the app draws it (ModeDial.swift):
+   a tick every 6° just outside the shutter, the positions every 36°, the amber notch at 12. */
+.cam-dial{position:absolute;left:50%;top:50%;width:calc(160 * var(--u));height:calc(160 * var(--u));translate:-50% -50%;overflow:visible}
+.dial-ticks{fill:none;stroke:var(--c-hair);stroke-width:5;stroke-dasharray:.21 .79;stroke-dashoffset:.105}
+.dial-notch{fill:var(--amber)}
+.cam-dial text{font-size:8px;letter-spacing:1.2px;text-anchor:middle;dominant-baseline:central;fill:var(--c-muted);text-transform:uppercase}
+.cam-dial .dial-on{fill:var(--amber)}
 .cam-shutter{position:absolute;left:50%;top:50%;width:calc(76 * var(--u));height:calc(76 * var(--u));translate:-50% -50%;border-radius:50%;border:2px solid var(--c-text);
   background:radial-gradient(circle,var(--c-text) calc(31 * var(--u)),transparent calc(31 * var(--u) + .5px))}
 .cam-can{position:absolute;right:calc(38 * var(--u));top:calc(16 * var(--u));width:calc(30 * var(--u));height:calc(58 * var(--u));
@@ -311,35 +327,91 @@ html[lang=vi] .cam-pill{letter-spacing:.04em}
 .compare-tag{position:absolute;bottom:10px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:4px}
 .compare-tag.before{left:10px}.compare-tag.after{right:10px}
 
-/* 2b · Film Roll: the roll counter counting down as the section passes, no pin. */
+/* 2b · Film Roll: the app's loading and developing, as the pinned section scrolls by (home.js,
+   roll3d.js). The roll's canister drops into the open camera back and its leader is drawn across
+   the gate; the door swings shut; the counter runs to 36; then, in the safelight, the canister goes
+   into the steel tank, the lid goes on and the tank is turned over twice. The art is the app's own
+   (Resources/Roll), placed with its numbers (RollArtLayout). The stage is 725 x 600: the back
+   (725 x 500) sits 50 down. Without motion it shows the roll loaded, the counter at 36. */
 .ch-roll{--ground:var(--charcoal);--prev-ground:var(--safelight);--accent:var(--amber)}
 .ch-roll .pin{justify-items:start;gap:28px;min-height:0;padding:72px 0 64px}
-@media (min-width:900px){ .ch-roll .pin{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center} }
-.roll-visual{display:grid;gap:14px;justify-items:start}
-@media (min-width:900px){ .roll-visual{justify-self:center} }
-.roll-count{display:flex;align-items:baseline;gap:14px;margin:0}
-.roll-num{font:500 clamp(64px,16vw,110px)/0.9 var(--mono);letter-spacing:.04em;color:var(--amber);
-  font-variant-numeric:tabular-nums;min-width:2ch;text-shadow:0 0 22px rgba(225,173,102,.35)}
-.roll-num.is-low{color:var(--led);text-shadow:0 0 22px rgba(255,138,30,.45)}
-.roll-cap{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.roll-develop{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 20px;border:1.5px solid var(--amber);border-radius:99px;
+html.motion .ch-roll .pin{min-height:100svh;align-content:center;padding:64px 0 40px;gap:20px}
+@media (min-width:900px){ .ch-roll .pin{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:center;column-gap:56px} }
+.roll-visual{display:grid;gap:14px;justify-items:start;width:100%}
+.roll-stage{position:relative;width:100%;max-width:560px;aspect-ratio:725/600}
+.roll-stage>*{position:absolute;margin:0}
+.roll-stage img{display:block;width:100%;height:auto;background:none}
+.roll-glow{inset:-12% -20%;z-index:0;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse 48% 46% at 50% 56%,rgba(190,34,26,.42),rgba(150,20,16,.14) 55%,transparent 75%)}
+.roll-back,.roll-door{left:0;top:8.333%;width:100%;height:83.333%;z-index:1}
+.roll-door{z-index:4;opacity:0;clip-path:inset(28.2% 2.2% 18% 3.6%);transform-origin:3.6% 50%;backface-visibility:hidden}
+.roll-leader{left:21.67%;top:38.54%;width:57.5%;height:29.21%;z-index:2;
+  background:repeating-linear-gradient(90deg,rgba(236,222,196,.62) 0 5px,transparent 5px 12px) 0 9%/100% 7% no-repeat,
+    repeating-linear-gradient(90deg,rgba(236,222,196,.62) 0 5px,transparent 5px 12px) 0 91%/100% 7% no-repeat,
+    linear-gradient(#2e1c10,#56361f 50%,#2e1c10);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 42%,100% 100%,0 100%)}
+.roll-canister{left:.83%;top:38.04%;width:29.17%!important;z-index:3}
+html.roll3d-on .roll-canister{visibility:hidden}
+.roll3d-canvas{left:-20%;top:-50%;width:140%;height:160%;z-index:3;pointer-events:none}
+.roll-tank{left:39%;top:40%;width:22%;height:41.07%;z-index:1;opacity:0;transform-origin:50% 29.86%}
+.roll-tank-front{z-index:4;clip-path:polygon(0 8.1%,5% 8.1%,5.00% 8.10%,6.53% 9.50%,11.03% 10.80%,18.18% 11.92%,27.50% 12.78%,38.35% 13.32%,50.00% 13.50%,61.65% 13.32%,72.50% 12.78%,81.82% 11.92%,88.97% 10.80%,93.47% 9.50%,95.00% 8.10%,100% 8.1%,100% 100%,0 100%)}
+.roll-tank-lid{z-index:5}
+.roll-tank-lid img{position:absolute;left:-6.1%;top:-40.3%;width:112.2%}
+.roll-meta{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
+.roll-count{display:grid;justify-items:end;gap:8px;margin:0}
+.roll-num{font:500 clamp(56px,12vw,96px)/0.9 var(--mono);letter-spacing:.04em;color:var(--ink);
+  font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;transform-origin:right center;transition:color .3s}
+.roll-num.is-amber{color:var(--amber)}
+.roll-of,.roll-last{font:500 13px var(--mono);letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+.roll-last{display:none;color:var(--amber);text-transform:uppercase}
+.roll-count.is-last .roll-of{display:none}
+.roll-count.is-last .roll-last{display:block}
+.roll-develop{display:inline-flex;align-items:center;min-height:40px;margin:0 0 4px;padding:0 20px;border:1.5px solid var(--amber);border-radius:99px;
   color:var(--amber);font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;
   background:repeating-linear-gradient(90deg,rgba(225,173,102,.14) 0 1px,transparent 1px 8px)}
-@keyframes roll-pulse{50%{opacity:.45}}
-html.motion .roll-num.is-low{animation:roll-pulse .9s ease-in-out infinite}
 html.motion .roll-develop{opacity:.25}
 html.motion .roll-develop.is-on{opacity:1}
+@media (max-width:899px){ html.motion .ch-roll .pin{padding-top:72px} .roll-stage{max-width:min(100%,58svh)} .roll-num{font-size:clamp(48px,13vw,72px)} }
 
-/* 3 · Prints */
+/* 3 · Prints. With motion, pinned: the two rolls hang to dry in the safelight as negative strips, one
+   per film; their frames come up one by one; the lights come on and each frame lifts off the strip as
+   its print, into the fan. The contact sheet follows below the pin. A strip frame is its print's own
+   picture turned along the strip, with the same file over it inverted and masked orange (the
+   negative), so the strips add no image bytes. Without motion: the fan and the contact sheet. */
 .ch-prints{--ground:var(--paper);--prev-ground:var(--charcoal);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
-.envelope{display:none}
 .fan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .print-card{background:#fbf7ef;padding:8px 8px 34px;box-shadow:0 8px 20px rgba(60,40,20,.25);position:relative;transform:rotate(calc((var(--i) - 2.5) * 1.6deg))}
 .print-card img{width:100%}  /* each print keeps its own ratio (width/height attributes), border intact */
 .pencil{position:absolute;left:10px;bottom:6px;font:400 20px var(--hand);color:var(--pencil)}
-.contact{margin:0;display:grid;gap:8px}
+.ch-prints>.contact{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:8px 0 64px;display:grid;gap:8px}
 .contact img{width:100%;aspect-ratio:16/11}
 .contact figcaption{font:400 20px var(--hand);color:var(--pencil)}
+.prints-dark,.strips{display:none}
+.prints-stage{position:relative}
+html.motion .ch-prints .pin{align-content:center;padding:64px 0 28px;gap:22px}
+@media (min-width:900px){ html.motion .ch-prints .pin{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:48px} }
+html.motion .ch-prints .copy{position:relative;z-index:1}
+html.motion .prints-dark{display:block;position:absolute;z-index:0;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
+  background:radial-gradient(ellipse 55% 50% at 72% 18%,rgba(196,36,26,.34),transparent 70%),#1a0a08}
+html.motion .prints-stage{z-index:1;height:min(66svh,560px);container-type:size}
+@media (max-width:899px){ html.motion .prints-stage{height:44svh} }
+html.motion .fan{position:absolute;inset:0;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:4cqh 3%}
+html.motion .print-card{will-change:transform}
+@media (max-width:899px){ html.motion .print-card{padding:5px 5px 24px} html.motion .pencil{font-size:15px;left:7px;bottom:3px} }
+html.motion .strips{display:flex;position:absolute;inset:0;justify-content:center;gap:9%;padding-top:4cqh;z-index:1;pointer-events:none}
+html.motion .strips::before{content:"";position:absolute;left:4%;right:4%;top:calc(4cqh - 9px);height:2px;background:rgba(255,236,220,.22)}
+.strip{position:relative;width:28cqh;height:92cqh;display:grid;align-content:start;row-gap:1.6cqh;padding:5cqh 0 3cqh;
+  background:repeating-linear-gradient(to bottom,#160806 0 1.6cqh,transparent 1.6cqh 3.4cqh) 3% 0/9% 100% no-repeat,
+    repeating-linear-gradient(to bottom,#160806 0 1.6cqh,transparent 1.6cqh 3.4cqh) 97% 0/9% 100% no-repeat,
+    linear-gradient(90deg,#8d4a1f,#a95d28 50%,#8d4a1f)}
+.strip .clip{position:absolute;left:50%;top:-1.4cqh;width:40%;height:3.2cqh;transform:translateX(-50%);border-radius:2px;background:linear-gradient(#3a3633,#1d1b1a);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.strip .edge{position:absolute;right:1.5%;top:6cqh;writing-mode:vertical-rl;font:500 1.5cqh/1 var(--mono);letter-spacing:.2em;color:rgba(255,214,160,.75)}
+.sframe{position:relative;display:block;width:72%;margin:0 auto;aspect-ratio:3/4;overflow:hidden;background:#0d0705}
+.sframe img{position:absolute;left:50%;top:50%;width:133.34%;height:75%;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+.sneg{position:absolute;inset:0}
+.sneg img{filter:invert(1) contrast(.85) brightness(1.05)}
+.sneg::after{content:"";position:absolute;inset:0;background:#d77a33;mix-blend-mode:multiply;opacity:.85}
+.strip .safe{position:absolute;inset:-2cqh 0 0;background:rgba(214,40,26,.5);mix-blend-mode:multiply;pointer-events:none}
 
 /* 3b · Recipes teaser: a light strip on the same paper, not pinned. */
 .ch-recipes-teaser{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
@@ -350,36 +422,81 @@ html.motion .roll-develop.is-on{opacity:1}
 .rteaser-lines li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .rt-occ{font:400 22px var(--hand);color:var(--pencil)}
 .rt-name{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
-.swatch-line{margin:4px 0 6px;display:flex;gap:5px}
-.swatch-line i{width:26px;height:17px;border-radius:4px;border:1px solid rgba(31,26,20,.18)}
+/* One recipe's before/after on the Recipes page's same frame (the Develop slider), and the way on to
+   the recipes and to the film shelf. Side by side from 900 px. */
+.rteaser-copy,.rteaser-more{display:grid;gap:14px;justify-items:start}
+.rteaser-compare{margin:6px 0 4px;width:100%;max-width:640px}
+.rteaser-compare figcaption{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.rteaser-compare figcaption a{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a6a3c}
+.rteaser-compare figcaption span{font:400 20px var(--hand);color:var(--pencil)}
+.rteaser-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:4px 0 0}
+.rteaser-shelf{color:var(--paper-ink);font-weight:500}
+@media (min-width:900px){
+  .ch-recipes-teaser .pin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"copy compare" "more compare";
+    column-gap:56px;align-items:start}
+  .rteaser-copy{grid-area:copy}.rteaser-more{grid-area:more}.rteaser-compare{grid-area:compare;align-self:center;margin:0}
+}
 
 /* 3c · Diary teaser: same paper strip as the recipes teaser, entry cards from the diary itself. */
 .ch-diary-teaser{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:var(--pencil)}
 .ch-diary-teaser .pin{justify-items:start;gap:14px;min-height:0;padding:56px 0 56px}
 .ch-diary-teaser h2{font-size:clamp(28px,5vw,48px)}
-.diary-cards{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:12px;width:100%}
+/* Each entry is a page torn from the notebook and taped up: ruled lines, a strip of tape, a slight
+   tilt, the opening line of the entry under its title. With motion they're taped up one by one as the
+   section comes in (home.js); hovering one straightens it. */
+.diary-cards{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:22px 18px;width:100%}
 @media (min-width:800px){ .diary-cards{grid-template-columns:repeat(3,1fr)} }
-.diary-cards a{display:grid;gap:4px;align-content:start;background:#fbf7ef;box-shadow:0 6px 16px rgba(60,40,20,.15);
-  border-radius:4px;padding:14px 16px;text-decoration:none;color:var(--paper-ink)}
+.diary-cards li{--tilt:-1.2deg}
+.diary-cards li:nth-child(2){--tilt:.9deg}
+.diary-cards li:nth-child(3){--tilt:-.5deg}
+.diary-cards a{position:relative;display:grid;gap:6px;align-content:start;height:100%;box-sizing:border-box;
+  background:#fbf7ef;
+  box-shadow:0 8px 18px rgba(60,40,20,.16);border-radius:2px;padding:20px 18px 18px 26px;text-decoration:none;color:var(--paper-ink);
+  transform:rotate(var(--tilt));transition:transform .25s ease,box-shadow .25s ease}
+.diary-cards a::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:rgba(194,54,31,.28)}  /* the margin line */
+.diary-cards a::after{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(calc(var(--tilt) * -2));
+  background:rgba(225,173,102,.5);box-shadow:0 1px 2px rgba(60,40,20,.12)}  /* the tape */
+.diary-cards a:hover,.diary-cards a:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 12px 24px rgba(60,40,20,.22)}
 .dc-date{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a6a3c}
-.dc-title{font:600 17px/1.3 var(--display);letter-spacing:-.01em}
+.dc-title{font:600 18px/1.3 var(--display);letter-spacing:-.01em}
+/* The excerpt is written on the page's rules: a rule under each 26px line, three lines' worth always. */
+.dc-excerpt{font:400 15px/26px var(--body);color:#5d5246;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:78px;margin-top:2px;background:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(70,110,160,.16) 25px 26px)}
+@media (prefers-reduced-motion:reduce){ .diary-cards a{transition:none} }
 
 /* 4 · Ticket */
 .ch-ticket{--ground:var(--paper);--prev-ground:var(--paper);--ink:var(--paper-ink);--muted:#5d5246;--accent:#9a6a2c}
 .ch-ticket .pin{justify-items:center;gap:0;min-height:0;padding:72px 0 64px}  /* not pinned: no screen-tall box */
 /* The ticket feeds out of this slot under the printer bar; the slot clips it until it's printed. */
 .slot{margin-top:-9px;padding:0 14px 28px;overflow:hidden}
-.printer{position:relative;z-index:3;width:min(92vw,420px);height:18px;border-radius:9px;background:#2b2724}
+.printer{position:relative;z-index:3;width:min(92vw,420px);height:18px;border-radius:9px;background:#2b2724;
+  box-shadow:inset 0 -5px 0 #1a1714}
+/* The lab printer's light: lit while the ticket feeds (home.js adds .feeding). */
+.printer-led{position:absolute;right:16px;top:6px;width:6px;height:6px;border-radius:50%;background:#4a4237}
+.printer.feeding .printer-led{background:#8fd36a;box-shadow:0 0 6px #8fd36a}
 .ticket{width:min(88vw,380px);background:#fffdf7;color:var(--paper-ink);padding:26px 22px 30px;display:grid;gap:10px;text-align:center;
   box-shadow:0 12px 30px rgba(60,40,20,.25);
   -webkit-mask:radial-gradient(8px at 50% 100%,transparent 98%,#000) 50% 100%/18px 100% repeat-x;
   mask:radial-gradient(8px at 50% 100%,transparent 98%,#000) 50% 100%/18px 100% repeat-x}
-.ticket-no{font:500 13px var(--mono);letter-spacing:.2em;color:#7a6d5e;margin:0}
+/* A photo-lab receipt: the lab's name, the roll's number and time, the prints counted, a line, the badge. */
+.ticket-lab{font:700 13px var(--mono);letter-spacing:.24em;text-transform:uppercase;margin:0}
+.ticket .kicker{text-wrap:balance}
+.ticket-no{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.08em;color:#7a6d5e;margin:4px 0 0;
+  padding-bottom:10px;border-bottom:1px dashed #c9bba6;text-align:left}
+.ticket-no b{font-weight:700;color:var(--paper-ink);letter-spacing:.14em}
+.ticket-no>*{white-space:nowrap}
+.ticket-lines{list-style:none;margin:0;padding:0 0 10px;display:grid;gap:6px;font:500 13px var(--mono);border-bottom:1px dashed #c9bba6}
+.ticket-lines li{display:flex;gap:8px;align-items:baseline}
+.ticket-lines li span:first-child{flex:1;display:flex;gap:8px;text-align:left}
+.ticket-lines li span:first-child::after{content:"";flex:1;border-bottom:1px dotted #b8a992;translate:0 -4px}
+.ticket-total{font-weight:700;padding-top:4px}
+.ticket-line{font:700 22px/1.2 var(--display);margin:8px 0 0;text-wrap:balance}
 .action-title{font:700 26px/1.1 var(--display);margin:6px 0 0}
 .action-body{margin:0;color:#5d5246}
 .action-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 0}
 .action .badge{display:inline-block;margin:8px 0 0;line-height:0}
-.action .badge img{background:none}
+/* The badge's corners are see-through: no image placeholder colour behind them, on any page. */
+.badge img{background:none}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--paper-ink);color:#fffdf7;text-decoration:none;font-weight:500;
   box-shadow:0 3px 0 #000;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
@@ -399,10 +516,12 @@ html.motion .roll-develop.is-on{opacity:1}
 /* The pins' scroll lengths, reserved from the first paint while home.js loads (html.pins, set in the head);
    home.js drops the class in the same task that creates the pins, so nothing below moves. Keep in step
    with the `end` of each chapter's ScrollTrigger. */
-html.pins #ch0 .pin{margin-bottom:45vh}
+html.pins.hero3d #ch0 .pin{margin-bottom:180vh}
+html.pins #ch0b .pin{margin-bottom:140vh}
 html.pins #ch1 .pin{margin-bottom:160vh}
 html.pins #ch2 .pin{margin-bottom:120vh}
-html.pins #ch3 .pin{margin-bottom:100vh}
+html.pins #ch2b .pin{margin-bottom:240vh}
+html.pins #ch3 .pin{margin-bottom:200vh}
 
 /* Start states: only while motion runs (set in the head, taken off by home.js if it cannot run; never with no JS or Reduce Motion). */
 html.motion .cam-vf img:not(.vf-1){opacity:0}
@@ -422,13 +541,55 @@ html.motion .gr-fill{transform:scaleX(.3)}
 html.motion :is(.kel-pos,.gr-pos,.sheet-track,.cam-sheet,.cam-panel){transform:none}  /* set by home.js in % */
 html.motion .canister{transform:translateX(-120vw) rotate(-540deg)}
 html.motion .leader{transform:scaleX(0)}
+/* The pinned Develop section fits the screen under the nav: on wide screens the comparison is capped
+   so copy + comparison fit beside the phone; on narrow ones the phone shrinks (not below 210px) so
+   the comparison fits under it. */
+@media (min-width:900px){
+  html.motion .ch-develop .pin{min-height:calc(100svh - 60px);padding:12px 0;row-gap:20px}
+  html.motion .ch-develop .compare{width:min(100%, calc((100svh - 60px) * .52))}
+}
+@media (max-width:899px){
+  html.motion .ch-develop .phone{--pw:clamp(210px, calc((100svh - 128px - (100vw - 32px) * 2 / 3) / 2.09), min(270px, 70vw))}
+}
 html.motion .ch-develop :is(.st-dev,.c-dev,.m-dev,.n-dev,.f-dev,.fn-dim,.app-tabs){opacity:1}
 html.motion .ch-develop :is(.st-done,.c-done,.m-done,.n-done,.f-done,.fn-on,.tab-on,.app-frame img){opacity:0}
 html.motion .ch-develop .app-tabs .tab-on.t-develop{opacity:1}
 html.motion .app-bar-fill{transform:scaleX(0)}
 html.motion .ticket{transform:translateY(-110%)}
 html.motion .ch-ticket .pin{overflow:hidden}
-html.motion .ch-prints .pin{overflow:hidden}
-@media (min-width:700px){
-  html.motion .envelope{display:block;position:absolute;inset:auto 0 0 0;height:40%;background:#d8c7a6;z-index:2}
+
+/* 00 in 3D (home/hero3d.js): the canvas spans the screen behind the hero's text; the poster stays
+   still under it (the LCP image) and fades out once the scene has drawn its first frame. */
+#ch0{overflow-x:clip}
+.hero3d-canvas,.hero3d-caption{display:none}
+html.hero3d .hero3d-canvas{display:block;position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s ease}
+html.hero3d #ch0 .pin>:not(.hero3d-canvas):not(.hero3d-caption){position:relative;z-index:1}
+html.motion.hero3d .canister{transform:none}
+html.hero3d .leader{display:none}
+html.hero3d-on .hero3d-canvas{opacity:1}
+html.hero3d-on .canister{opacity:0;transition:opacity .35s ease}
+/* home/hero3d.js: the poster's box takes the drag while the canister rests above the headline. */
+html.hero3d-on .canister-wrap{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+html.hero3d-on .canister{-webkit-user-drag:none}
+html.hero3d-on .canister-wrap.hero3d-grab{cursor:grab}
+html.hero3d-dragging,html.hero3d-dragging .canister-wrap{cursor:grabbing}
+html.hero3d .hero3d-caption{display:block;position:absolute;top:0;left:calc(50% - 50vw);z-index:3;margin:0;opacity:0;pointer-events:none;white-space:nowrap;
+  font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+
+/* 00 opens on the board, every film in its box. The canister and its leader are only the place the
+   3D canister comes to rest once it is pulled out of the board; without the 3D the board is the picture.
+   Phones and narrow screens: a full-width band in the canister's row, on Lost Summer Neg's shelf.
+   1200 px and up: the whole box beside the headline (about 814 px wide), up to the page's right edge. */
+.ch-load .canister-wrap picture,.ch-load .leader{visibility:hidden}
+.board{position:absolute;z-index:0;pointer-events:none;overflow:hidden;
+  top:-14px;bottom:-14px;left:calc(-1 * max(16px, (100vw - 1080px) / 2));width:100vw}
+.board-img{position:absolute;width:128.4vw;aspect-ratio:1280/2186;left:-13.85vw;top:calc(50% - 160.5vw)}
+.board-img img{position:absolute;display:block}
+.board-photo{inset:0;width:100%;height:100%}
+.board-slot{left:65.703%;top:68.71%;width:10%;height:12.077%;opacity:0}
+html.hero3d-on .board-slot{opacity:1}
+@media (min-width:1200px){
+  .board{--m:max(16px, (100vw - 1080px) / 2);--bw:min(calc(min(66svh, 640px) * .5856), calc(100vw - 910px - var(--m)));
+    overflow:visible;top:0;bottom:auto;width:var(--bw);aspect-ratio:1280/2186;left:calc(100vw - 56px - var(--bw) - var(--m))}
+  .board-img{inset:0;width:100%;left:0;top:0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 }

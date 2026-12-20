@@ -81,6 +81,14 @@ class CarouselTests(unittest.TestCase):
         e = {x["id"]: x for x in p.catalogue_entries(CATALOGUE, extra={}, scenes=set())}["amber"]
         self.assertEqual(len(e["images"]), 1)
 
+    def test_a_drop_without_a_sample_shows_the_one_it_borrows(self):
+        cat = {"recipes": [{"id": "acid", "name": "Acid Dusk 400", "description": "", "film": {"name": "Acid Cross"}},
+                           {"id": "acid-clear", "name": "Acid Clear 400", "description": "", "film": {"name": "Acid Cross"},
+                            "drop": True, "borrowed": "acid"}]}
+        e = {x["id"]: x for x in p.catalogue_entries(cat, extra={}, scenes=set())}["acid-clear"]
+        self.assertEqual(e["images"][0]["src"], "/img/recipes/samples/acid.jpg")
+        self.assertIn("Acid Dusk 400", e["images"][0]["alt"])
+
     def test_samples_for_a_recipe_not_on_the_site_yet_are_listed(self):
         self.assertEqual(p.unplaced(self.EXTRA, CATALOGUE, []), ["notyet"])
 

@@ -1,0 +1,9 @@
+Trang ghép ảnh thành reel của mình có hiệu ứng mới: piece by piece 🎞️
+
+Nó tìm các món trong ảnh, cắt ra, rồi cho hiện từng món một đến khi đủ cả tấm. Sót món nào thì chạm vào món đó.
+
+Tối đa sáu tấm, ảnh vẫn nằm trong máy bạn. Ghé xem Fonder, app chụp film của mình, một lần là mở được. Miễn phí.
+
+Ảnh trong video là ảnh mẫu tạo bằng AI, không phải ảnh chụp.
+
+https://fondercam.online/reel/?utm_source=threads&utm_medium=social&utm_campaign=recap26-vn&utm_content=piecebypiece

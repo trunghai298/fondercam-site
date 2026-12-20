@@ -1,8 +1,9 @@
 # fondercam.online
 
 Static site for the Fonder iPhone app, served by GitHub Pages:
-landing page, development diary (`/diary/`), privacy policy (`/privacy/`), terms of use (`/terms/`)
-and support (`/support/`, `/vi/support/`; hand-written, like the two legal pages).
+landing page, development diary (`/diary/`), privacy policy (`/privacy/`, `/vi/privacy/`), terms of use (`/terms/`)
+and support (`/support/`, `/vi/support/`; hand-written, like the legal pages). The privacy policy is
+written in both languages, and `tests/test_privacy.py` keeps their sections, links and date in step.
 
 The diary is generated from `diary/entries/*.json` by `python3 tools/build_diary.py`;
 see `diary/README.md`.
@@ -51,10 +52,33 @@ edit the sources below, then rebuild.
   skipped. Sync builds the app's FilmKit package with `tools/siterender/` added, so the anatomy
   pairs (and any no-face sample stand-ins listed in `FACE_SAMPLES`) are real renders through the app's own graph.
   Needs swift, sips, ffmpeg and exiftool; every output is stripped of metadata.
+- **Catalogue only:** `python3 tools/build_recipes.py --sync --keep-photos` refreshes the recipes,
+  films and in-app samples without the owner's exports; the hero, scene strip and anatomy renders
+  and every sample already on the site stay as they are. Every sync also reads the recipe drop
+  manifest (the live one the app reads, or `--drops FILE`); a drop without its own sample shows the
+  first bundled recipe's on the same film, as the app does, and says so. `--shipped DIR` (a
+  `git archive` of the App Store build's release commit) marks what is newer than that build as
+  "Coming soon"; a drop dated ahead shows "Coming <date>". Sync from a `git archive` of the app's
+  `origin/main` (App/Resources, App/Sources, FilmKit) rather than a working copy on a branch. `--refresh-samples` takes every recipe's sample from the app again
+  rather than only the new ones. To match what the App Store build shows, overlay that build's
+  `App/Resources/Samples` on the snapshot first.
 - **Build / check:** `python3 tools/build_recipes.py` writes the page from the snapshot;
   `--check` verifies the snapshot, the images (EXIF, size, budget) and that the page is
   current, without the app repo. Real stock and simulation names are refused here as on the
   homepage.
+
+## Recipe and film pages, sitemap, robots
+
+`python3 tools/build_pages.py` writes one page per shipped recipe (`/recipes/<id>/`) and per film
+(`/films/<id>/`), each in English and Vietnamese (`/vi/...`), plus `sitemap.xml` and
+`robots.txt`. It uses the same snapshot as the recipes page, so run it after every
+`build_recipes.py --sync`. `--check` fails when any of them is stale, or when a page is left
+for a recipe that no longer ships (a plain build deletes that page). Film pages show the film's canister:
+`python3 tools/build_pages.py --sync` copies the app's `App/Resources/FilmIcons/<id>.png` to
+`img/films/<id>.webp` (cwebp, transparency kept, metadata dropped). The labels written only for
+these pages live in `recipes/data/pages.vi.csv` (English, Vietnamese, review status). The
+sitemap lists the hand-made pages from `STATIC_PAGES` in the script; the noindex campaign pages
+under `/r/` stay out.
 
 ## Reel maker
 
@@ -71,8 +95,21 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
+- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece" and "through the window". The contact sheet counts everything in beats
+  (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
+  music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
+  so the reel loops.
+- **Through the window:** the next photo shows through a window in this one, and the view dives into it. A tap finds
+  the window (`windowAt` in `reel/cut.js`, the same model as piece by piece); dragging its dots sets the shape by hand.
+  The sample windows are in `SAMPLE_WINDOWS`. Touch screens get a note that it works best on a computer.
+- **Piece by piece:** the things in each photo are cut out and land one at a time. It starts on six samples
+  cut beforehand (`img/reel/pieces/`). "play" and "make video" are locked until one tap on the Fonder card
+  (`ct=reel-pieces`), which opens it at once and is remembered in `localStorage` (`still-moving-pieces`); it never checks for an install.
+  Your own photos are cut on the device by `reel/cut.js` with MediaPipe 0.10.35 and its small `magic_touch` model
+  (`vendor/mediapipe/`, Apache-2.0, 17 MB, about 10 MB to download). That loads only once someone opens the effect
+  with their own photos. Newer MediaPipe versions need a 30 MB model. It uses the first six photos (`PIECE_PHOTOS`).
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
-  agreement. It is picked by default and starts 53 s in; the card links to Spotify and his Instagram.
+  agreement. It is picked by default, except in piece by piece, which starts with "made for it". It starts 53 s in; the card links to Spotify and his Instagram.
 
 ## The 30-day challenge
 
@@ -96,7 +133,7 @@ only Apple's banner, never both. The reel maker hides the site's bar and has a
 - **Source:** `APP_BANNER_HEAD` (the meta, a small head script that decides before first paint, and the
   stylesheet link) and `app_banner_html()` in `tools/build_home.py`. The look is `home/app-banner.css`, and the
   copy is the `banner_*` keys of `home/strings.*.json`. The home, diary and recipes builders insert both
-  parts. The hand-written pages (privacy, terms, support in both languages, and the reel maker) carry copies, which
+  parts. The hand-written pages (privacy and support in both languages, terms, and the reel maker) carry copies, which
   `build_home.py --check` holds to the source.
 - **Tests:** `python3 tools/shots.py --app-banner` runs `tests/app_banner.html`: the decision for each
   browser, and the bar's link, position and close on a real page.
@@ -111,5 +148,5 @@ stores the choice in `localStorage` (`fonder-analytics`) and makes no request to
 page view; the recipes page sends `chapter_view`, `slider_touch`, `recipes_click` and `scene_pick` through the same
 gate; the reel maker sends `reel_`-prefixed events (`reel_effect_select`, `reel_pattern_select`,
 `reel_setting_change`, `reel_photos_add`, `reel_samples_use`, `reel_sound_select`, `reel_preview_play`,
-`reel_spot_place`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
-`reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.
+`reel_spot_place`, `reel_window_tap`, `reel_window_corner`, `reel_video_make`, `reel_video_made`, `reel_video_save`, `reel_instagram_click`,
+`reel_featured_preview`, `reel_featured_spotify_click`, `reel_featured_artist_click`, `reel_gate_make`, `reel_fonder_click`) — settings and counts only, never photos or captions; `python3 tools/shots.py --consent` runs the consent decision's browser checks.

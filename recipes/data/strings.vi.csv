@@ -5,7 +5,7 @@ meta.og_description,"A film character plus the darkroom decisions around it: eve
 nav.home,Home,Trang chủ,Trang chủ
 nav.recipes,Recipes,Công thức,Công thức
 nav.diary,Diary,Nhật ký,Nhật ký
-nav.reel,Reel,Làm reel,Làm reel
+nav.reel,Reel,Reel,Reel
 footer.line,Made in Hà Nội by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner's own frames.,Được Trung Hai tạo nên tại Hà Nội. Mọi bức ảnh trên trang này đều được xử lý bằng Fonder. Ảnh mẫu của các công thức chỉ mang tính minh họa; những ảnh còn lại do chính tác giả chụp.,Được Trung Hai tạo nên tại Hà Nội. Mọi bức ảnh trên trang này đều được xử lý bằng Fonder. Ảnh mẫu của các công thức chỉ mang tính minh họa; những ảnh còn lại do chính tác giả chụp.
 consent.text,This site uses Google Analytics to count visits. OK?,Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?,Trang này dùng Google Analytics để đếm lượt truy cập. Đồng ý?
 consent.ok,OK,Đồng ý,Đồng ý
@@ -206,3 +206,8 @@ manifesto.lead,There probably is not one. Pick a film because it fits the day. O
 cta.kicker,Load one and go,Lắp một cuộn rồi đi,Chọn một màu rồi đi thôi
 cta.lead,You can read about a film for ten minutes. Or you can load one and see what happens.,Bạn có thể đọc về một màu phim trong mười phút. Hoặc lắp nó vào và xem điều gì xảy ra.,"Bạn có thể đọc về một màu phim trong mười phút. Hoặc chọn một màu, mang máy ra ngoài và xem điều gì xảy ra."
 cta.button,Load this film,Lắp màu phim này,Dùng màu phim này
+catalogue.incoming,Coming soon,Sắp ra mắt,Sắp ra mắt
+catalogue.incoming_on,Coming {date},Ra mắt {date},Ra mắt {date}
+catalogue.borrowed,"Sample photo from {name}, on the same film","Ảnh mẫu mượn từ {name}, cùng màu phim","Ảnh mẫu mượn từ {name}, cùng màu phim"
+catalogue.shelf,"Or browse them by film, on the film shelf →","Hoặc xem theo màu phim, trên kệ phim →","Hoặc xem theo màu phim, trên kệ phim →"
+nav.films,Films,Film,Film

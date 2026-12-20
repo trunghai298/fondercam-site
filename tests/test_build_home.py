@@ -160,8 +160,26 @@ class PageTests(unittest.TestCase):
                 self.assertIn(f'id="ch{i}"', page)
 
     def test_film_count_filled(self):
-        self.assertIn("42 films", self.en)
-        self.assertIn("42 màu phim", self.vi)
+        # "40+": a floor that stays true as films are added, not a count that goes stale.
+        self.assertIn("40+ films", self.en)
+        self.assertIn("40+ màu phim", self.vi)
+        self.assertNotIn("42 films", self.en)
+
+    def test_app_structured_data(self):
+        for page, lang, home in ((self.en, "en", "https://fondercam.online/"), (self.vi, "vi", "https://fondercam.online/vi/")):
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertEqual(len(blocks), 1)
+            data = json.loads(blocks[0])
+            self.assertEqual(data["@type"], "MobileApplication")
+            self.assertEqual(data["name"], "Fonder")
+            self.assertEqual(data["operatingSystem"], "iOS")
+            self.assertEqual(data["applicationCategory"], "PhotographyApplication")
+            self.assertEqual(data["inLanguage"], lang)
+            self.assertEqual(data["url"], home)
+            self.assertTrue(data["downloadUrl"].startswith("https://apps.apple.com/app/apple-store/id6836679617"))
+            self.assertEqual(data["offers"], {"@type": "Offer", "price": "0", "priceCurrency": "USD"})
+            self.assertIn("40+", data["description"])
+            self.assertNotIn("aggregateRating", data)   # no rating is claimed that the page cannot show
 
     def test_action_slot_filled(self):
         for page, alt in ((self.en, "Download on the App Store"), (self.vi, "Tải về trên App Store")):
@@ -181,8 +199,31 @@ class PageTests(unittest.TestCase):
                     self.assertIn('aria-hidden="true"', tag, tag)
 
     def test_scripts_deferred(self):
+        # A module script is deferred by the spec, so it needs no attribute.
         for tag in re.findall(r"<script\b[^>]*src=[^>]*>", self.en):
-            self.assertIn("defer", tag)
+            if 'type="module"' not in tag:
+                self.assertIn("defer", tag)
+
+    def test_hero3d_hooks(self):
+        for rel in ("index.html", "vi/index.html"):
+            page = self.pages[rel]
+            canvas = re.search(r'<canvas class="hero3d-canvas"[^>]*>', page).group(0)
+            self.assertIn('aria-hidden="true"', canvas)
+            self.assertIn('data-film="lost-summer-neg"', canvas)
+            self.assertIn('data-frames="cityneg,siesta,augustroll,fogline,folio"', canvas)
+            self.assertIn('data-develop="augustroll"', canvas)
+            self.assertIn('August Roll 400 · Lost Summer Neg', page)
+            self.assertIn('<script type="module" src="/home/hero3d.js', page)
+            self.assertIn('/img/home/canisters/lost-summer-neg.webp', page)
+            # The board the canister is pulled out of: its slot in board pixels, and the empty slot it leaves.
+            self.assertRegex(page, r'<img class="board-photo"[^>]*width="1280" height="2186"[^>]*data-slot="770,1488.69,270">')
+            self.assertIn('<img class="board-slot" src="/img/home/board/board-slot.webp"', page)
+
+    def test_hero3d_config_rejects_unknown_frame(self):
+        cfg = json.loads((b.ROOT / "config.json").read_text())
+        cfg["hero3d"] = dict(cfg["hero3d"], frames=["cityneg", "siesta", "nope", "fogline"], develop="nope")
+        with self.assertRaises(b.BuildError):
+            b.hero3d_values(cfg)
 
     def test_pages_are_current(self):
         for rel, content in self.pages.items():
@@ -397,3 +438,34 @@ class SliderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WhyCycleTests(unittest.TestCase):
+    def test_each_word_of_the_loop_is_its_own_span_and_the_arrows_are_hidden(self):
+        out = b.why_cycle_html("Shoot. Check. Delete. Reshoot. Edit. Post.")
+        self.assertEqual(re.findall(r'<span class="wc">([^<]*)</span>', out),
+                         ["Shoot.", "Check.", "Delete.", "Reshoot.", "Edit.", "Post."])
+        arrows = re.findall(r'<span class="wa[^"]*"[^>]*>', out)
+        self.assertEqual(len(arrows), 6)
+        self.assertTrue(all('aria-hidden="true"' in a for a in arrows))
+
+    def test_vietnamese_words_with_spaces_stay_whole_and_text_is_escaped(self):
+        out = b.why_cycle_html("Chụp. Xem lại. Xóa. Chụp lại. Chỉnh. Đăng. <b>")
+        words = re.findall(r'<span class="wc">([^<]*)</span>', out)
+        self.assertEqual(words[:6], ["Chụp.", "Xem lại.", "Xóa.", "Chụp lại.", "Chỉnh.", "Đăng."])
+        self.assertNotIn("<b>", out)
+
+
+class DiaryExcerptTests(unittest.TestCase):
+    def test_excerpt_is_the_opening_sentences_as_plain_text_within_the_limit(self):
+        text = "Fonder 1.0 is on the App Store. I sent it to [Apple](https://apple.com) on 25 November. " + "Then " * 30 + "end."
+        self.assertEqual(b.diary_excerpt(text), "Fonder 1.0 is on the App Store. I sent it to Apple on 25 November.")
+
+    def test_a_long_first_sentence_stands_alone_and_markup_goes(self):
+        self.assertEqual(b.diary_excerpt("It **shipped** with `code`. " + "x" * 120 + "."), "It shipped with code.")
+
+    def test_cards_carry_an_excerpt_in_each_language(self):
+        for lang in ("en", "vi"):
+            out = b.diary_cards_html(lang)
+            self.assertEqual(out.count('class="dc-excerpt"'), 3, lang)
+        self.assertIn("Fonder 1.0 ra mắt", b.diary_cards_html("vi"))

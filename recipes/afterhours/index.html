@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Hours 400 — a film recipe for iPhone · Fonder</title>
+<meta name="description" content="After Hours 400, a film recipe in Fonder on Ink Neg: Ink Neg in the hour after sunset: navy runs through the dark and the middle of the frame, the sky goes…">
+<link rel="canonical" href="https://fondercam.online/recipes/afterhours/">
+<link rel="alternate" hreflang="en" href="https://fondercam.online/recipes/afterhours/">
+<link rel="alternate" hreflang="vi" href="https://fondercam.online/vi/recipes/afterhours/">
+<link rel="alternate" hreflang="x-default" href="https://fondercam.online/recipes/afterhours/">
+<meta property="og:title" content="After Hours 400 — a film recipe for iPhone · Fonder">
+<meta property="og:description" content="After Hours 400, a film recipe in Fonder on Ink Neg: Ink Neg in the hour after sunset: navy runs through the dark and the middle of the frame, the sky goes…">
+<meta property="og:image" content="https://fondercam.online/img/recipes/samples/afterhours.jpg">
+<link rel="icon" href="/icon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="apple-itunes-app" content="app-id=6836679617">
+<script>
+// The site's App Store bar shows unless this visitor closed it, or is in Safari on an iPhone or iPad
+// (an iPad asking for the desktop site says Macintosh, but has touch), where Apple's own banner shows.
+// Anything there that looks like Safari counts as Safari: both banners at once is worse than Apple's
+// alone. Other browsers and in-app browsers (Instagram, Threads, Facebook) never show Apple's.
+(() => {
+  const KEY = 'fonder-app-banner';
+  const decide = (ua, touchPoints, storage) => {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    const other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|FBAN|FBAV|Instagram|Barcelona|Line\//.test(ua);
+    if (ios && /Safari\//.test(ua) && !other) return 'apple';
+    let closed = null;
+    try { closed = storage ? storage.getItem(KEY) : null; } catch (e) { /* blocked: show it */ }
+    return closed ? 'closed' : 'show';
+  };
+  window.FonderAppBanner = { key: KEY, decide };
+  let storage = null;
+  try { storage = window.localStorage; } catch (e) { /* blocked */ }
+  if (decide(navigator.userAgent, navigator.maxTouchPoints || 0, storage) !== 'show') return;
+  const root = document.documentElement;
+  root.classList.add('show-app-banner');
+  addEventListener('click', (e) => {
+    const bar = e.target.closest && e.target.closest('.app-banner');
+    if (!bar || !e.target.closest('.app-banner-close')) return;
+    const hadFocus = bar.contains(document.activeElement);
+    root.classList.remove('show-app-banner');
+    try { storage.setItem(KEY, 'closed'); } catch (err) { /* blocked: it shows again next visit */ }
+    // Keyboard focus moves on to the header, not back to the top of the page.
+    const next = hadFocus && bar.nextElementSibling && bar.nextElementSibling.querySelector('a[href]');
+    if (next) next.focus();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the homepage's pins move up with the page
+  });
+})();
+</script>
+<link rel="stylesheet" href="/home/app-banner.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-700-opsz72-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css?v=5">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
+<link rel="stylesheet" href="/recipes/page.css?v=6">
+<script defer src="/recipes/recipes.js"></script>
+<script defer src="/home/consent.js"></script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://fondercam.online/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Recipes",
+        "item": "https://fondercam.online/recipes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "After Hours 400",
+        "item": "https://fondercam.online/recipes/afterhours/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<aside class="app-banner" aria-label="App Store"><a class="app-banner-link" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-banner&amp;mt=8" target="_blank" rel="noopener"><img src="/icon.png?v=2" width="36" height="36" alt="" aria-hidden="true"><span class="app-banner-text"><b>Fonder is on the App Store</b><span>Film camera for iPhone</span></span><span class="app-banner-get">Get</span></a><button class="app-banner-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></aside>
+<header class="site-nav">
+  <a class="brand" href="/"><img src="/img/home/brand-56.png" width="28" height="28" alt="" aria-hidden="true"><span class="brand-word">Fonder</span></a>
+  <nav><a href="/recipes/">Recipes</a><a href="/films/">Films</a><a href="/diary/">Diary</a><a class="nav-reel" href="/reel/">Reel</a><a href="/vi/recipes/afterhours/" hreflang="vi" lang="vi"><span class="lang-long">Tiếng Việt</span><span class="lang-short" aria-hidden="true">VI</span></a></nav>
+</header>
+<main>
+  <section class="chapter page-main" data-chapter="page_recipe">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/recipes/">Recipes</a> / <span aria-current="page">After Hours 400</span></nav>
+      <article class="feature">
+        <img src="/img/recipes/samples/afterhours.jpg" width="800" height="450" alt="Sample image developed with After Hours 400" decoding="async">
+        <div class="feature-body">
+          <p class="feature-kind">A Fonder recipe</p>
+          <h1>After Hours 400</h1>
+          
+          <p class="feature-intro">Ink Neg in the hour after sunset: navy runs through the dark and the middle of the frame, the sky goes a deep blue, and whatever is still lit stays warm. Blacks are dense.</p>
+          <p class="feature-best"><b>Built on the film</b> — <a href="/films/ink-neg/">Ink Neg</a><span class="palette" aria-hidden="true"><i style="background:#1e3852"></i><i style="background:#a95746"></i><i style="background:#dd925f"></i><i style="background:#14736b"></i><i style="background:#2476bd"></i><i style="background:#ddd3be"></i></span></p>
+          <p class="feature-best">The cold hour after sunset, printed deep: a navy ink runs through the dark and middle of the frame, so streets, water and leaves turn the colour of a fountain pen, while the last light on walls and clouds stays a warm cream. The sky goes a deep blue, never neon, cyan leans into blue, and green darkens toward blue-black. Red and orange keep their heat and lean warmer, the only fire in the frame. A lit face stays warm and golden against the blue. The darkest end is dense and the picture has some bite. Where Nightshade tints the shadows and pushes purple, this one soaks the whole frame in ink.</p>
+          <p class="feature-when"><b>Grain 35 · small</b> — a present, honest grain</p>
+          <p class="feature-when"><b>Try it when</b> — Blue hour, rain, harbour, a city at dusk. It darkens greens toward blue-black, so not for a park at noon.</p>
+          <p class="note">The sample image is an illustration developed with After Hours 400.</p>
+          <p class="feature-links"><a href="/recipes/#rc4">See every recipe</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="chapter rc-cta" data-chapter="page_cta">
+    <div class="wrap">
+      <p class="lead">Fonder is a film camera app for iPhone, free to download. After Hours 400 is one of its recipes.</p>
+      <p><a class="badge" href="https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&amp;ct=site-pages&amp;mt=8" rel="noopener" target="_blank"><img src="/img/home/app-store-badge.svg" width="156" height="52" alt="Download on the App Store"></a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Made in Hà Nội by Trung Hai. Every picture on this page is rendered through Fonder. The recipe samples are illustrations; the rest are the owner&#x27;s own frames.</p>
+  <nav><a href="/">Home</a><a href="/recipes/">Recipes</a><a href="/diary/">Diary</a><a href="/reel/">Reel</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+</footer>
+<div class="consent-bar" hidden>
+  <p>This site uses Google Analytics to count visits. OK?</p>
+  <button class="consent-yes" type="button">OK</button>
+  <button class="consent-no" type="button">No thanks</button>
+</div>
+</body>
+</html>

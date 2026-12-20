@@ -8,6 +8,7 @@ Usage (from the repository root):
 Only the standard library is used.
 """
 import csv
+import collections
 import html
 import json
 import re
@@ -198,6 +199,44 @@ def fan_html(s, root=ROOT):
     return "".join(items)
 
 
+def strips_html(root=ROOT):
+    """Chapter 3's two rolls as negative strips hung to dry, one strip per film, frames in
+    FAN_PRINTS order (home.js develops them one by one and lifts each off as its print). Each
+    frame is its print's picture turned on its side along the strip, with a negative of it over
+    it (the same file, inverted and masked orange in CSS), so the strips cost no extra bytes."""
+    rolls = {}
+    for i, (fid, film) in enumerate(FAN_PRINTS):
+        rolls.setdefault(film, []).append((i, fid))
+    out = []
+    for film, frames in rolls.items():
+        cells = []
+        for i, fid in frames:
+            src = f"/img/home/prints/{fid}.jpg"
+            w, h = jpeg_size(root / src.lstrip("/"))
+            img = lazy_img(src, w, h)
+            cells.append(f'<span class="sframe" data-i="{i}">{img}<span class="sneg">{img}</span></span>')
+        edge = html.escape(f"FONDER {film.upper()}")
+        out.append(f'<div class="strip"><span class="clip"></span><span class="edge">{edge}</span>{"".join(cells)}<span class="safe"></span></div>')
+    return "".join(out)
+
+
+def ticket_lines_html(s):
+    """The closing ticket's receipt: chapter 3's prints counted by film, then the total."""
+    counts = collections.Counter(film for _, film in FAN_PRINTS)
+    row = lambda name, n, cls="": (f'<li{cls}><span>{html.escape(name)}</span>'
+                                   f'<span>{html.escape(fill(s["ch4_prints"], {"n": str(n)}))}</span></li>')
+    films = [row(film, n) for film, n in dict.fromkeys((f, counts[f]) for _, f in FAN_PRINTS)]
+    return "".join(films) + row(s["ch4_total"], len(FAN_PRINTS), ' class="ticket-total"')
+
+
+def why_cycle_html(text):
+    """Why Fonder's loop, one span per word ("Shoot.", "Xem lại.") for home.js to light in turn, with a
+    hidden arrow after each and a loop-back arrow after the last."""
+    words = [w for w in re.split(r"(?<=\.)\s+", text.strip()) if w]
+    arrow = lambda last: f'<span class="wa{" wl" if last else ""}" aria-hidden="true">{"↺" if last else "→"}</span>'
+    return "".join(f'<span class="wc">{html.escape(w)}</span>{arrow(i == len(words) - 1)}' for i, w in enumerate(words))
+
+
 def lazy_img(src, w, h, cls=""):
     """A decorative chapter image that loads as its chapter approaches, with its no-JS twin."""
     c = f' class="{cls}"' if cls else ""
@@ -281,6 +320,54 @@ def rteaser_lines_html(occasions, lang):
     return "".join(items)
 
 
+# The recipes teaser's before/after: one recipe's render of the Recipes page's same-frame scene
+# (img/recipes/scene, made by tools/build_recipes.py) against the plain capture.
+TEASER_COMPARE = "shoebox"
+
+
+def rteaser_compare_html(s, occasions, lang, root=ROOT):
+    base = Path(root)
+    cat = json.loads((base / "recipes/data/catalogue.json").read_text(encoding="utf-8"))
+    recipe = next((r for r in cat["recipes"] if r["id"] == TEASER_COMPARE), None)
+    if recipe is None:
+        raise BuildError(f"teaser compare recipe {TEASER_COMPARE!r} is not in the catalogue")
+    before, after = "/img/recipes/scene/no-look-1080.jpg", f"/img/recipes/scene/{TEASER_COMPARE}-1080.jpg"
+    for src in (before, after):
+        if not (base / src.lstrip("/")).exists():
+            raise BuildError(f"teaser compare image {src} does not exist (tools/build_recipes.py makes it)")
+    w, h = jpeg_size(base / after.lstrip("/"))
+    name = recipe["name"]
+    label = fill(s["rteaser_slider_label"], {"recipe": name})
+    occ = occasions.get(TEASER_COMPARE, {}).get("occasion_vi" if lang == "vi" else "occasion_en", "")
+    href = f'{"/vi" if lang == "vi" else ""}/recipes/{TEASER_COMPARE}/'
+    def img(src, cls, alt):
+        a = f'alt="{html.escape(alt)}"' + ("" if alt else ' aria-hidden="true"')
+        return (f'<img class="{cls}" hidden src="{LAZY_PLACEHOLDER}" data-src="{src}" width="{w}" height="{h}" {a}>'
+                f'<noscript><img class="{cls}" src="{src}" width="{w}" height="{h}" {a}></noscript>')
+    return (f'<figure class="rteaser-compare"><div class="compare" style="aspect-ratio:{w}/{h}">'
+            f'{img(before, "compare-before", "")}{img(after, "compare-after", label)}'
+            f'<label class="compare-label"><span class="sr-only">{html.escape(label)}</span>'
+            f'<input type="range" min="0" max="100" value="50" aria-label="{html.escape(label)}"></label>'
+            f'<span class="compare-tag before">{html.escape(s["rteaser_none"])}</span>'
+            f'<span class="compare-tag after">{html.escape(name)}</span></div>'
+            f'<figcaption><a href="{href}">{html.escape(name)}</a>'
+            f'{f" <span>{html.escape(occ)}</span>" if occ else ""}</figcaption></figure>')
+
+
+def diary_excerpt(text, limit=130):
+    """A diary card's teaser: the entry's opening sentence as plain text (links, bold, italic and code
+    marks dropped), and the sentences after it while the teaser stays within `limit` characters."""
+    plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    plain = re.sub(r"[*`]", "", plain).strip()
+    sentences = re.split(r"(?<=[.!?])\s+", plain)
+    out = sentences[0]
+    for nxt in sentences[1:]:
+        if len(out) + 1 + len(nxt) > limit:
+            break
+        out += " " + nxt
+    return out
+
+
 def diary_cards_html(lang="en", root=None, count=3):
     """The homepage diary block's cards: the latest entries' real dates and titles, read
     from the diary's own source files at build time (so a retitle shows up here too).
@@ -290,20 +377,21 @@ def diary_cards_html(lang="en", root=None, count=3):
     entries = []
     for f in sorted((base / "diary/entries").glob("*.json")):
         e = json.loads(f.read_text(encoding="utf-8"))
-        entries.append((e["date"], f.stem, e["title"]))
+        entries.append((e["date"], f.stem, e["title"], e["body"][0] if e.get("body") else ""))
     if not entries:
         raise BuildError("diary/entries is empty; the diary block needs entries")
     vi = build_diary.load_vi_strings(base) if lang == "vi" else {}
     href, dfmt = ("/vi/diary/", build_diary.nice_date_vi) if lang == "vi" else ("/diary/", build_diary.nice_date)
     items = []
-    for date, slug, title in sorted(entries, reverse=True)[:count]:
+    for date, slug, title, first in sorted(entries, reverse=True)[:count]:
         if lang == "vi":
-            key = f"{slug}.title"
-            if key not in vi:
-                raise BuildError(f"diary/strings.vi.csv is missing {key}")
-            title = vi[key]
+            for key in (f"{slug}.title", f"{slug}.p1"):
+                if key not in vi:
+                    raise BuildError(f"diary/strings.vi.csv is missing {key}")
+            title, first = vi[f"{slug}.title"], vi[f"{slug}.p1"]
         items.append(f'<li><a href="{href}#{html.escape(slug)}"><span class="dc-date">{html.escape(dfmt(date))}</span>'
-                     f'<span class="dc-title">{html.escape(title)}</span></a></li>')
+                     f'<span class="dc-title">{html.escape(title)}</span>'
+                     f'<span class="dc-excerpt">{html.escape(diary_excerpt(first))}</span></a></li>')
     return "".join(items)
 
 
@@ -314,6 +402,61 @@ def font_preload_html(lang):
     if lang == "vi":
         files.append("be-vietnam-pro-400-vietnamese")
     return "\n".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in files)
+
+
+def app_ld_html(strings, cfg, lang, home):
+    """The app's structured data (schema.org MobileApplication) for search engines: what Fonder is, where to get it,
+    and that the download is free. No rating is claimed: the page shows none."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Fonder",
+        "operatingSystem": "iOS",
+        "applicationCategory": "PhotographyApplication",
+        "description": fill(strings["meta_description"], {"film_count": f"{cfg['filmCount']}"}),
+        "inLanguage": lang,
+        "url": home,
+        "image": "https://fondercam.online/icon.png",
+        "downloadUrl": cfg["appstore"],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    # json.dumps escapes nothing that could close the script, but "</" is cut anyway so no value can end it.
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def hero3d_values(cfg, root=ROOT):
+    """The 3D hero's film, strip frames and developing frame (config.json "hero3d"), with names from
+    the recipes catalogue. The files themselves come from tools/build_canister3d.py."""
+    h = cfg.get("hero3d") or {}
+    cat = json.loads((root / "recipes/data/catalogue.json").read_text(encoding="utf-8"))
+    names = {r["id"]: r["name"] for r in cat["recipes"]}
+    films = {r["film"]["id"]: r["film"]["name"] for r in cat["recipes"]}
+    film, frames, develop = h["film"], h["frames"], h["develop"]
+    for rid in frames:
+        if rid not in names:
+            raise BuildError(f"config hero3d frame {rid!r} is not a recipe in the catalogue")
+    if develop not in frames:
+        raise BuildError("config hero3d develop must be one of its frames")
+    if frames.index(develop) != 2:
+        raise BuildError("config hero3d develop must be the third frame (hero3d.js lifts frame 3)")
+    if film not in films:
+        raise BuildError(f"config hero3d film {film!r} is not a film in the catalogue")
+    attrs = (f'data-film="{html.escape(film)}" data-film-name="{html.escape(films[film])}" '
+             f'data-frames="{html.escape(",".join(frames))}" data-develop="{html.escape(develop)}"')
+    return {"hero3d_attrs_html": attrs, "hero3d_caption": f"{names[develop]} · {films[film]}"}
+
+
+# The film loaded in the Film Roll chapter: its canister drops into the camera back, then into the
+# tank (home/roll3d.js draws it in 3D from the same files the film pages use).
+ROLL_FILM = "amber-neg"
+
+
+def roll_film(root=ROOT):
+    for f in (f"img/films/{ROLL_FILM}.webp", f"img/films3d/{ROLL_FILM}.json", f"img/films3d/{ROLL_FILM}.webp"):
+        if not (root / f).exists():
+            raise BuildError(f"the Film Roll chapter's canister needs {f}")
+    return ROLL_FILM
 
 
 def render_page(template, strings, cfg, lang):
@@ -329,9 +472,15 @@ def render_page(template, strings, cfg, lang):
         "alt_lang": "vi" if lang == "en" else "en",
         "recipes_href": "/recipes/" if lang == "en" else "/vi/recipes/",
         "diary_href": "/diary/" if lang == "en" else "/vi/diary/",
+        "films_href": "/films/" if lang == "en" else "/vi/films/",
+        "alt_lang_code": "VI" if lang == "en" else "EN",
+        "privacy_href": "/privacy/" if lang == "en" else "/vi/privacy/",
         "support_href": "/support/" if lang == "en" else "/vi/support/",
         "action_html": action_html(cfg, strings),
         "fan_html": fan_html(strings),
+        "why_cycle_html": why_cycle_html(strings["why_cycle"]),
+        "strips_html": strips_html(),
+        "ticket_lines_html": ticket_lines_html(strings),
         "sheet_html": sheet_html(),
         "font_preload_html": font_preload_html(lang),
         "app_banner_head_html": APP_BANNER_HEAD,
@@ -342,7 +491,11 @@ def render_page(template, strings, cfg, lang):
         "cam_shot_html": lazy_img(f"/img/home/still/{STILL_FRAMES[-1]}.jpg", 600, 900),
         "develop_total": str(DEVELOP_FRAMES),
         "rteaser_lines_html": rteaser_lines_html(load_occasions(), lang),
+        "rteaser_compare_html": rteaser_compare_html(strings, load_occasions(), lang),
         "diary_cards_html": diary_cards_html(lang),
+        "app_ld_html": app_ld_html(strings, cfg, lang, en_home if lang == "en" else vi_home),
+        "roll_film": roll_film(),
+        **hero3d_values(cfg),
     })
     return fill(template, values)
 
@@ -397,8 +550,8 @@ def check_images(root, budget=3_200_000, long_edge=1600):
 
 
 CONSENT_PAGES = ["index.html", "vi/index.html", "diary/index.html", "vi/diary/index.html",
-                 "recipes/index.html", "vi/recipes/index.html", "privacy/index.html", "terms/index.html",
-                 "support/index.html", "vi/support/index.html", "reel/index.html"]
+                 "recipes/index.html", "vi/recipes/index.html", "privacy/index.html", "vi/privacy/index.html",
+                 "terms/index.html", "support/index.html", "vi/support/index.html", "reel/index.html"]
 
 
 def check_consent(root, cfg):
