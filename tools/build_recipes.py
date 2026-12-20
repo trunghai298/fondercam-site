@@ -1099,7 +1099,9 @@ def check_names(text, where):
 # It also has to hold one lazy card image per shipped recipe: raised from 16.5 MB when the
 # fiftieth recipe's sample arrived with 17 KB of room left. Raised again to 19.8 MB on
 # 2026-12-13, when the catalogue grew from 51 recipes to 79 (28 lazy card images, ~2.9 MB).
-def check_images(budget=19_800_000, long_edge=2200):
+# Raised to 20.4 MB on 2026-12-21 for 1.9.1: Holly Pop 400 and 90s Christmas, and three drops
+# that now carry their own sample instead of a borrowed one (~0.5 MB of lazy card images).
+def check_images(budget=20_400_000, long_edge=2200):
     total = 0
     for path in sorted(IMG.rglob("*.jpg")):
         data = path.read_bytes()
