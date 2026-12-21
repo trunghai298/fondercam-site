@@ -1,0 +1,11 @@
+Texturizer lên bản 1.1 rồi nè 🧡
+
+Có gì mới:
+• Chọn ảnh nào muốn xuất, không phải lưu hết nữa
+• Ảnh nằm lại trong thư viện app, đóng app mở lại vẫn còn. Muốn bỏ ảnh nào thì nhấn giữ
+• Trang mỗi ảnh hiện ảnh gốc, và báo khi phần cắt hay chỉnh sửa trong app Ảnh không được giữ
+• Icon mới: chữ t cam trên nền nâu espresso
+
+Một thay đổi mình muốn nói rõ: từ bản này, lưu Texture nằm trong gói Pro. Bạn nào đã tải bản 1.0 thì Texture vẫn miễn phí như cũ, không cần làm gì.
+
+Link App Store ở bio nha.
