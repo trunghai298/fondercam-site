@@ -700,6 +700,98 @@ class PostTests(unittest.TestCase):
         self.assertIn("!challenge/posts/*/*.txt", rules)
 
 
+class VersionCheckTests(unittest.TestCase):
+    """A post that names a version goes out only once the App Store has it."""
+    NAME = "roll-2-0"
+    setUp, tearDown = RunTests.setUp, RunTests.tearDown
+
+    def write(self, text, instagram=None):
+        folder = self.root / f"challenge/posts/{self.NAME}"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "01.jpg").write_bytes(b"photo")
+        (folder / "post.txt").write_text(text, encoding="utf-8")
+        if instagram: (folder / "instagram.txt").write_text(instagram, encoding="utf-8")
+
+    def go(self, *argv, live="1.9.2", day=False, api=None):
+        """(exit code, output, what reached Meta, what git was asked to write)"""
+        self.asked, out, git, api = [], [], [], api or FakeAPI()
+        def store(app):
+            self.asked.append(app)
+            if live is None: raise c.ChallengeError("the App Store did not say which version of Fonder is live")
+            return live
+        def fake_git(*args):
+            git.append(args)
+            return "main" if args[0] == "rev-parse" else ""
+        code = c.run([*(argv if day else ("--post", self.NAME, *argv))], root=self.root, env=ENV, request=api, sleep=lambda s: None,
+                     say=out.append, prepare=lambda *a: None, is_live=lambda url: True, git=fake_git, store=store)
+        return code, "\n".join(out), api.calls, [g for g in git if g[0] in ("add", "commit", "push")]
+
+    def test_versions_are_found_as_the_posts_write_them(self):
+        for text, want in (("It's in Fonder 2.0. Sound on.", {"fonder": "2.0"}),
+                           ("Có trong Fonder 2.0 rồi, ae chụp thử", {"fonder": "2.0"}),
+                           ("Ae cập nhật bản 1.9.2 là có đủ nha.", {"fonder": "1.9.2"}),
+                           ("Update to 1.9.2 to get them all.", {"fonder": "1.9.2"}),
+                           ("comes free with 1.6 this week", {"fonder": "1.6"}),
+                           ("It's in Fonder 1.9.2:\nhttps://apps.apple.com/x", {"fonder": "1.9.2"}),
+                           ("Fonder 1.9 was fun. Fonder 1.10 is out.", {"fonder": "1.10"}),
+                           ("Texturizer lên bản 1.1 rồi. Bạn nào tải bản 1.0", {"texturizer": "1.1"}),
+                           ("Fonder 1.9 and Texturizer 1.4 are out", {"fonder": "1.9", "texturizer": "1.4"})):
+            self.assertEqual(c.named_versions(text), want, text)
+
+    def test_other_numbers_are_not_versions(self):
+        for text in ("Shot in 2.5 seconds", "crop to 2.39:1", "Pro is $7.49, not 14.99", "at f/1.8 with 0.5x", "a clip in 1.5 giây",
+                     "from square to 65:24", "82 recipes, 55 free, until 26/12", "zoom to 2.0x"):
+            self.assertEqual(c.named_versions(text), {}, text)
+
+    def test_a_post_ahead_of_the_app_store_stops_before_anything_goes_out(self):
+        self.write("It's in Fonder 2.0.")
+        for flags in ((), ("--publish",), ("--force",)):
+            code, out, calls, writes = self.go(*flags)
+            self.assertEqual((code, calls, writes), (1, [], []), flags)
+            self.assertIn("the App Store still has 1.9.2", out); self.assertIn("--version-ok", out)
+        self.assertFalse((self.root / "challenge/posted.json").exists())
+
+    def test_the_same_post_goes_out_once_the_version_is_live(self):
+        self.write("It's in Fonder 2.0.")
+        for live in ("2.0", "2.0.1", "10.0"):
+            code, out, calls, _ = self.go("--force", live=live)
+            self.assertEqual(code, 0, out); self.assertTrue(calls)
+
+    def test_a_teaser_goes_out_when_told_so(self):
+        self.write("Coming in Fonder 2.0.")
+        code, out, calls, _ = self.go("--version-ok")
+        self.assertEqual(code, 0, out); self.assertTrue(calls)
+        self.assertIn("NOT on the App Store yet", out)
+
+    def test_no_answer_from_the_app_store_stops_the_post(self):
+        self.write("It's in Fonder 1.9.")
+        code, out, calls, _ = self.go(live=None)
+        self.assertEqual((code, calls), (1, [])); self.assertIn("did not say", out)
+
+    def test_a_post_without_a_version_never_asks(self):
+        self.write("Every film in Fonder, in one box.")
+        code, out, calls, _ = self.go(live=None)
+        self.assertEqual((code, self.asked), (0, []), out); self.assertTrue(calls)
+
+    def test_only_the_texts_that_go_out_are_read(self):
+        self.write("Every film.", instagram="New in Fonder 2.0.")
+        self.assertEqual(self.go("--only", "threads")[0], 0)
+        self.assertEqual(self.go("--only", "instagram")[0], 1)
+
+    def test_a_dry_run_shows_the_result_and_still_succeeds(self):
+        self.write("It's in Fonder 2.0.")
+        code, out, calls, _ = self.go("--dry-run")
+        self.assertEqual((code, calls), (0, []))
+        self.assertIn("NOT on the App Store yet (live: 1.9.2)", out); self.assertIn("Would stop:", out)
+
+    def test_a_day_can_be_prepared_early_but_not_posted_early(self):
+        (self.root / "challenge/days/06.txt").write_text("Harvest 400\n\nnew in Fonder 2.0.\n", encoding="utf-8")
+        code, out, _, _ = self.go("6", "--prepare", day=True)
+        self.assertEqual(code, 0, out)
+        code, out, calls, _ = self.go("6", day=True)
+        self.assertEqual((code, calls), (1, []))
+
+
 if __name__ == "__main__":
     unittest.main()
 

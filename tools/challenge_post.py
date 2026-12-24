@@ -71,6 +71,15 @@ THREADS_API = "https://graph.threads.net/v1.0"
 INSTAGRAM_API = "https://graph.instagram.com"
 SECRETS = ("FONDER_THREADS_USER_ID", "FONDER_THREADS_TOKEN", "FONDER_IG_USER_ID", "FONDER_IG_TOKEN")
 
+# The apps a post may name a version of, and their App Store ids. A version with no app named is Fonder's.
+STORE_IDS = {"fonder": 6836679617, "texturizer": 6848433459}
+# The two storefronts asked for the live version: they can be hours apart after a release.
+STOREFRONTS = ("us", "vn")
+# "Fonder 2.0", "bản 1.9.2", "with 1.6": a number after one of these words is a version, unless it goes on
+# as a time, a ratio or a size ("in 2.5 seconds", "in 2.39:1").
+VERSION = re.compile(r"\b(?:fonder|texturizer|bản|version|to|with|in|lên|cập nhật)\s+v?(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)"
+                     r"(?!\.?\d|:\d|\s*(?:%|×|x\b|s\b|sec|giây|mm\b|mb\b|gb\b|k\b))", re.IGNORECASE)
+
 
 class ChallengeError(Exception):
     pass
@@ -445,10 +454,63 @@ def publish(git, files, message):
     git("push", "origin", "main")
 
 
+# The version check
+
+def version_key(version):
+    parts = [int(part) for part in version.split(".")]
+    return tuple(parts + [0] * (3 - len(parts)))
+
+
+def named_versions(text):
+    """The newest version the text names of each app, such as {"fonder": "2.0"}. A number belongs to the
+    app named last before it, or without one to the first app the text names."""
+    apps = [(m.start(), m[0].lower()) for m in re.finditer("|".join(STORE_IDS), text, re.IGNORECASE)]
+    newest = {}
+    for match in VERSION.finditer(text):
+        before = [app for at, app in apps if at < match.start(1)]
+        app = before[-1] if before else apps[0][1] if apps else "fonder"
+        if app not in newest or version_key(match[1]) > version_key(newest[app]):
+            newest[app] = match[1]
+    return newest
+
+
+def live_version(app):
+    """The app's newest version on the App Store, over the storefronts asked."""
+    found = []
+    for country in STOREFRONTS:
+        url = f"https://itunes.apple.com/lookup?id={STORE_IDS[app]}&country={country}"
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                found += [result["version"] for result in json.loads(response.read())["results"]]
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+            continue  # the other storefront may still answer
+    if not found:
+        raise ChallengeError(f"the App Store did not say which version of {app.title()} is live")
+    return max(found, key=version_key)
+
+
+def check_versions(texts, store):
+    """(a line for each version the texts name, why the post must wait or None)."""
+    lines, stop = [], None
+    for app, version in sorted(named_versions("\n".join(texts)).items()):
+        try:
+            live = store(app)
+        except ChallengeError as error:
+            lines.append(f"{app.title()} {version}: not checked")
+            stop = str(error)
+            continue
+        if version_key(version) <= version_key(live):
+            lines.append(f"{app.title()} {version}: on the App Store (live: {live})")
+        else:
+            lines.append(f"{app.title()} {version}: NOT on the App Store yet (live: {live})")
+            stop = f"the text names {app.title()} {version}, but the App Store still has {live}"
+    return lines, stop
+
+
 # The run
 
 def run(argv, root=ROOT, env=os.environ, request=http, sleep=time.sleep, say=print,
-        prepare=prepare_photos, prepare_clip=prepare_video, is_live=url_is_live, git=None):
+        prepare=prepare_photos, prepare_clip=prepare_video, is_live=url_is_live, git=None, store=live_version):
     parser = argparse.ArgumentParser(description="Post one day of the 30-day challenge, or a post from "
                                                  "challenge/posts/, to Threads and Instagram.")
     parser.add_argument("day", type=int, nargs="?")
@@ -463,6 +525,9 @@ def run(argv, root=ROOT, env=os.environ, request=http, sleep=time.sleep, say=pri
                         help="commit the day's files and push them to main for the scheduled run; post nothing")
     parser.add_argument("--due", action="store_true",
                         help="post the next prepared day that is not posted yet; takes no day")
+    parser.add_argument("--version-ok", action="store_true",
+                        help="post although the text names a version the App Store does not show: a teaser, "
+                             "or a release you have seen on the App Store yourself")
     args = parser.parse_args(argv)
     root = Path(root)
     try:
@@ -562,6 +627,15 @@ def run(argv, root=ROOT, env=os.environ, request=http, sleep=time.sleep, say=pri
         if not wanted:
             say(f"{title} is already posted: {', '.join(f'{k} {v}' for k, v in done.items() if k != 'at')}")
             return 0
+        versions, stop = check_versions([{"threads": text, "instagram": instagram_text}[name] for name in wanted], store)
+        for line in versions:
+            say(f"{'Version:':17}{line}")
+        # --prepare posts nothing: the scheduled run asks again on the day.
+        if stop and not args.version_ok and not args.prepare:
+            stop += ". Post it once the version is live, or add --version-ok if it is a teaser or you have seen it live"
+            if not args.dry_run:
+                raise ChallengeError(f"{stop}. Nothing was posted")
+            say(f"{'Would stop:':17}{stop}.")
         # The source photos stay on this machine: they still carry what the camera wrote into them
         # (time, and the place when location is on). Only the prepared copies, which have none, go out.
         tracked_files = list(dict.fromkeys([*texts, *(path for pair in paths for path in pair)]))
