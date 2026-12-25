@@ -53,5 +53,27 @@ class PrivacyPageTests(unittest.TestCase):
             self.assertNotIn('href="/privacy/"', read(page), page)
 
 
+class DaisycamPrivacyTests(unittest.TestCase):
+    """Daisycam's own policy, also written twice, and kept free of analytics."""
+    PAGES = {"en": "daisycam/privacy/index.html", "vi": "vi/daisycam/privacy/index.html"}
+
+    def test_both_languages_match(self):
+        shape = lambda rel: re.findall(r"<(h1|h2|p|li|strong)\b", main_of(rel))
+        links = lambda rel: re.findall(r'href="([^"]+)"', main_of(rel))
+        self.assertEqual(shape(self.PAGES["en"]), shape(self.PAGES["vi"]))
+        self.assertEqual(links(self.PAGES["en"]), links(self.PAGES["vi"]))
+        months = "January February March April May June July August September October November December".split()
+        d, m, y = re.search(r"Effective (\d+) (\w+) (\d+)", read(self.PAGES["en"])).groups()
+        self.assertIn(f"ngày {d} tháng {months.index(m) + 1} năm {y}", read(self.PAGES["vi"]))
+
+    def test_each_links_the_other_and_loads_no_analytics(self):
+        for lang, other in (("en", "/vi/daisycam/privacy/"), ("vi", "/daisycam/privacy/")):
+            page = read(self.PAGES[lang])
+            with self.subTest(lang=lang):
+                self.assertIn(f'<html lang="{lang}">', page)
+                self.assertIn(f'<a class="lang" href="{other}"', page)
+                self.assertNotRegex(page, r"<script|googletagmanager|gtag")
+
+
 if __name__ == "__main__":
     unittest.main()
