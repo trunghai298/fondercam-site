@@ -4,6 +4,8 @@ Static site for the Fonder iPhone app, served by GitHub Pages:
 landing page, development diary (`/diary/`), privacy policy (`/privacy/`, `/vi/privacy/`), terms of use (`/terms/`)
 and support (`/support/`, `/vi/support/`; hand-written, like the legal pages). The privacy policy is
 written in both languages, and `tests/test_privacy.py` keeps their sections, links and date in step.
+Daisycam, a separate app, has its own policy at `/daisycam/privacy/`: hand-written, English only, and without the
+analytics banner on purpose.
 
 The diary is generated from `diary/entries/*.json` by `python3 tools/build_diary.py`;
 see `diary/README.md`.
