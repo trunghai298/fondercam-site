@@ -4,6 +4,8 @@ Static site for the Fonder iPhone app, served by GitHub Pages:
 landing page, development diary (`/diary/`), privacy policy (`/privacy/`, `/vi/privacy/`), terms of use (`/terms/`)
 and support (`/support/`, `/vi/support/`; hand-written, like the legal pages). The privacy policy is
 written in both languages, and `tests/test_privacy.py` keeps their sections, links and date in step.
+Daisycam, a separate app, has its own policy at `/daisycam/privacy/` and `/vi/daisycam/privacy/`: hand-written, without the
+analytics banner on purpose. Change both together, including the date.
 
 The diary is generated from `diary/entries/*.json` by `python3 tools/build_diary.py`;
 see `diary/README.md`.
@@ -95,7 +97,7 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
-- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece" and "through the window". The contact sheet counts everything in beats
+- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece", "through the window" and "2026 wrap". The contact sheet counts everything in beats
   (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
   music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
   so the reel loops.
@@ -108,6 +110,10 @@ like every other page.
   Your own photos are cut on the device by `reel/cut.js` with MediaPipe 0.10.35 and its small `magic_touch` model
   (`vendor/mediapipe/`, Apache-2.0, 17 MB, about 10 MB to download). That loads only once someone opens the effect
   with their own photos. Newer MediaPipe versions need a 30 MB model. It uses the first six photos (`PIECE_PHOTOS`).
+- **2026 wrap:** a calendar, twelve frames, a photo wall, the year in numbers, 2026 and a sunrise, drawn by
+  `reel/wrap.js` (`makeWrap`), counted in beats of the featured track. It uses the first 24 photos (`MOST`). The words are
+  fields on the page; with no numbers that part is skipped and the reel is five beats shorter. Bump `?v=` on its
+  script tag when it changes.
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
   agreement. It is picked by default, except in piece by piece, which starts with "made for it". It starts 53 s in; the card links to Spotify and his Instagram.
 

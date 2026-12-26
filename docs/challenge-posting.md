@@ -154,6 +154,11 @@ challenge/posts/2026-11-18-lens-blur/
   and publishes only once each says `FINISHED`.
 - **The topic.** `topic.txt` is sent as Threads' `topic_tag`: 1 to 50 characters, no period or
   ampersand. A community's tag puts the post in that community.
+- **The version check.** When a text names a version ("Fonder 2.0", "bản 1.9.2"), the script asks the
+  App Store (US and Vietnam) which version is live, before it pushes or posts anything. If the text is
+  ahead of it, or the App Store does not answer, it stops and nothing goes out. `--dry-run` shows the
+  result. Add `--version-ok` for a teaser, or for a release you have seen on the App Store yourself.
+  It reads the texts only: a version shown inside a photo or a video is yours to check.
 - **The AI label.** With `ai-generated.txt`, Instagram's container gets `is_ai_generated`, its own
   label. Threads' API has no such field, so add the label in the Threads app straight after
   posting. `--dry-run` says so.
