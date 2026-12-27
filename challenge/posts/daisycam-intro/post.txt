@@ -1,0 +1,5 @@
+We're making Daisycam, an iPhone app with 21 disposable cameras in it.
+
+You pick one, turn your phone sideways, and it becomes the back of that camera. Every camera has its own film, so the colours come out different each time you switch. You get 12 to 36 photos, then the roll is finished and you open a new one.
+
+Coming soon. Which camera would you take out first?
