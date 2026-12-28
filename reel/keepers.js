@@ -9,7 +9,7 @@
 // visitor typed: { names: [6], line }
 window.makeKeepers = ctx => {
   const W = 1080, H = 1920, B = 60 / 126.7, MOST = 24, ROLLS = 6;
-  const OPEN = 3, HOLD = 5;                                   // beats: before the first roll, and after the last one
+  const OPEN = 3, HOLD = 5, NAMED = .7;                       // beats: before the first roll, after the last one, and to write a name
   const g = ctx;
 
   // ---- the plan: which photos make which roll, and when, in beats
@@ -28,7 +28,7 @@ window.makeKeepers = ctx => {
   const total = photos => plan(photos).beats * B;
   function rollAt(k, photos) {
     const { rolls, starts, beats } = plan(photos);
-    return (rolls[k] ? starts[k] + down(rolls[k]) + .45 : beats) * B;
+    return (rolls[k] ? starts[k] + Math.max(NAMED, down(rolls[k]) + .45) : beats) * B;
   }
 
   // What the made-for-it score plays, as [seconds, kind].
@@ -147,12 +147,13 @@ window.makeKeepers = ctx => {
     ['#1a1512', null, '#f3b81f', .9, 444, -4, -.05, [[-106, -152], [110, -144], [116, 150], [-112, 144]]],
   ];
   let paths = null;
-  function letters(s, b) {
+  function letters(s, b, near) {
     paths = paths || RECAP.map(l => new Path2D(l.d));
     const cut = CUT.map((c, i) => ({ c, i, k: (b - i * .5) / .32 + 1 })).filter(l => l.k > 0);   // each lands on its half beat
+    const y = s.top - 522 - near * Math.max(0, s.top - 300);   // with few strips they would still be in view in close, so they move up and out
     const each = f => { for (const { c, i, k } of cut) {
       const e = out(k), size = mix(1.45, 1, e);
-      g.save(); g.translate(s.midX + c[4], s.top - 522 + c[5]); g.scale(size, size); g.rotate(c[6] + mix(.16, 0, e));
+      g.save(); g.translate(s.midX + c[4], y + c[5]); g.scale(size, size); g.rotate(c[6] + mix(.16, 0, e));
       g.beginPath(); c[7].forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); f(c, i); g.restore();
     } };
     const border = () => { g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.lineWidth = 36; g.stroke(); };
@@ -221,11 +222,12 @@ window.makeKeepers = ctx => {
 
     for (let r = 1; r < s.rows; r++) film(s, r, 1950 * (1 - out((b + .1 - (r - 1) * .35) / 1.5)));
     film(s, 0, -1560 * (1 - out((b + .75) / 2.4)));
-    if (near < 1) { canister(s, b); letters(s, b); }          // both are out of view in close
+    canister(s, b);
+    if (near < 1) letters(s, b, near);                        // out of view in close
     rolls.forEach((roll, r) => {
       const u = b - starts[r], m = roll.length, row = Math.floor(r / s.cols), col = r % s.cols, at = slot(s, row, col), landed = (m - 1) / 2 + .375;
       if (u < 0) return;
-      write(o.names[r], at.x - s.fw / 2 + 8, at.y - s.sh / 2 - 16, 58, s.fw - 16, u / .7);
+      write(o.names[r], at.x - s.fw / 2 + 8, at.y - s.sh / 2 - 16, 58, s.fw - 16, u / NAMED);
       if (u < landed) return;
       photo(P[roll[m - 1]], at.x, at.y, s.fw, s.fh, at.a);
       if (row && !col && m > 1) { const l = slot(s, row, -1); photo(P[roll[m - 2]], l.x, l.y, s.fw, s.fh, l.a); }   // one that was not kept

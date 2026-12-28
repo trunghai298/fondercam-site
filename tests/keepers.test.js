@@ -101,3 +101,16 @@ test('a photo that is taken out gives its copy back', () => {
   k.draw(1, p, said); const gone = p[5].keeper; k.draw(1, p.slice(0, 5), said); eq(gone.width, 0);
 });
 test('fonts never rejects', async () => { await load().k.fonts(said); });
+test('the letters have left the view before they stop being drawn', () => {
+  for (const [n, w, h] of [[1, 3, 2], [5, 3, 2], [15, 3, 2], [5, 3, 4], [24, 3, 4]]) {
+    const { k, log } = load(), p = P(n, w, h), { end } = k.plan(p);
+    for (const b of [2.99, end - .09]) {                      // just before and just after the view is in close
+      log.length = 0; k.draw(b * k.beat, p, said);
+      const at = log.filter((c, i) => c[0] === 'translate' && log[i + 1][0] === 'scale' && log[i + 2][0] === 'rotate').map(c => c[2]);
+      eq(at.length, 15); assert(Math.max(...at) < -190, `${n} photos ${w}:${h} at beat ${b}: ${Math.max(...at)}`);
+    }
+  }
+});
+test('a name is written out in full at the moment its field shows', () => {
+  for (const n of [1, 2, 3, 24]) { const p = P(n, 3, 2); assert(k.rollAt(0, p) >= (k.plan(p).starts[0] + .7) * k.beat); }
+});
