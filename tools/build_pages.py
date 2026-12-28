@@ -47,6 +47,7 @@ CARD_SIZES = "(min-width:1112px) 304px, (min-width:680px) 44vw, calc(100vw - 64p
 APPSTORE = "https://apps.apple.com/app/apple-store/id6836679617?pt=129830809&ct=site-pages&mt=8"
 # Hand-made pages the sitemap lists beside the generated ones: (English path, Vietnamese path or None).
 STATIC_PAGES = [("/", "/vi/"), ("/recipes/", "/vi/recipes/"), ("/diary/", "/vi/diary/"),
+                ("/daisycam/", "/vi/daisycam/"),
                 ("/reel/", None), ("/support/", "/vi/support/"), ("/privacy/", "/vi/privacy/"), ("/terms/", None)]
 META_MAX = 158
 CANISTERS = ROOT / "img/films"
