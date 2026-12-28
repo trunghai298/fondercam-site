@@ -54,3 +54,50 @@ test('sounds: one tick or land per photo, one ring per roll, in order', () => {
   const s = k.sounds(P(24, 3, 2)), of = kind => s.filter(x => x[1] === kind).length;
   eq([of('ring'), of('land'), of('tick')], [6, 6, 18 + 5]); assert(s.every((x, i) => !i || x[0] >= s[i - 1][0]));
 });
+
+// ---- drawing
+const said = { names: ['winter', 'spring', 'summer', 'away', 'nights', 'december'], line: 'the keepers, 2026' };
+const texts = log => log.filter(c => c[0] === 'fillText').map(c => c[1]);
+
+test('draws every half beat, for any number of photos and both shapes', () => {
+  for (const n of [1, 2, 5, 15, 24, 30]) for (const [w, h] of [[3, 2], [3, 4], [1, 9], [9, 1]]) {
+    const { k, log } = load(), p = P(n, w, h);
+    for (let b = 0; b <= k.plan(p).beats; b += .5) { log.length = 0; k.draw(b * k.beat, p, said); assert(log.length > 20); }
+    assert(texts(log).includes('the keepers, 2026'));
+    eq(said.names.filter(x => texts(log).includes(x)).length, k.plan(p).rolls.length);
+    assert(!log.some(c => c.some(v => Number.isNaN(v))), 'no NaN');
+    eq(log.filter(c => c[0] === 'save').length, log.filter(c => c[0] === 'restore').length);
+  }
+});
+test('an empty name or line writes nothing', () => {
+  const { k, log } = load(), p = P(24, 3, 2);
+  k.draw(k.total(p), p, { names: ['', 'spring', '', '', '', ''], line: '' });
+  assert(!texts(log).includes('')); assert(texts(log).includes('spring')); assert(!texts(log).includes('winter'));
+});
+test('a long name is made small enough for its frame', () => {
+  for (const [w, h, wide] of [[3, 2, 478], [3, 4, 320]]) {
+    const { k, log } = load(), p = P(24, w, h), long = 'WWWWWWWWWWWWWW';
+    k.draw(k.total(p), p, { names: Array(6).fill(long), line: '' });
+    let font = 0, seen = 0;
+    for (const c of log) { if (c[1] === 'font') font = parseFloat(c[2]); if (c[0] === 'fillText' && c[1] === long) { seen++; assert(long.length * font * .5 <= wide); } }
+    eq(seen, 6);
+  }
+});
+test('a frame depends only on its time', () => {
+  const p = P(24, 3, 2), a = load(), b = load();
+  a.k.draw(8, p, said); a.log.length = 0; a.k.draw(2, p, said);
+  p.forEach(q => { delete q.keeper; });
+  b.k.draw(2, p, said); eq(a.log, JSON.parse(JSON.stringify(b.log)));
+});
+test('free empties the copy, and the next frame makes it again', () => {
+  const { k, made } = load(), p = P(24, 3, 2);
+  k.draw(1, p, said); const before = made.length, sizes = made.filter(c => c.width > 0).length;
+  p.forEach(k.free);
+  eq(sizes - made.filter(c => c.width > 0).length, 24);
+  k.draw(1, p, said); eq(made.length - before, 24);
+});
+test('a photo that is taken out gives its copy back', () => {
+  const { k } = load(), p = P(6, 3, 2);
+  k.draw(1, p, said); const gone = p[5].keeper; k.draw(1, p.slice(0, 5), said); eq(gone.width, 0);
+});
+test('fonts never rejects', async () => { await load().k.fonts(said); });
