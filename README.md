@@ -99,7 +99,7 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
-- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece", "through the window" and "2026 wrap". The contact sheet counts everything in beats
+- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece", "through the window", "2026 wrap", "photo drift" and "card fan". The contact sheet counts everything in beats
   (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
   music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
   so the reel loops.
@@ -116,6 +116,12 @@ like every other page.
   `reel/wrap.js` (`makeWrap`), counted in beats of the featured track. It uses the first 24 photos (`MOST`). The words are
   fields on the page; with no numbers that part is skipped and the reel is five beats shorter. Bump `?v=` on its
   script tag when it changes.
+- **Photo drift:** photos light up at different depths while the view drifts in, then it dives into one, cuts through the
+  rest full screen and rests on the last. Drawn by `reel/drift.js` (`makeDrift`), counted in beats of the featured track,
+  12 to 14 s depending on how many photos there are (the first 24). Bump `?v=` on its script tag when it changes.
+- **Card fan:** the photos stand as printed cards in a fan and come up one at a time, drawn by `reel/fan.js` (`makeFan`): WebGL 2 on a
+  spare canvas for the perspective, then drawn onto the page's canvas. It uses the first 12 photos, ends on the card it opens on so the reel
+  loops, and is counted in beats of the featured track. The sea behind it (`img/reel/sea.jpg`) is a 3D render, not a photo. Bump `?v=` when it changes.
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
   agreement. It is picked by default, except in piece by piece, which starts with "made for it". It starts 53 s in; the card links to Spotify and his Instagram.
 

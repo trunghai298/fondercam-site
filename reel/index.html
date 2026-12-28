@@ -69,6 +69,10 @@
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bricolage-grotesque-600-opsz18-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* the handwriting on the card fan; loaded only once that effect is picked */
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/patrick-hand-400-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/patrick-hand-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/patrick-hand-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* the big figures in the 2026 wrap; loaded only once that effect is picked */
 @font-face{font-family:'Wrap Big';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/bricolage-grotesque-700-opsz72-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB}
 @font-face{font-family:'Wrap Big';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/bricolage-grotesque-700-opsz72-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -184,9 +188,9 @@ html.show-app-banner .app-banner{display:none}
 .bestpc{margin:0 0 14px;padding:10px 14px;border-left:3px solid #e1306c;background:var(--soft)}
 @media (hover:hover){.bestpc{display:none}}   /* already on a computer */
 /* 2026 wrap: its words and numbers */
-#wrapBox h3{font:inherit;color:var(--mute);margin:18px 0 8px}
-#wrapBox .hint{color:var(--mute);margin:0 0 10px}
-#wrapBox .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#wrapBox h3,#fanBox h3{font:inherit;color:var(--mute);margin:18px 0 8px}
+#wrapBox .hint,#fanBox .hint{color:var(--mute);margin:0 0 10px}
+#wrapBox .words,#fanBox .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 #wrapBox .nums{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;max-width:520px}
 #cutMsg,#cutLimit{color:var(--mute);margin:8px 0 0;min-height:1.5em}
 </style>
@@ -215,7 +219,7 @@ html.show-app-banner .app-banner{display:none}
       <section>
         <h2>effect</h2>
         <p class="hint">how one photo becomes the next.</p>
-        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button><button data-v="pieces">piece by piece<span class="new">new</span></button><button data-v="window">through the window<span class="new">new</span></button><button data-v="wrap">2026 wrap<span class="new">new</span></button></div>
+        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button><button data-v="pieces">piece by piece<span class="new">new</span></button><button data-v="window">through the window<span class="new">new</span></button><button data-v="wrap">2026 wrap<span class="new">new</span></button><button data-v="drift">photo drift<span class="new">new</span></button><button data-v="fan">card fan<span class="new">new</span></button></div>
       </section>
 
       <section>
@@ -314,6 +318,20 @@ html.show-app-banner .app-banner{display:none}
         <h3>your year in numbers</h3>
         <p class="hint">up to four, if you like. leave them empty and this part is skipped.</p>
         <div class="nums" id="wrapNumbers"></div>
+      </section>
+
+      <section id="driftBox" hidden>
+        <h2>photo drift</h2>
+        <p class="hint">your photos light up in the dark, then it dives in and cuts through them. the first photo is the place behind the others, the last is where it ends. best with 12 or more; it uses the first 24.</p>
+      </section>
+
+      <section id="fanBox" hidden>
+        <h2>card fan</h2>
+        <p class="hint">up to 12 photos, one card each, in order. portrait photos fit the cards best.</p>
+        <label class="field"><span>title</span><input type="text" data-key="fTitle" data-beat="4" maxlength="28"></label>
+        <h3>on each card</h3>
+        <p class="hint">a month, a date, a place or a film recipe.</p>
+        <div class="words" id="fanLabels"></div>
       </section>
 
       <section id="tilesBox">
@@ -457,6 +475,8 @@ window.SAMPLES = [
 ];
 </script>
 <script src="/reel/wrap.js?v=1"></script>
+<script src="/reel/drift.js?v=1"></script>
+<script src="/reel/fan.js?v=1"></script>
 <script>
 'use strict';
 
@@ -519,6 +539,8 @@ const S = {
   ...Object.fromEntries(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].map((m, k) => ['yLabel' + k, m])),
   ...Object.fromEntries(['loud', 'quiet', 'mine'].map((w, k) => ['yWord' + k, w])),
   ...Object.fromEntries([0, 1, 2, 3].flatMap(k => [['yNum' + k, ''], ['yOf' + k, '']])),
+  // card fan: its title, and a label per card
+  fTitle: 'my 2026', ...Object.fromEntries(['jan', 'feb', 'march', 'april', 'may', 'june', 'july', 'aug', 'sept', 'oct', 'nov', 'dec'].map((m, k) => ['fLabel' + k, m])),
 };
 const STREAK_FPS = 30;   // streak frames change at this rate, whatever the screen refresh
 
@@ -594,7 +616,7 @@ function gridDims() {
 // iPhone Safari caps the memory all of a page's canvases can hold, and it frees a dropped canvas late,
 // so a copy that is no longer needed is emptied right away. Past the cap a new canvas has no context.
 function freeCanvas(c) { if (c && c.getContext) c.width = c.height = 0; }
-function invalidateBoxes() { photos.concat(teaser).forEach(p => { wrap.free(p); freeCanvas(p.box); freeCanvas(p.hi); freeCanvas(p.thumb); p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
+function invalidateBoxes() { photos.concat(teaser).forEach(p => { wrap.free(p); drift.free(p); fan.free(p); freeCanvas(p.box); freeCanvas(p.hi); freeCanvas(p.thumb); p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
 // Pull back zooms ~9x into a photo, so it needs a large copy, with grain baked in at that size so the
 // grain blows up into the soft, mottled texture of the reference. Only two photos are ever drawn large
@@ -791,6 +813,20 @@ function wrapFonts() {                                      // asked for again o
   return wrapFontsReady;
 }
 
+const drift = makeDrift(ctx);         // photo drift, drawn by reel/drift.js
+
+// ---------- card fan ----------
+// Drawn by reel/fan.js.
+const fan = makeFan(ctx);
+for (let k = 0; k < fan.most; k++) wrapField('fanLabels', 'fLabel' + k, fan.spin + k * fan.each + 1, `on card ${k + 1}`);
+const fanWords = () => ({ title: S.fTitle.normalize('NFC').trim(), labels: Array.from({ length: fan.most }, (_, k) => S['fLabel' + k].normalize('NFC').trim()) });
+let fanFontsFor = '', fanReady = Promise.resolve();
+function fanFonts() {                                       // asked for again only when the words change
+  const said = fanWords(), key = JSON.stringify(said);
+  if (key !== fanFontsFor) { fanFontsFor = key; fanReady = fan.fonts(said).then(() => { if (!playing && S.effect === 'fan') draw(cursor); }); }
+  return fanReady;
+}
+
 // ---------- timeline ----------
 let timeline = { segs: [], total: 0 };
 function rebuild() {
@@ -803,6 +839,8 @@ function rebuild() {
   else if (S.effect === 'pieces') t = pieceSegs(segs);
   else if (S.effect === 'window') t = windowSegs(segs);
   else if (S.effect === 'wrap') { if (photos.length) { t = wrap.total(wrapWords()); segs.push({ type: 'wrap', t0: 0, t1: t }); } wrapFonts(); }
+  else if (S.effect === 'drift') { if (photos.length) { t = drift.total(photos); segs.push({ type: 'drift', t0: 0, t1: t }); } }
+  else if (S.effect === 'fan') { if (photos.length) { t = fan.total(photos.length); segs.push({ type: 'fan', t0: 0, t1: t }); } fanFonts(); }
   else photos.forEach((p, i) => {
     const wob = 1 + S.jitter * (hash(i, S.seed, 3, 3) * 2 - 1);
     const hold = Math.max(0.05, S.hold * wob) + (i === photos.length - 1 ? S.endHold : 0);
@@ -822,6 +860,8 @@ function drawFrame(t) {
   if (!photos.length) { drawEmpty(); return; }
   const seg = timeline.segs.find(s => t < s.t1) || timeline.segs[timeline.segs.length - 1];
   if (seg.type === 'wrap') { wrap.draw(t, photos, wrapWords()); return; }
+  if (seg.type === 'drift') { drift.draw(t, photos); return; }
+  if (seg.type === 'fan') { fan.draw(t, photos, fanWords()); return; }
   if (seg.type === 'zoom') { drawZoom(seg, t); drawCaption(); return; }
   if (seg.type === 'window') { drawWindowSeg(seg, t); drawCaption(); return; }
   if (S.effect === 'sheet') { drawSheetSeg(seg, t); drawCaption(); return; }
@@ -1012,7 +1052,7 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 const easeOut = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * clamp01(x));
 const easeDive = x => { x = clamp01(x); return x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4; };
 const easePop = x => { x = clamp01(x) - 1; return 1 + 2.4 * x ** 3 + 1.4 * x ** 2; };   // lands with a small overshoot
-const beatLen = () => S.effect === 'wrap' ? wrap.beat : 60 / S.bpm;
+const beatLen = () => S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift' ? wrap.beat : 60 / S.bpm;
 
 // The nine photos the reel opens and closes on: spread over the whole set, the first in the middle.
 function openingNine() {
@@ -1468,7 +1508,7 @@ const FEATURED_BEAT = 0.085;         // the first beat after that point: the con
 // The wrap with numbers is longer than what is left of the track from there, so it starts one bar earlier.
 function featuredStart() {
   if (S.effect === 'wrap') return FEATURED_START + FEATURED_BEAT - (timeline.total > 33.5 ? 4 * wrap.beat : 0);
-  return FEATURED_START + (S.effect === 'sheet' || S.effect === 'pieces' ? FEATURED_BEAT : 0);
+  return FEATURED_START + (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'fan' || S.effect === 'drift' ? FEATURED_BEAT : 0);
 }
 let featBuf = null;
 // Decoded without the page's AudioContext, which the browser only lets start inside a click.
@@ -1481,6 +1521,7 @@ const featPromise = fetch('/audio/vintage-vuitton.m4a')
 async function soundReady() {
   if (S.effect === 'pieces' && piecePhotos() === teaser) await loadTeaser();   // its timing is the sound's timing
   if (S.effect === 'wrap') await wrapFonts();
+  if (S.effect === 'fan') await fanFonts();
   if (soundMode === 'feat') await featPromise;
   if (soundMode === 'gen') for (let score; score !== scorePromise;) { score = scorePromise; await score; }  // photos still loading replace it
 }
@@ -1634,11 +1675,11 @@ async function renderScore() {
     dust(oc, noise, total, master);
     return oc.startRendering();
   }
-  if (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'wrap') {
-    // Contact sheet, piece by piece and the 2026 wrap: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
+  if (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift') {
+    // Contact sheet, piece by piece, the 2026 wrap, photo drift and the card fan: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
     const bar = 4 * beatLen();
     for (let t = 0, n = 0; t < timeline.total; t += bar, n++) pad(oc, CHORDS[n % CHORDS.length], t, Math.min(t + bar, timeline.total), master, verb);
-    (S.effect === 'sheet' ? sheetSounds() : S.effect === 'wrap' ? wrap.sounds(wrapWords()) : pieceSounds()).forEach(([t, kind], n) => {
+    (S.effect === 'sheet' ? sheetSounds() : S.effect === 'wrap' ? wrap.sounds(wrapWords()) : S.effect === 'drift' ? drift.sounds(photos) : S.effect === 'fan' ? fan.sounds(photos.length) : pieceSounds()).forEach(([t, kind], n) => {
       const chord = CHORDS[Math.floor(t / bar + 1e-6) % CHORDS.length];
       if (kind === 'dive') whoosh(oc, noise, t, beatLen(), master, verb, n);
       else if (kind === 'ring') flick(oc, noise, t + 0.1, master, verb, n);
@@ -1770,7 +1811,7 @@ function lockPlayback(locked) {
   document.querySelectorAll('[data-key=effect] button').forEach(b => b.disabled = locked);
   $('featured').inert = locked;        // its links leave the page, and its preview would play over the recording
   if (locked) stopPreview();
-  $('cutView').inert = $('winView').inert = $('wrapBox').inert = locked;   // a new number changes how long the wrap is
+  $('cutView').inert = $('winView').inert = $('wrapBox').inert = $('fanBox').inert = locked;   // a new number changes how long the wrap is
   document.querySelector('a.fonder').inert = locked;  // opening the App Store would stop the recording
 }
 
@@ -2174,9 +2215,9 @@ function syncOutputs() {
   const zoom = S.effect === 'zoom';
   const sheet = S.effect === 'sheet', tiles = S.effect === 'tiles';
   const pieces = S.effect === 'pieces', through = S.effect === 'window';
-  const wrapped = S.effect === 'wrap';
-  $('windowBox').hidden = !through; $('wrapBox').hidden = !wrapped;
-  document.querySelectorAll('.notWrap').forEach(el => el.hidden = wrapped);
+  const wrapped = S.effect === 'wrap', fanned = S.effect === 'fan', drifting = S.effect === 'drift';
+  $('windowBox').hidden = !through; $('wrapBox').hidden = !wrapped; $('fanBox').hidden = !fanned; $('driftBox').hidden = !drifting;
+  document.querySelectorAll('.notWrap').forEach(el => el.hidden = wrapped || fanned || drifting);
   $('make').classList.toggle('locked', locked());
   $('piecesBox').hidden = !pieces; $('gate').hidden = opened; $('cutSamples').hidden = !opened || !onlySamples();
   $('zoomBox').hidden = !zoom; $('tilesBox').hidden = !tiles; $('sheetBox').hidden = !sheet;
@@ -2190,7 +2231,7 @@ function syncOutputs() {
   $('zSettleOut').textContent = S.zSettle.toFixed(2) + ' s';
   $('grainOut').textContent = Math.round(S.grain * 100) + '%';
   $('zFadeOut').textContent = Math.round(S.zFade * 100) + '%';
-  $('shapeTip').textContent = (sheet && S.sAspect < 1) || (pieces && S.pAspect < 1) || (through && S.wAspect < 1) || wrapped ? 'portrait' : 'landscape';
+  $('shapeTip').textContent = (sheet && S.sAspect < 1) || (pieces && S.pAspect < 1) || (through && S.wAspect < 1) || wrapped || fanned || drifting ? 'portrait' : 'landscape';
   $('bpmOut').textContent = $('pBpmOut').textContent = Math.round(S.bpm);
   $('pHoldOut').textContent = S.pHold;
   $('sHoldOut').textContent = S.sHold;
