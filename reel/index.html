@@ -226,7 +226,7 @@ html.show-app-banner .app-banner{display:none}
       <section>
         <h2>effect</h2>
         <p class="hint">how one photo becomes the next.</p>
-        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button><button data-v="pieces">piece by piece<span class="new">new</span></button><button data-v="window">through the window<span class="new">new</span></button><button data-v="wrap">2026 wrap<span class="new">new</span></button><button data-v="drift">photo drift<span class="new">new</span></button><button data-v="fan">card fan<span class="new">new</span></button><button data-v="keepers">the keepers<span class="new">new</span></button></div>
+        <div class="seg" data-key="effect"><button data-v="tiles">tile by tile</button><button data-v="zoom">pull back</button><button data-v="sheet">contact sheet</button><button data-v="pieces">piece by piece<span class="new">new</span></button><button data-v="window">through the window<span class="new">new</span></button><button data-v="wrap">2026 wrap<span class="new">new</span></button><button data-v="drift">photo drift<span class="new">new</span></button><button data-v="fan">card fan<span class="new">new</span></button><button data-v="keepers">the keepers<span class="new">new</span></button><button data-v="round">the round room<span class="new">new</span></button></div>
       </section>
 
       <section>
@@ -348,6 +348,16 @@ html.show-app-banner .app-banner{display:none}
         <h3>a name for each roll</h3>
         <p class="hint">a month, a place, a season. leave one empty and nothing is written.</p>
         <div class="words" id="keeperNames"></div>
+      </section>
+
+      <section id="roundBox" hidden>
+        <h2>the round room</h2>
+        <p class="hint">your photos on one curved wall: they fill it, cut past, and slide away. portrait photos stand side by side, a landscape one can fill the wall. the last photo is where it ends. best with 12 or more; it uses the first 24.</p>
+        <div class="grid2">
+          <label class="field"><span>curve <b id="rCurveOut"></b></span><input type="range" data-key="rCurve" min="0" max="1.5" step="0.1"></label>
+          <div class="field"><span>fast cuts</span><div class="seg" data-key="rCut"><button data-v="0.5">every half beat</button><button data-v="1">every beat</button></div></div>
+          <div class="field"><span>black and white to colour</span><div class="seg" data-key="rColour"><button data-v="1">on</button><button data-v="0">off</button></div></div>
+        </div>
       </section>
 
       <section id="tilesBox">
@@ -494,6 +504,7 @@ window.SAMPLES = [
 <script src="/reel/drift.js?v=1"></script>
 <script src="/reel/fan.js?v=1"></script>
 <script src="/reel/keepers.js?v=1"></script>
+<script src="/reel/round.js?v=1"></script>
 <script>
 'use strict';
 
@@ -560,6 +571,8 @@ const S = {
   fTitle: 'my 2026', ...Object.fromEntries(['jan', 'feb', 'march', 'april', 'may', 'june', 'july', 'aug', 'sept', 'oct', 'nov', 'dec'].map((m, k) => ['fLabel' + k, m])),
   // the keepers: a name per roll, and the line written at the end
   kLine: 'the keepers, 2026', ...Object.fromEntries(['winter', 'spring', 'summer', 'away', 'nights', 'december'].map((m, k) => ['kName' + k, m])),
+  // the round room: how curved the wall is (1 as measured from the sixth reference), beats per fast cut, and the change to colour
+  rCurve: 1, rCut: 0.5, rColour: 1,
 };
 const STREAK_FPS = 30;   // streak frames change at this rate, whatever the screen refresh
 
@@ -635,7 +648,7 @@ function gridDims() {
 // iPhone Safari caps the memory all of a page's canvases can hold, and it frees a dropped canvas late,
 // so a copy that is no longer needed is emptied right away. Past the cap a new canvas has no context.
 function freeCanvas(c) { if (c && c.getContext) c.width = c.height = 0; }
-function invalidateBoxes() { photos.concat(teaser).forEach(p => { wrap.free(p); drift.free(p); fan.free(p); keepers.free(p); freeCanvas(p.box); freeCanvas(p.hi); freeCanvas(p.thumb); p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
+function invalidateBoxes() { photos.concat(teaser).forEach(p => { wrap.free(p); drift.free(p); fan.free(p); keepers.free(p); round.free(p); freeCanvas(p.box); freeCanvas(p.hi); freeCanvas(p.thumb); p.box = null; p.hi = null; p.thumb = null; }); patternCache.clear(); }
 
 // Pull back zooms ~9x into a photo, so it needs a large copy, with grain baked in at that size so the
 // grain blows up into the soft, mottled texture of the reference. Only two photos are ever drawn large
@@ -860,6 +873,9 @@ function keeperFonts() {                                    // asked for again o
   return keepersReady;
 }
 
+const round = makeRound(ctx);         // the round room, drawn by reel/round.js
+const roundLook = () => ({ curve: S.rCurve, cut: S.rCut, colour: S.rColour });
+
 // ---------- timeline ----------
 let timeline = { segs: [], total: 0 };
 function rebuild() {
@@ -875,6 +891,7 @@ function rebuild() {
   else if (S.effect === 'drift') { if (photos.length) { t = drift.total(photos); segs.push({ type: 'drift', t0: 0, t1: t }); } }
   else if (S.effect === 'fan') { if (photos.length) { t = fan.total(photos.length); segs.push({ type: 'fan', t0: 0, t1: t }); } fanFonts(); }
   else if (S.effect === 'keepers') { if (photos.length) { t = keepers.total(photos); segs.push({ type: 'keepers', t0: 0, t1: t }); } keeperFonts(); showRollNames(); }
+  else if (S.effect === 'round') { if (photos.length) { t = round.total(); segs.push({ type: 'round', t0: 0, t1: t }); } }
   else photos.forEach((p, i) => {
     const wob = 1 + S.jitter * (hash(i, S.seed, 3, 3) * 2 - 1);
     const hold = Math.max(0.05, S.hold * wob) + (i === photos.length - 1 ? S.endHold : 0);
@@ -897,6 +914,7 @@ function drawFrame(t) {
   if (seg.type === 'drift') { drift.draw(t, photos); return; }
   if (seg.type === 'fan') { fan.draw(t, photos, fanWords()); return; }
   if (seg.type === 'keepers') { keepers.draw(t, photos, keeperWords()); return; }
+  if (seg.type === 'round') { round.draw(t, photos, roundLook()); return; }
   if (seg.type === 'zoom') { drawZoom(seg, t); drawCaption(); return; }
   if (seg.type === 'window') { drawWindowSeg(seg, t); drawCaption(); return; }
   if (S.effect === 'sheet') { drawSheetSeg(seg, t); drawCaption(); return; }
@@ -1087,7 +1105,7 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 const easeOut = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * clamp01(x));
 const easeDive = x => { x = clamp01(x); return x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4; };
 const easePop = x => { x = clamp01(x) - 1; return 1 + 2.4 * x ** 3 + 1.4 * x ** 2; };   // lands with a small overshoot
-const beatLen = () => S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers' ? wrap.beat : 60 / S.bpm;
+const beatLen = () => S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers' || S.effect === 'round' ? wrap.beat : 60 / S.bpm;
 
 // The nine photos the reel opens and closes on: spread over the whole set, the first in the middle.
 function openingNine() {
@@ -1543,7 +1561,7 @@ const FEATURED_BEAT = 0.085;         // the first beat after that point: the con
 // The wrap with numbers is longer than what is left of the track from there, so it starts one bar earlier.
 function featuredStart() {
   if (S.effect === 'wrap') return FEATURED_START + FEATURED_BEAT - (timeline.total > 33.5 ? 4 * wrap.beat : 0);
-  return FEATURED_START + (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers' ? FEATURED_BEAT : 0);
+  return FEATURED_START + (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers' || S.effect === 'round' ? FEATURED_BEAT : 0);
 }
 let featBuf = null;
 // Decoded without the page's AudioContext, which the browser only lets start inside a click.
@@ -1711,11 +1729,11 @@ async function renderScore() {
     dust(oc, noise, total, master);
     return oc.startRendering();
   }
-  if (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers') {
-    // Contact sheet, piece by piece, the 2026 wrap, photo drift, the card fan and the keepers: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
+  if (S.effect === 'sheet' || S.effect === 'pieces' || S.effect === 'wrap' || S.effect === 'fan' || S.effect === 'drift' || S.effect === 'keepers' || S.effect === 'round') {
+    // Contact sheet, piece by piece, the 2026 wrap, photo drift, the card fan, the keepers and the round room: a chord every four beats, and a tick, pluck, pencil stroke or whoosh on each change.
     const bar = 4 * beatLen();
     for (let t = 0, n = 0; t < timeline.total; t += bar, n++) pad(oc, CHORDS[n % CHORDS.length], t, Math.min(t + bar, timeline.total), master, verb);
-    (S.effect === 'sheet' ? sheetSounds() : S.effect === 'wrap' ? wrap.sounds(wrapWords()) : S.effect === 'drift' ? drift.sounds(photos) : S.effect === 'fan' ? fan.sounds(photos.length) : S.effect === 'keepers' ? keepers.sounds(photos) : pieceSounds()).forEach(([t, kind], n) => {
+    (S.effect === 'sheet' ? sheetSounds() : S.effect === 'wrap' ? wrap.sounds(wrapWords()) : S.effect === 'drift' ? drift.sounds(photos) : S.effect === 'fan' ? fan.sounds(photos.length) : S.effect === 'keepers' ? keepers.sounds(photos) : S.effect === 'round' ? round.sounds(photos, roundLook()) : pieceSounds()).forEach(([t, kind], n) => {
       const chord = CHORDS[Math.floor(t / bar + 1e-6) % CHORDS.length];
       if (kind === 'dive') whoosh(oc, noise, t, beatLen(), master, verb, n);
       else if (kind === 'ring') flick(oc, noise, t + 0.1, master, verb, n);
@@ -1847,7 +1865,7 @@ function lockPlayback(locked) {
   document.querySelectorAll('[data-key=effect] button').forEach(b => b.disabled = locked);
   $('featured').inert = locked;        // its links leave the page, and its preview would play over the recording
   if (locked) stopPreview();
-  $('cutView').inert = $('winView').inert = $('wrapBox').inert = $('fanBox').inert = $('keepersBox').inert = locked;   // a new number changes how long the wrap is
+  $('cutView').inert = $('winView').inert = $('wrapBox').inert = $('fanBox').inert = $('keepersBox').inert = $('roundBox').inert = locked;   // a new number changes how long the wrap is
   document.querySelector('a.fonder').inert = locked;  // opening the App Store would stop the recording
 }
 
@@ -2253,9 +2271,9 @@ function syncOutputs() {
   const zoom = S.effect === 'zoom';
   const sheet = S.effect === 'sheet', tiles = S.effect === 'tiles';
   const pieces = S.effect === 'pieces', through = S.effect === 'window';
-  const wrapped = S.effect === 'wrap', fanned = S.effect === 'fan', drifting = S.effect === 'drift', kept = S.effect === 'keepers';
-  $('windowBox').hidden = !through; $('wrapBox').hidden = !wrapped; $('fanBox').hidden = !fanned; $('driftBox').hidden = !drifting; $('keepersBox').hidden = !kept;
-  document.querySelectorAll('.notWrap').forEach(el => el.hidden = wrapped || fanned || drifting || kept);
+  const wrapped = S.effect === 'wrap', fanned = S.effect === 'fan', drifting = S.effect === 'drift', kept = S.effect === 'keepers', rounded = S.effect === 'round';
+  $('windowBox').hidden = !through; $('wrapBox').hidden = !wrapped; $('fanBox').hidden = !fanned; $('driftBox').hidden = !drifting; $('keepersBox').hidden = !kept; $('roundBox').hidden = !rounded;
+  document.querySelectorAll('.notWrap').forEach(el => el.hidden = wrapped || fanned || drifting || kept || rounded);
   $('make').classList.toggle('locked', locked());
   $('piecesBox').hidden = !pieces; $('gate').hidden = opened; $('cutSamples').hidden = !opened || !onlySamples();
   $('zoomBox').hidden = !zoom; $('tilesBox').hidden = !tiles; $('sheetBox').hidden = !sheet;
@@ -2269,7 +2287,8 @@ function syncOutputs() {
   $('zSettleOut').textContent = S.zSettle.toFixed(2) + ' s';
   $('grainOut').textContent = Math.round(S.grain * 100) + '%';
   $('zFadeOut').textContent = Math.round(S.zFade * 100) + '%';
-  $('shapeTip').textContent = kept ? 'landscape or portrait' : (sheet && S.sAspect < 1) || (pieces && S.pAspect < 1) || (through && S.wAspect < 1) || wrapped || fanned || drifting ? 'portrait' : 'landscape';
+  $('shapeTip').textContent = kept || rounded ? 'landscape or portrait' : (sheet && S.sAspect < 1) || (pieces && S.pAspect < 1) || (through && S.wAspect < 1) || wrapped || fanned || drifting ? 'portrait' : 'landscape';
+  $('rCurveOut').textContent = Math.round(S.rCurve * 100) + '%';
   $('bpmOut').textContent = $('pBpmOut').textContent = Math.round(S.bpm);
   $('pHoldOut').textContent = S.pHold;
   $('sHoldOut').textContent = S.sHold;

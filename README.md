@@ -37,7 +37,7 @@ edit the sources below, then rebuild.
 - **Tests:** `python3 -m unittest discover -s tests -v` runs the build/string/image
   checks. `HOME_SHOTS=1 python3 -m unittest discover -s tests -v` additionally runs
   the headless-Chrome overflow check.
-  `node --test tests/keepers.test.js` checks the reel page's keepers effect.
+  `node --test tests/keepers.test.js` checks the reel page's keepers effect, and `tests/round.test.js` the round room.
 - **Shots:** `python3 tools/shots.py --overflow <path> <width>`,
   `python3 tools/shots.py --lang-bar` and `python3 tools/shots.py --matrix <outdir>`
   (screenshots every chapter across widths, languages, motion/reduced-motion and
@@ -100,7 +100,7 @@ like every other page.
 - **Reels made:** the page reads and bumps `https://api.fondercam.online/reel/made`, a tiny counter on the
   VPS (`server/main.mjs` in the prototype repo, pm2 app `reel-counter` behind Caddy). If it can't be
   reached, the count just stays hidden.
-- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece", "through the window", "2026 wrap", "photo drift", "card fan" and "the keepers". The contact sheet counts everything in beats
+- **Effects:** "tile by tile", "pull back", "contact sheet", "piece by piece", "through the window", "2026 wrap", "photo drift", "card fan", "the keepers" and "the round room". The contact sheet counts everything in beats
   (`bpm`, 126.7 by default, the featured track's tempo from its start point), so its changes land on the
   music. It has its own photo shape (full screen by default) and opens and closes on the same nine photos,
   so the reel loops.
@@ -128,6 +128,10 @@ like every other page.
   the featured track, 5 to 12 s. It uses the first 24 photos, in up to six rolls (`plan`); when more than half are upright, the frames are too.
   The roll names and the closing line are fields on the page. The canister (`img/reel/kiosk-neg.webp`) is the app's own Kiosk Neg art. The five letters are
   outlines printed by `tools/recap_letters.swift` from free fonts (`fonts/OFL-recap-letters.txt`), so no font loads for them. Bump `?v=` when it changes.
+- **The round room:** one curved band on black. Panels fill it, photos cut past, a slit opens to colour and closes, a two-row wall fills up, and
+  the band slides to the last photo and off. Drawn by `reel/round.js` (`makeRound`): the band is laid out flat on a spare canvas, then bent column by
+  column. 36 beats of the featured track (17 s) for any number of photos; it uses the first 24 and shows some more than once. Portrait photos are always panels;
+  only a landscape one fills the band. The curve, the pace of the cuts and the black and white opening are settings. Bump `?v=` when it changes.
 - **Featured sound:** "vintage vuitton" by earfzilla (`audio/vintage-vuitton.m4a` and `.jpg`), used with his
   agreement. It is picked by default, except in piece by piece, which starts with "made for it". It starts 53 s in; the card links to Spotify and his Instagram.
 
