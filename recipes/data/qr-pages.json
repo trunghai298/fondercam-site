@@ -97,7 +97,7 @@
       ],
       "payload": "Rm9ybWF0OiBmb25kZXIvMQpOYW1lOiBTdHVjY28gU3VuIDQwMApGcm9tOiBGb25kZXIKU2hhcmVkOiAyMDI2LTEyLTExClNvdXJjZTogc3R1Y2Nvc3VuCgpCYXNlOiBTdHVjY28gU3VuIDQwMApEeW5hbWljIFJhbmdlOiAxMDAKSGlnaGxpZ2h0OiAtMQpTaGFkb3c6IDAKQ29sb3I6ICszCkNvbG9yIENocm9tZTogT2ZmCkNvbG9yIENocm9tZSBCbHVlOiBTdHJvbmcKV0I6IEF1dG8gNTIwMEsgUjAgQjAKQ2xhcml0eTogKzEKU2hhcnBuZXNzOiArMgpHcmFpbjogMjUgLyBTbWFsbApIYWxhdGlvbjogMApWaWduZXR0ZTogMApDaGFyYWN0ZXI6IERheSBUcmlwIE5lZwpEcmlmdDogMApCbGVlZDogNQpDb21wcmVzczogNQpIU0wgUmVkOiBIdWUgKzE1IC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzEwCkhTTCBPcmFuZ2U6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMjAgLyBMdW1pbmFuY2UgKzE1CkhTTCBZZWxsb3c6IEh1ZSAwIC8gU2F0dXJhdGlvbiArMTAgLyBMdW1pbmFuY2UgKzUKSFNMIEdyZWVuOiBIdWUgMCAvIFNhdHVyYXRpb24gKzEwIC8gTHVtaW5hbmNlIDAKSFNMIEFxdWE6IEh1ZSAwIC8gU2F0dXJhdGlvbiArODAgLyBMdW1pbmFuY2UgMApIU0wgQmx1ZTogSHVlIC04MCAvIFNhdHVyYXRpb24gKzM1IC8gTHVtaW5hbmNlIDAKQ3VydmU6IDAsNSAvIDY0LDU2IC8gMTI4LDEyMiAvIDIxNywyMTIgLyAyNTUsMjQyCkN1cnZlIFJlZDogMCw4IC8gMjU1LDI0NQpDdXJ2ZSBHcmVlbjogMCwzIC8gMjU1LDI0OQpDdXJ2ZSBCbHVlOiAwLDMgLyAyNTUsMjU1",
       "note": "From Fonder 2.0, this page opens the recipe in the app with all its settings. It's a Pro recipe on the Day Trip Neg film: keeping it and shooting with it needs Fonder's one-time unlock.",
-      "opensIn": "2.0"
+      "opensIn": null
     },
     {
       "id": "harbour-chrome",
