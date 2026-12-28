@@ -94,6 +94,12 @@ header{padding:clamp(28px,6vw,88px) 0 clamp(24px,4vw,48px)}
 h1{font:400 clamp(44px,8vw,120px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
 h1 i{color:var(--mute);white-space:nowrap}
 header p{margin:20px 0 0;color:var(--mute);max-width:52ch}
+header .mine{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;max-width:none}
+.mine span{flex-basis:100%;color:var(--ink)}
+.watch{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px 0 18px;border-radius:999px;background:#d3225f;color:#fff;font-size:19px;font-weight:600;text-decoration:none}
+.watch:hover{background:#b0184d}
+.watch svg{width:24px;height:24px;fill:currentColor}
+@media (max-width:480px){.watch{flex:1 1 100%;justify-content:center}}
 .app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,56px);align-items:start}
 .stage{position:sticky;top:16px}
 .screen{aspect-ratio:9/16;width:min(100%,calc((100svh - 150px)*9/16));margin:0 auto;background:#000;outline:1px solid var(--line)}
@@ -203,6 +209,7 @@ html.show-app-banner .app-banner{display:none}
   <header>
     <h1>your photos, <i>still moving.</i></h1>
     <p>your photos on a sheet of graph paper, each one turning into the next. pick an effect, preview it here, then save a 9:16 video.</p>
+    <p class="mine"><span>my 2026, in two reels. both effects are below.</span><a class="watch" href="https://www.instagram.com/reel/DhfKd-SSypr/" data-reel="fan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>watch the card fan</a><a class="watch" href="https://www.instagram.com/reel/DhRkWtAyTFv/" data-reel="wrap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>watch the 2026 wrap</a></p>
   </header>
 
   <div class="app">
@@ -1915,6 +1922,7 @@ $('useSamples').onclick = () => { pause(); useSamples(); track('samples_use'); }
 $('save').addEventListener('click', () => track('video_save', { effect: S.effect }));
 document.querySelector('nav a.ig').addEventListener('click', () => track('instagram_click', { from: 'nav' }));
 document.querySelector('.tagme a.ig').addEventListener('click', () => track('instagram_click', { from: 'save' }));
+document.querySelectorAll('.mine a').forEach(a => a.addEventListener('click', () => track('instagram_click', { from: `reel_${a.dataset.reel}` })));
 document.querySelector('a.fonder').addEventListener('click', () => track('fonder_click', { from: 'save' }));
 $('clearPhotos').onclick = () => { pause(); cursor = 0; setPhotos([]); };
 $('music').onchange = async e => {
