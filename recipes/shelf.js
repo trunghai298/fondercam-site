@@ -5,7 +5,7 @@
 //
 // Without this script every canister is a plain link to its film's page. Without the 3D, or if any of
 // it fails (a lost context included), the panel shows the canister's picture instead.
-import { addLights, loadImage, loadProfile, makeCanister } from '/home/canister3d.js';
+import { addLights, loadCanister, makeCanister } from '/home/canister3d.js';
 
 const shelf = document.querySelector('.shelf');
 const dialog = document.querySelector('.shelf-pick');
@@ -125,7 +125,7 @@ function getEngine() {
 
 function getAssets(fid) {
   if (!assets.has(fid)) {
-    const p = Promise.all([loadProfile(fid), loadImage(`/img/films3d/${fid}.webp`)]);
+    const p = loadCanister(fid);
     p.catch(() => assets.delete(fid));
     assets.set(fid, p);
   }
@@ -133,28 +133,28 @@ function getAssets(fid) {
 }
 
 // The canvas fills the screen and its world units are CSS pixels on the z = 0 plane, so a canister
-// can be laid over any picture of it: the profile says where the canister sits in its square art.
+// can be laid over any picture of it: its `art` says where the canister sits in the square picture.
 function fit() {
   const { renderer, camera } = engine, W = innerWidth, H = innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 2)); renderer.setSize(W, H, false);
   camera.aspect = W / H; camera.position.set(0, 0, H / 2 / Math.tan(7 * Math.PI / 180)); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
 }
-function over(img, profile) {
-  const r = img.getBoundingClientRect(), a = profile.art, k = r.height / a.size;
+function over(img, a) {
+  const r = img.getBoundingClientRect(), k = r.height / a.size;
   return { x: r.left + a.centre * k - innerWidth / 2, y: innerHeight / 2 - (r.top + (a.top + a.bottom) / 2 * k), h: (a.bottom - a.top) * k };
 }
-const slotOf = (s) => over(s.link.querySelector('.shelf-img'), s.profile);
+const slotOf = (s) => over(s.link.querySelector('.shelf-img'), s.art);
 
 async function start3d(s) {
-  const [eng, [profile, img]] = await Promise.all([getEngine(), getAssets(s.fid)]);
+  const [eng, canister] = await Promise.all([getEngine(), getAssets(s.fid)]);
   if (session !== s || s.closing) return;
   const { THREE, canvas, renderer, scene } = eng;
-  s.profile = profile;
-  s.can = makeCanister(THREE, renderer, profile, img).group;
+  s.made = makeCanister(THREE, renderer, canister);
+  s.can = s.made.group; s.art = s.made.art;
   scene.add(s.can);
   dialog.append(canvas);
   fit();
-  s.to = over(s.poster, profile);
+  s.to = over(s.poster, s.art);
   s.inPlace = performance.now() - s.t0 > LATE;                       // slow assets: turn in place, no flight
   s.from = s.inPlace ? s.to : slotOf(s);
   s.angle = 0; s.vel = 0; s.phase = 'in'; s.p0 = performance.now();
@@ -164,7 +164,7 @@ async function start3d(s) {
   // And once more when the card has stopped, in case the flight landed first.
   s.card.addEventListener('animationend', (e) => {
     if (e.target !== s.card || session !== s || !s.can || s.phase !== 'rest') return;
-    s.to = s.from = over(s.poster, s.profile); wake();
+    s.to = s.from = over(s.poster, s.art); wake();
   });
   bindDrag(s);
   wake();
@@ -176,7 +176,7 @@ function drop3d(s) {
   s.li.classList.remove('shelf-out');
   if (s.can && engine) {
     engine.scene.remove(s.can);
-    s.can.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+    s.made.dispose();
     engine.renderer.clear();
   }
   s.can = null;
@@ -211,7 +211,7 @@ function frame(now) {
   let t, z = 0;
   // The card rises into place as the canister flies (recipes/page.css, pick-in): keep the landing spot
   // on the card's picture as it moves, so the canister settles where the picture finally is.
-  if (s.phase === 'in') { s.to = over(s.poster, s.profile); if (s.inPlace) s.from = s.to; }
+  if (s.phase === 'in') { s.to = over(s.poster, s.art); if (s.inPlace) s.from = s.to; }
   if (s.phase === 'in' || s.phase === 'out') {
     // t runs 0 (in the slot) to 1 (in the panel); the canister comes towards you on the way and turns
     // once, so it leaves and arrives label-front, matching the picture on the shelf.
@@ -247,7 +247,7 @@ function frame(now) {
 let rt = 0;
 addEventListener('resize', () => {
   clearTimeout(rt);
-  rt = setTimeout(() => { const s = session; if (engine && s && s.can) { fit(); s.to = over(s.poster, s.profile); if (s.phase === 'rest') s.from = s.to; wake(); } }, 120);
+  rt = setTimeout(() => { const s = session; if (engine && s && s.can) { fit(); s.to = over(s.poster, s.art); if (s.phase === 'rest') s.from = s.to; wake(); } }, 120);
 });
 
 // Warm up: three.js once the page is idle, a film's label as the pointer reaches it.

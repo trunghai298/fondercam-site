@@ -1,5 +1,4 @@
-// Chapter 00 in 3D: "Load a roll". The film canister is the app's own (its lathe profile and
-// unrolled label are baked from the app's Canister3D.swift by tools/build_canister3d.py), laid
+// Chapter 00 in 3D: "Load a roll". The film canister is the app's own (home/canister3d.js), laid
 // exactly over the poster image the page paints first. Once the scene has drawn, the poster fades
 // out and the canister turns. Scrolling through the pinned hero pulls a strip of negatives out of
 // its slot, then one frame lifts off, grows into a print and develops.
@@ -11,7 +10,7 @@
 // something moves: the scroll, the short intro turn, a drag, or the idle sway and float while the
 // canister rests above the headline. Once it has landed there you can drag it round (sideways only:
 // vertical swipes still scroll), and it holds still while you do.
-import { addLights, loadImage, loadProfile, makeCanister } from './canister3d.js';
+import { addLights, loadCanister, loadImage, makeCanister } from './canister3d.js';
 
 const root = document.documentElement;
 const canvas = document.querySelector('#ch0 canvas.hero3d-canvas');
@@ -53,9 +52,8 @@ async function start() {
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fallback(); }, { once: true });
 
   const loadImg = loadImage;
-  const [profile, labelImg, printImg, ...frameImgs] = await Promise.all([
-    loadProfile(film),
-    loadImg(`/img/films3d/${film}.webp`),
+  const [canister, printImg, ...frameImgs] = await Promise.all([
+    loadCanister(film),
     loadImg(`/img/home/hero3d/${developId}-print.webp`),
     ...frameIds.map((id) => loadImg(`/img/home/hero3d/${id}.webp`)),
   ]);
@@ -73,13 +71,17 @@ async function start() {
   const scene = new THREE.Scene();
   const FOV = 14, camera = new THREE.PerspectiveCamera(FOV, 1, 10, 40000);
   addLights(THREE, scene);
-  const { group: can, bodyR } = makeCanister(THREE, renderer, profile, labelImg);
+  const { group: can, art: a, bodyR, lipX } = makeCanister(THREE, renderer, canister);
   scene.add(can);
   // A soft shadow behind and below, like the poster's drop shadow.
   const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return tex(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }));
   scene.add(shadow);
+
+  // The canister's lights are only its edges and glints: the rest of its light is its own studio. The
+  // strip and the print get theirs as an even warm glow of their own colour.
+  const daylight = (map = null) => ({ emissive: 0xffe9d2, emissiveIntensity: 0.3, emissiveMap: map });
 
   // ---------- the strip: negatives with an orange mask, sprocket holes cut out, a tongue leader ----------
   const FRAMES = frameImgs.length, LEADER = 0.55, PITCH = 1.086, TAIL = 1.6;          // in strip heights (35 mm film, 38 mm pitch)
@@ -111,7 +113,7 @@ async function start() {
   }
   const stripTex = tex(stripCanvas());
   const stripGeo = new THREE.PlaneGeometry(1, 1, 240, 1), stripUV = stripGeo.attributes.uv.array.slice();
-  const strip = new THREE.Mesh(stripGeo, new THREE.MeshStandardMaterial({ map: stripTex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.35 }));
+  const strip = new THREE.Mesh(stripGeo, new THREE.MeshStandardMaterial({ map: stripTex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.35, ...daylight(stripTex) }));
   strip.frustumCulled = false; scene.add(strip);
 
   // ---------- the print: a paper card with the photo, developing from negative to positive ----------
@@ -129,7 +131,7 @@ async function start() {
       }`,
   });
   const print = new THREE.Group(); scene.add(print);
-  const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.08 * 2 / 3 + 0.08), new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.7 }));
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.08 * 2 / 3 + 0.08), new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.7, ...daylight() }));
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 2 / 3), photoMat); photo.position.z = 0.002;
   // Lifted off the strip and towards the camera, the print always draws over the strip and canister:
   // sharing their depth let the strip's twist slice through its corner and show it through the holes.
@@ -145,7 +147,7 @@ async function start() {
     dpr = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 2);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.position.set(0, 0, H / 2 / Math.tan(FOV / 2 * Math.PI / 180)); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
-    const a = profile.art, k = pr.height / a.size;                                  // poster px per art px
+    const k = pr.height / a.size;                                  // poster px per art px
     canH = (a.bottom - a.top) * k;
     const cx = pr.left - cr.left + a.centre * k, cy = pr.top - cr.top + (a.top + a.bottom) / 2 * k;
     rest.set(cx - W / 2, H / 2 - cy, 0);
@@ -231,7 +233,7 @@ async function start() {
     }
     can.position.y += held * liftW * FLOAT * canH * Math.sin(now / 1000 / FLOAT_T * Math.PI * 2);
     can.updateMatrixWorld();
-    slit.set(bodyR + 0.02, -0.04, 0); can.localToWorld(slit);
+    slit.set(lipX, -0.126, 0); can.localToWorld(slit);
 
     // The strip: out over the first half of the pin, the leader first.
     const room = (W / 2 - slit.x) / stripH + 0.4;      // strip heights to the right edge of the screen

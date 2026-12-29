@@ -6,7 +6,7 @@
 // The image stays the page's picture: the 3D loads when the browser is idle (or on the first touch
 // of the canister), only with motion allowed, WebGL2 and no Save-Data, and anything that fails, a
 // lost context included, leaves the image showing. Frames are drawn only while it is on screen.
-import { addLights, loadImage, loadProfile, makeCanister } from '/home/canister3d.js';
+import { addLights, loadCanister, makeCanister } from '/home/canister3d.js';
 
 const wrap = document.querySelector('.film-canister-wrap');
 const poster = wrap && wrap.querySelector('.film-canister');
@@ -27,9 +27,8 @@ if (allowed) {
 }
 
 async function start() {
-  const film = poster.dataset.film;
-  const [THREE, profile, labelImg] = await Promise.all([
-    import('/vendor/three/0.185.0/three.module.min.js'), loadProfile(film), loadImage(`/img/films3d/${film}.webp`),
+  const [THREE, canister] = await Promise.all([
+    import('/vendor/three/0.185.0/three.module.min.js'), loadCanister(poster.dataset.film),
   ]);
 
   const canvas = document.createElement('canvas');
@@ -47,16 +46,16 @@ async function start() {
   const scene = new THREE.Scene();
   const FOV = 14, camera = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
   addLights(THREE, scene);
-  const { group: can } = makeCanister(THREE, renderer, profile, labelImg);
+  const { group: can, art: a } = makeCanister(THREE, renderer, canister);
   scene.add(can);
 
-  // Lay the canister over the image: the profile says where it sits in its square art.
+  // Lay the canister over the image: its `art` says where it sits in its square picture.
   function layout() {
     const cr = canvas.getBoundingClientRect(), pr = poster.getBoundingClientRect();
     const W = Math.max(1, cr.width), H = Math.max(1, cr.height);
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.position.set(0, 0, H / 2 / Math.tan(FOV / 2 * Math.PI / 180)); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
-    const a = profile.art, k = pr.height / a.size, canH = (a.bottom - a.top) * k;
+    const k = pr.height / a.size, canH = (a.bottom - a.top) * k;
     can.scale.setScalar(canH / 2);
     baseY = H / 2 - (pr.top - cr.top + (a.top + a.bottom) / 2 * k);
     can.position.set(pr.left - cr.left + a.centre * k - W / 2, baseY, 0);

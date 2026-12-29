@@ -586,7 +586,7 @@ html.hero3d .hero3d-caption{display:block;position:absolute;top:0;left:calc(50% 
 .board-img{position:absolute;width:128.4vw;aspect-ratio:1280/2186;left:-13.85vw;top:calc(50% - 160.5vw)}
 .board-img img{position:absolute;display:block}
 .board-photo{inset:0;width:100%;height:100%}
-.board-slot{left:65.703%;top:68.71%;width:10%;height:12.077%;opacity:0}
+.board-slot{left:62.5%;top:67.887%;width:17.5%;height:12.26%;opacity:0}
 html.hero3d-on .board-slot{opacity:1}
 @media (min-width:1200px){
   .board{--m:max(16px, (100vw - 1080px) / 2);--bw:min(calc(min(66svh, 640px) * .5856), calc(100vw - 910px - var(--m)));
