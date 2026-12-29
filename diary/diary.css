@@ -52,47 +52,91 @@ a{color:var(--accent);text-underline-offset:3px}
 .site-footer nav{display:flex;gap:18px;justify-content:center}
 .site-footer a{color:var(--paper-ink)}
 
-/* Page */
-main{max-width:680px;margin-inline:auto;padding:40px 16px 0}
-header.intro-head{display:grid;gap:12px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
-.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-h1{font:700 clamp(38px,8vw,60px)/1 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.meta{font-size:14px;color:var(--muted);margin:0}
-.lede{font-size:18px;color:var(--muted);margin:0;max-width:60ch}
-.lede-sub{font-size:15px}
-.summary{margin:28px 0 8px;padding:20px 22px;background:var(--accent-soft);border-radius:6px}
-.summary h2{margin:0 0 8px;font:600 18px/1.3 var(--display)}
-.summary p{margin:0 0 6px}
-h2{font:600 22px/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
-p,li{max-width:66ch}
-p{margin:0 0 12px}
+/* The page is a visual journal: pictures on charcoal, the roll in the safelight, words on paper. */
+main{overflow-x:clip}
+main [id]{scroll-margin-top:76px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1{font:700 clamp(39px,5.05vw,76px)/1 var(--display);letter-spacing:-.02em;margin:26px 0 14px;text-wrap:balance}
+h2{font:700 clamp(31px,3.7vw,50px)/1.04 var(--display);letter-spacing:-.018em;margin:6px 0 16px;text-wrap:balance}
+h3{font:600 24px/1.18 var(--display);letter-spacing:-.008em;margin:4px 0 10px;text-wrap:balance}
+:is(h2,h3)>a{color:inherit;text-decoration:none}
+:is(h2,h3)>a:hover{color:var(--accent)}
+p{max-width:58ch;margin:0 0 12px}
 ul{margin:0 0 12px;padding-left:20px}
-li{margin:4px 0}
+li{max-width:66ch;margin:4px 0}
 code{font:500 13px var(--mono);background:var(--plastic);padding:1px 5px;border-radius:3px}
-.num{font:500 12px/1 var(--mono);color:var(--accent);letter-spacing:.06em;margin-right:10px;font-variant-numeric:tabular-nums}
-nav.toc{margin:28px 0 0}
-nav.toc h2{font:600 18px/1.3 var(--display);margin:0 0 8px}
-nav.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:2px 20px}
-nav.toc li{margin:0}
-nav.toc a{display:block;padding:5px 0;color:var(--ink);text-decoration:none;font-size:15px}
-nav.toc a:hover{color:var(--accent)}
-.chapter{padding-top:44px;scroll-margin-top:72px}
-.chapter>h2{font-size:26px;display:flex;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--rule)}
-.intro{color:var(--muted)}
-.entry{padding-top:18px;scroll-margin-top:72px}
-.entry+.entry{margin-top:14px;border-top:1px dashed var(--rule)}
-.entry h3{font:600 19px/1.3 var(--display);margin:2px 0 8px}
-.entry h3 a{color:inherit;text-decoration:none}
-.entry h3 a:hover{color:var(--accent)}
-.date{font:500 12px/1.4 var(--mono);color:var(--muted);margin:0}
-figure{margin:18px 0 22px}
-figure img{display:block;width:100%;height:auto;border-radius:4px;background:var(--plastic)}
-figure.embed iframe{display:block;width:100%;border:0;border-radius:4px;background:var(--plastic)}
-figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:66ch}
-@media (min-width:760px){
-  figure{margin-inline:calc(-1 * min(140px, (100vw - 712px) / 2))}
-  figcaption{margin-inline:min(140px, (100vw - 712px) / 2)}
-}
+.date{font:500 13px/1.4 var(--mono);color:var(--muted);margin:0}
+main img{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{margin-top:10px;max-width:66ch;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+
+/* The date the app prints in the corner of a photo. Only on photos whose day is known. */
+.stamp{position:absolute;z-index:2;right:5%;bottom:6%;height:clamp(13px,1.7vw,21px);width:auto;fill:none;stroke:#ffa24d;stroke-width:2.3;
+  filter:drop-shadow(0 0 1.5px rgba(70,14,0,.95)) drop-shadow(0 0 4px rgba(255,96,10,.85));pointer-events:none}
+
+/* Opening: the photograph, the headline, one sentence. */
+.hero figure{position:relative}
+.hero .under{max-width:none;margin:10px 0 0;font-size:14px;color:var(--muted);text-wrap:balance}
+.hero .line{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:48ch;text-wrap:pretty}
+
+/* A story: on a phone the title, the picture, its names, then the words. */
+.spread{padding-top:clamp(72px,9vw,128px);display:flex;flex-direction:column}
+.spread>.words,.spread>figure{display:contents}
+.spread .date{order:1}.spread h2{order:2}.spread .frames{order:3}.spread .picks{order:4}.spread figcaption{order:5}
+.spread .words p:not(.date){order:6;margin:16px 0 0}.spread .more{order:7}
+.spread .frames{margin-inline:-20px}
+.frames{position:relative;overflow:hidden;background:var(--plastic)}
+
+/* A switch: photographs in one frame, one at a time, the new one fading in over the old one. Without
+   the script they stand one under the other, each with its name, and the buttons are not there. */
+.frame+.frame{margin-top:8px}
+.frame{position:relative}
+.frame::after,.tag{position:absolute;z-index:1;left:10px;bottom:10px;padding:3px 9px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font:500 13px/1.45 var(--body)}
+.frame::after{content:attr(data-name)}
+.js .frame::after{content:none}
+.js .switch .frames{cursor:pointer}
+.js .frame+.frame{position:absolute;inset:0;margin:0}
+.js .frame+.frame img{height:100%;object-fit:cover}
+.js .frame{opacity:0;visibility:hidden}
+.js .frame.on{opacity:1;visibility:visible;z-index:1}
+/* Until the switch is on screen the other photographs are left out, so the browser doesn't fetch them early. */
+.js .switch:not(.near) .frame:not(.on){display:none}
+html:not(.js) :is(.picks,.tap,.go,.filter,[data-demo]){display:none}
+.picks button{appearance:none;position:relative;display:block;width:100%;margin:0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);
+  font:600 clamp(21px,1.95vw,26px)/1.2 var(--display);letter-spacing:-.008em;text-align:left;padding:13px 0 13px 20px;cursor:pointer}
+.picks button span{display:block;margin-top:3px;font:400 14px/1.45 var(--body);letter-spacing:0;color:var(--muted);text-wrap:pretty}
+.picks button:hover{color:var(--accent)}
+/* The mark beside the chosen name is the little arrow on the edge of a film. */
+.picks [aria-pressed=true]{color:var(--accent)}
+.picks [aria-pressed=true]::before{content:"";position:absolute;left:0;top:calc(13px + .32em);border:.3em solid transparent;border-left:.48em solid;border-right:0}
+
+/* Before and after. */
+.pair{--split:50%;position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:var(--plastic)}
+.pair img{pointer-events:none}
+.pair img.after{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--split))}
+.pair::after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--split);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.5)}
+.pair::before{content:"";position:absolute;z-index:2;top:50%;left:var(--split);width:38px;height:38px;translate:-50% -50%;border-radius:50%;
+  background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9.5 7 4.5 12l5 5zM14.5 7l5 5-5 5z'/%3E%3C/svg%3E") center/22px no-repeat;
+  border:1.5px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pair input{position:absolute;left:0;bottom:0;width:100%;margin:0;opacity:0;pointer-events:none}
+.pair:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.tag.right{left:auto;right:10px}
+
+.solid{appearance:none;border:0;border-radius:999px;min-height:48px;padding:0 24px;background:var(--amber);color:#1a1612;cursor:pointer;white-space:nowrap;font:600 17px/1 var(--display)}
+.solid:hover{background:#ebbd7e}
+:is(.more,.about) summary{list-style:none;display:inline-block;padding:11px 0;cursor:pointer;color:var(--accent);font-weight:500}
+:is(.more,.about) summary::-webkit-details-marker,.row::-webkit-details-marker{display:none}
+:is(.more,.about) summary::before{content:"+";display:inline-block;width:1.1em}
+:is(.more,.about details)[open]>summary::before{content:"\2013"}
+.more{margin-top:14px}
+
+/* An entry's own words and pictures, where the page unfolds them. */
+.whole{padding:6px 0 18px}
+.whole :is(p,li){max-width:64ch}
+.whole figure{margin:18px 0 22px}
+/* A portrait picture stays at a readable size instead of filling the wide column. */
+.whole figure.portrait img{max-width:min(100%,440px)}
+figure.embed iframe,.dial iframe{display:block;width:100%;border:0;background:var(--plastic)}
 .steps{margin:0 0 12px;padding-left:22px}
 .steps li{margin:6px 0}
 .tablewrap{overflow-x:auto;margin:6px 0 12px}
@@ -101,7 +145,106 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);verti
 th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 td{font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--muted)}
-/* A portrait picture stays at a readable size instead of filling the wide column. */
-figure.portrait{margin-inline:0}
-figure.portrait img{max-width:min(100%,440px);margin-inline:auto}
-figure.portrait figcaption{margin-inline:0}
+
+/* The roll. Until it is developed, everything on it is a negative in red light. */
+.roll{--ink:#ffe9dc;--muted:#f1c9b8;--accent:#ffb070;--rule:rgba(255,205,185,.24);margin-top:clamp(80px,10vw,136px);padding:clamp(60px,8vw,108px) 0;background:#3a0906;color:var(--ink)}
+.roll.done,html:not(.js) .roll{--ink:#f3efe8;--muted:#bdb4a8;--accent:var(--amber);--rule:rgba(255,255,255,.14);background:#211e1b}
+.strip{list-style:none;margin:22px -20px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+.strip li{position:relative;max-width:none;margin:0;padding:15px 2px 27px;background:#0c0b0a;
+  background-image:linear-gradient(90deg,transparent 28%,rgba(255,236,222,.2) 28% 72%,transparent 72%),linear-gradient(90deg,transparent 28%,rgba(255,236,222,.2) 28% 72%,transparent 72%);
+  background-size:13px 6px;background-repeat:repeat-x;background-position:0 5px,0 calc(100% - 16px)}
+.strip img{aspect-ratio:3/2;object-fit:contain}
+.strip span{position:absolute;left:50%;bottom:1px;translate:-50% 0;font:500 10px/1.2 var(--mono);color:#d79a4b}
+.strip li::after{content:"";position:absolute;inset:0;background:#ff2d14;mix-blend-mode:multiply;opacity:0;pointer-events:none}
+.js .roll:not(.done) .strip img{filter:invert(1) grayscale(1) brightness(.78) contrast(1.12)}
+.js .roll:not(.done) .strip li::after{opacity:1}
+.go{display:flex;align-items:center;gap:18px;margin-top:22px}
+.go p{margin:0;line-height:1.3;color:var(--muted)}
+.onward{margin-top:22px}
+.onward p{margin:0}
+
+/* Behind the camera: smaller stories, no boxes. */
+.behind{padding-top:clamp(80px,10vw,136px)}
+.stories{display:grid;gap:64px;margin-top:10px}
+.story .words{padding-top:16px}
+.story .words p:not(.date){margin:0 0 10px}
+.story .picks{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.story .picks button{width:auto;min-height:44px;border:0;padding:12px 0 12px 15px;font-size:16px;letter-spacing:0}
+.story .picks [aria-pressed=true]::before{top:calc(12px + .3em)}
+.story figcaption{margin-top:6px}
+.dial p{margin:14px 0 0}
+#canisters p>a{display:inline-block;padding:10px 0}
+.cans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 0}
+.cans li{margin:0}
+
+/* Words on paper: the release notes, every entry, and the footer that was always paper. */
+.paper{--ink:var(--paper-ink);--muted:#5d5344;--accent:#7a4a0c;--rule:rgba(31,26,20,.2);--plastic:#ddd1bc;color-scheme:light;
+  margin-top:clamp(88px,10vw,144px);padding-bottom:72px;background:var(--paper);color:var(--ink)}
+.ledger{position:relative;padding-top:clamp(60px,7vw,96px)}
+.paper h2{font-size:clamp(29px,3vw,40px)}
+.versions article{padding:20px 0 14px;border-top:1px solid var(--rule)}
+.versions h3{margin-bottom:6px}
+.versions p{margin-bottom:6px}
+.versions .more{margin-top:2px}
+.mark{position:absolute;top:0}
+.filter{display:grid;gap:6px;margin:0}
+.filter label{font-size:14px;color:var(--muted)}
+.filter select{width:100%;max-width:340px;min-height:46px;padding:0 12px;border:1px solid #8a7c66;border-radius:6px;background:#f8f2e6;color:var(--ink);font:500 16px/1.2 var(--body)}
+.month h3{font-size:18px;margin:36px 0 8px}
+.month>ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.month>ul>li{max-width:none;margin:0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 66px 14px;gap:0 12px;align-items:center;min-height:62px;padding:8px 0;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+.row time{font:500 13px/1.3 var(--mono);color:var(--muted)}
+.row .name{font:600 17px/1.28 var(--display);text-wrap:pretty}
+.row small{font:400 13px/1.3 var(--body);color:var(--muted);white-space:nowrap}
+.row img{grid-column:3;height:44px;object-fit:cover}
+.row::after{content:"+";grid-column:4;grid-row:1;justify-self:end;font:500 17px/1 var(--mono);color:var(--muted)}
+details[open]>.row::after{content:"\2013"}
+a.row::after{content:"\2191"}
+.row:hover .name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.about{padding-top:56px}
+.about summary{color:var(--ink);font:600 18px/1.3 var(--display)}
+.site-footer{margin-top:0;border-top:1px solid rgba(31,26,20,.2)}
+.site-footer p{margin-inline:auto}
+
+@media (min-width:900px){
+  .hero img{height:min(56svh,50vw);object-fit:cover;object-position:50% 64%}
+  h1{margin-top:22px}
+  /* The wide crop puts pale pottery in the usual corner, so here the date sits over the dark side. */
+  .hero .stamp{right:auto;left:max(20px,(100vw - 1180px) / 2)}
+}
+
+/* Two columns. Narrower than this, the words would stand taller than the photograph beside them. */
+@media (min-width:1000px){
+  /* Only the last row stretches, so a caption stays under its photograph when the words are the taller side. */
+  .spread{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto auto auto 1fr;column-gap:56px}
+  .spread>.words{display:block;grid-area:1/1}
+  .spread .frames{grid-area:1/2/3/3;align-self:start;margin-inline:0}
+  .spread .picks{grid-area:2/1/5/2;align-self:start}
+  .spread figcaption{grid-area:3/2}
+  .spread .more{grid-area:4/2}
+  .spread .words p:not(.date){margin:0 0 14px}
+  .picks button:last-child{border-bottom:0}
+  .roll .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto auto 1fr;column-gap:56px}
+  .strip{grid-area:1/2/3/3;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+  .strip li{padding:17px 4px 30px}
+  .strip span{font-size:11px;bottom:2px}
+  .roll .go{grid-area:2/1/4/2;align-self:start}
+  .roll .onward{grid-area:3/2}
+  .stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:84px 56px;margin-top:26px;align-items:start}
+  .ledger{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:56px;align-items:start}
+  .versions article:first-child,.month:first-child>ul{border-top:0}
+  .versions article:first-child{padding-top:6px}
+  .side{position:sticky;top:84px}
+  .month:first-child h3{margin-top:8px}
+  .row{grid-template-columns:70px minmax(0,1fr) 84px 16px;gap:0 18px}
+  .row img{height:56px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .frame{transition:opacity 0s .38s,visibility 0s .38s}
+  .js .frame.on{transition:opacity .38s ease}
+  .roll.done{transition:background-color 1.4s ease 2.5s}
+  .roll.done .strip img{transition:filter 1.3s ease calc(var(--i) * .17s)}
+  .roll.done .strip li::after{transition:opacity 1.1s ease calc(var(--i) * .17s + .25s)}
+}

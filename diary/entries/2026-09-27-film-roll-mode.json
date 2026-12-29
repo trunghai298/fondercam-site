@@ -5,16 +5,7 @@
   "body": [
     "Film Roll is the third mode on the pill, next to Still and Cine. You pick a film (the free films, or every film with “Unlock everything”) and a roll of 12, 24 or 36 exposures. The roll stays locked to that film until it's developed. While shooting you see either negatives or no preview at all, and the last-shot tile only plays the film advancing.",
     "When the roll is finished, you develop it. You choose a border (none, weathered or scanned) and, if you like, a date stamp from each frame's capture time. The stamp is drawn as amber seven-segment digits with a soft glow, the way old compact cameras printed it, in four formats such as `'26 9 27` or `27 9 '26 14:32`.",
-    "Every roll develops under one lab recipe, the same for every film, tuned for what a good lab scan would give:",
-    {
-      "list": [
-        "Colour +3 with weak colour chrome and weak colour chrome blue (none of the three on black-and-white film)",
-        "Highlight −1, Shadow +0.5",
-        "Dynamic Range Auto up to DR200, decided per frame",
-        "AWB with no shifts, Clarity −1, Sharpness −1",
-        "A light, fine grain (25 on colour, 30 on black and white), halation 10 and vignette 10"
-      ]
-    },
+    "Every roll develops under one lab recipe, the same for every film, tuned for what a good lab scan would give.",
     "Roll photos live only in their roll: they stay out of the Photos grid and its counts, and a Card or Overlay share prints the film name and frame number instead of settings. The same release added multi-select in Photos, to save, share or delete several photos at once."
   ],
   "images": [
