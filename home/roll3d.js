@@ -6,7 +6,7 @@
 // An add-on only: it loads when the chapter comes near, with motion allowed, WebGL2 and no
 // Save-Data, and anything that fails (a lost context included) leaves the flat canister showing.
 // It draws only while the chapter is on screen and something has changed.
-import { addLights, loadImage, loadProfile, makeCanister } from './canister3d.js';
+import { addLights, loadCanister, makeCanister } from './canister3d.js';
 
 const root = document.documentElement;
 const stage = document.querySelector('#ch2b .roll-stage');
@@ -24,9 +24,8 @@ if (allowed) {
 }
 
 async function start() {
-  const film = poster.dataset.film;
-  const [THREE, profile, labelImg] = await Promise.all([
-    import('/vendor/three/0.185.0/three.module.min.js'), loadProfile(film), loadImage(`/img/films3d/${film}.webp`),
+  const [THREE, canister] = await Promise.all([
+    import('/vendor/three/0.185.0/three.module.min.js'), loadCanister(poster.dataset.film),
   ]);
 
   const canvas = document.createElement('canvas');
@@ -46,7 +45,7 @@ async function start() {
   const scene = new THREE.Scene();
   const FOV = 14, camera = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
   addLights(THREE, scene);
-  const { group: can } = makeCanister(THREE, renderer, profile, labelImg);
+  const { group: can, art: a } = makeCanister(THREE, renderer, canister);
   scene.add(can);
 
   let W = 0, H = 0, last = '', raf = 0, onScreen = true, stopped = false;
@@ -58,7 +57,7 @@ async function start() {
     last = '';
   }
 
-  // Lay the canister over the flat picture: the profile says where it sits in its square art.
+  // Lay the canister over the flat picture: its `art` says where it sits in its square picture.
   function frame() {
     raf = 0;
     if (stopped) return;
@@ -68,7 +67,7 @@ async function start() {
     const key = [pr.left - cr.left, pr.top - cr.top, pr.height, opacity, spin.toFixed(4)].map((v) => Math.round(v * 100)).join();
     if (key !== last) {
       last = key;
-      const a = profile.art, k = pr.height / a.size, canH = (a.bottom - a.top) * k;
+      const k = pr.height / a.size, canH = (a.bottom - a.top) * k;
       can.scale.setScalar(canH / 2);
       can.position.set(pr.left - cr.left + a.centre * k - W / 2, H / 2 - (pr.top - cr.top + (a.top + a.bottom) / 2 * k), 0);
       can.rotation.y = spin;

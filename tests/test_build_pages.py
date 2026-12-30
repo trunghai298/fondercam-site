@@ -3,6 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import build_canister3d as canister3d
 import build_pages as b
 from build_home import BuildError
 
@@ -32,10 +33,15 @@ class PagesTests(unittest.TestCase):
                 html = page(f"{pre}films/{f}/index.html")
                 self.assertRegex(html, rf'<div class="film-canister-wrap"><img class="film-canister" src="/img/films/{f}.webp"[^>]*data-film="{f}"></div>')
                 self.assertIn(f'<script type="module" src="{b.FILM3D_MODULE}"></script>', html)
-            # Every film page's canister needs its baked label and profile.
-            self.assertTrue((ROOT / f"img/films3d/{f}.webp").exists(), f)
-            self.assertIn("art", json.loads((ROOT / f"img/films3d/{f}.json").read_text()), f)
         self.assertNotIn("film3d.js", page(f"recipes/{DATA['recipes'][0]['id']}/index.html"))
+
+    def test_every_film_has_a_label_for_the_canister_they_share_and_a_place_in_the_box(self):
+        films = canister3d.catalogue_films()
+        self.assertEqual(canister3d.check(films, canister3d.config()[1]["film"]), [])
+        rows = re.search(r"^ROWS = \[(.*?)^\]", (ROOT / "tools/film_box.py").read_text(), re.S | re.M).group(1)
+        boxed = " ".join(re.findall(r'"([^"]+)"', rows)).split()
+        self.assertEqual(len(boxed), len(set(boxed)))
+        self.assertEqual([f for f in films if f not in boxed], [])
 
     def test_the_shelf_lists_every_film_once_and_loads_only_its_own_script(self):
         films = list(dict.fromkeys(r["film"]["id"] for r in DATA["recipes"]))

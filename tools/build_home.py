@@ -453,7 +453,7 @@ ROLL_FILM = "amber-neg"
 
 
 def roll_film(root=ROOT):
-    for f in (f"img/films/{ROLL_FILM}.webp", f"img/films3d/{ROLL_FILM}.json", f"img/films3d/{ROLL_FILM}.webp"):
+    for f in (f"img/films/{ROLL_FILM}.webp", "img/films3d/canister.bin", f"img/films3d/{ROLL_FILM}.webp"):
         if not (root / f).exists():
             raise BuildError(f"the Film Roll chapter's canister needs {f}")
     return ROLL_FILM
